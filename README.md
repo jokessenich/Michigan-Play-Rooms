@@ -6,12 +6,11 @@ A division of Kessenich Carpentry.
 No build step, no dependencies. One HTML file plus images.
 
 ```
-index.html          the whole site — markup, styles and script
+index.html          the home page — markup, styles and script
+services.html       services & pricing page (Design $2,000 / Design + Build from $9,000)
 img/
   playroom-hero.jpg   hero photo, my basement
-  story.jpg           wide shot for the story section
-  detail-net.jpg      rope net detail
-  detail-nook.jpg     reading nook detail
+  build-*.jpg         client build: finished room (video poster) + 4 progress shots
   concept.jpg         design concept render (labelled as such on the page)
   mark.png            logo mark, transparent
   logo-lockup.png     full logo, transparent
@@ -36,7 +35,7 @@ then open http://localhost:8000
 **Build slots.** Search `EDIT THESE TWO LINES` in index.html. Update the season, the
 count, and the filled bars as jobs book. Keep it true.
 
-**Prices.** Search `most rooms land between` in the How It Works section.
+**Prices.** Search `most rooms start around` in index.html, and the prices in services.html.
 
 **Form.** Posts to Formspree at `xjyvegab`. Search `var ENDPOINT` to change it.
 Fields are name, city, email, phone.
