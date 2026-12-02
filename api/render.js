@@ -15,19 +15,13 @@ const LINES = {
   curvy: 'Soft, curvy design language: arched openings, rounded corners and wavy, flowing shapes in the painted mural.',
   straight: 'Clean, straight design language: square openings, crisp edges and bold geometric shapes in the painted mural.'
 };
-const THEMES = {
-  lake: 'Michigan lake cottage theme: horizontal shiplap on the platform and clubhouse faces, and a hand-painted mural of a calm lake, a wooden dock and pine trees.',
-  beach: 'Lake Michigan beach house theme: vertical board-and-batten faces, and a hand-painted mural of sand dunes, beach grass and a lighthouse.',
-  mountain: 'Mountain cabin theme: warm wood faces, and a hand-painted mural of layered mountains and pine trees.',
-  rainbow: 'Rainbow theme: a large hand-painted mural of bold concentric rainbow arches.',
-  house: 'Little house theme: the structure has a cottage front with a peaked roofline, a little front door and window boxes, and a simple hand-painted sky mural.'
-};
-const PALETTES = {
-  forest: 'deep forest green, sage green, warm amber and cream',
-  lake: 'navy, lake blue, sky blue, sand and white',
-  sunset: 'coral, tangerine, golden yellow, blush pink and cream',
-  bright: 'bright red, orange, yellow, green, blue and purple on white',
-  neutral: 'oatmeal, warm white, sage and a terracotta accent with natural birch'
+const LOOKS = {
+  coastal: 'Mural and colors: soft layered hills painted in light, medium and deep blue across the walls on a cream background, with one big golden-yellow sun. Navy and blue padding, foam cubes in navy, light blue and cream, monkey bar rungs alternating blue and yellow, climbing holds in navy, yellow and cream.',
+  peaks: 'Mural and colors: crisp snow-capped mountain peaks in navy, teal, periwinkle, lavender and pink under a dusky blue sky with small white stars, a few pine trees. Bright turquoise padding, foam cubes in purple, pink, navy and yellow, climbing holds in navy, lavender and pink.',
+  ribbons: 'Mural and colors: bold rainbow ribbons in blue, yellow, orange, red and purple sweeping across the walls and up onto the ceiling on a white background. Lavender padding, foam cubes in bright rainbow colors, rainbow-colored climbing holds.',
+  forest: 'Mural and colors: soft layered mountains in sage and forest green with pine trees and a warm orange sun, on a cream background. Forest green padding, foam cubes in sage green and cream, climbing holds in bright mixed colors.',
+  lake: 'Mural and colors: a vintage Michigan lake scene, a calm slate-blue lake with a wooden dock, a sandy shoreline, rolling green hills and dark green pine trees, on a cream sky. Slate blue padding, foam cubes in slate blue and cream, climbing holds in blue, green and cream.',
+  pony: 'Mural and colors: a soft pastel rainbow arch in pink, yellow, lavender and mint over gentle green hills with wildflowers and a few galloping horses, on a cream background. Lavender padding, pastel foam cubes in pink, yellow, mint and lavender, monkey bar rungs in pastel pink, yellow and lavender.'
 };
 
 const ALLOWED_HOSTS = ['michiganplayrooms.com', 'www.michiganplayrooms.com', 'localhost', '127.0.0.1'];
@@ -55,8 +49,7 @@ function buildPrompt(c) {
     'Edit this photo of a real room. Keep the room itself exactly as it is: the same walls, windows, doors, ceiling height, ceiling details, floor, lighting and camera angle. Do not move or resize the room.',
     `Add a custom-built indoor children's play structure, made by a skilled carpenter and scaled realistically to this room (assume an 8-foot ceiling, adjust to what the photo shows): ${LAYOUTS[c.layout]}.`,
     LINES[c.lines],
-    THEMES[c.theme],
-    `Color palette: ${PALETTES[c.colors]}. Use it for the mural paint, the vinyl padding, the foam cubes and the climbing holds.`,
+    LOOKS[c.look],
     'Materials: birch plywood and solid wood with a clear finish, padded vinyl, natural rope. Everything looks safe, solid and professionally built.',
     'Photorealistic interior photograph, like a feature in a design magazine. No people, no text, no logos, no watermarks.'
   ].join(' ');
@@ -94,9 +87,9 @@ module.exports = async (req, res) => {
 
   const b = req.body || {};
   if (b.website) { res.status(400).json({ error: 'Bad request.' }); return; } // honeypot
-  const c = { layout: b.layout, lines: b.lines, theme: b.theme, colors: b.colors };
-  if (!LAYOUTS[c.layout] || !LINES[c.lines] || !THEMES[c.theme] || !PALETTES[c.colors]) {
-    res.status(400).json({ error: 'Pick a layout, a style, a theme and colors first.' }); return;
+  const c = { layout: b.layout, lines: b.lines, look: b.look };
+  if (!LAYOUTS[c.layout] || !LINES[c.lines] || !LOOKS[c.look]) {
+    res.status(400).json({ error: 'Pick a room you love, a shape style and a setup first.' }); return;
   }
   const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.photo || ''));
   if (!m) { res.status(400).json({ error: 'Add a photo of your room first.' }); return; }

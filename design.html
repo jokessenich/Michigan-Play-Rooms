@@ -90,6 +90,9 @@ h1 em{font-style:normal;color:var(--glow)}
 .opt small{font-size:13.5px;color:#6E6152;line-height:1.4}
 .opt .pr{font-family:var(--mono);font-size:12.5px;color:#3B6045}
 .opt svg{display:block}
+.pic .in{padding:6px 6px 10px;gap:8px}
+.pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:9px}
+.pic b{padding:0 6px}
 .sw{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
 .sw i{flex:1}
 
@@ -175,15 +178,15 @@ h1 em{font-style:normal;color:var(--glow)}
     </section>
 
     <section class="step">
-      <div class="sh"><span class="sn">02</span><h2>What kind of setup?</h2></div>
-      <p class="hint">Not sure? Pick "Help me choose" and the render will fit what your room can hold.</p>
-      <div class="opts o3" id="layout">
-        <label class="opt"><input type="radio" name="layout" value="single"><span class="in"><b>Single Run</b><small>Platform, foam pit and climbing wall along one wall</small><span class="pr">from $10,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="twin"><span class="in"><b>Twin Platform</b><small>A platform on each side of the foam pit</small><span class="pr">from $12,500</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="lshape"><span class="in"><b>L-Shape</b><small>A platform that wraps two walls around a big pit</small><span class="pr">from $13,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="double"><span class="in"><b>Double Decker</b><small>Single Run with a two-story clubhouse</small><span class="pr">from $15,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="lclub"><span class="in"><b>L Clubhouse</b><small>The L-Shape with a clubhouse on top</small><span class="pr">from $18,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="notsure"><span class="in"><b>Help me choose</b><small>Fit the best setup to my room</small><span class="pr">most from $10,000</span></span></label>
+      <div class="sh"><span class="sn">02</span><h2>Which room do you love?</h2></div>
+      <p class="hint">Don't overthink it. Tap the one your family would love most. Your render will borrow its mural and colors.</p>
+      <div class="opts o3" id="look">
+        <label class="opt pic"><input type="radio" name="look" value="coastal"><span class="in"><img src="img/looks/coastal.jpg" alt="Coastal blues playroom" width="900" height="600" loading="lazy"><b>Coastal blues</b></span></label>
+        <label class="opt pic"><input type="radio" name="look" value="peaks"><span class="in"><img src="img/looks/peaks.jpg" alt="Mountain peaks playroom" width="900" height="600" loading="lazy"><b>Mountain peaks</b></span></label>
+        <label class="opt pic"><input type="radio" name="look" value="ribbons"><span class="in"><img src="img/looks/ribbons.jpg" alt="Rainbow ribbons playroom" width="900" height="600" loading="lazy"><b>Rainbow ribbons</b></span></label>
+        <label class="opt pic"><input type="radio" name="look" value="forest"><span class="in"><img src="img/looks/forest.jpg" alt="Forest playroom" width="900" height="600" loading="lazy"><b>Forest</b></span></label>
+        <label class="opt pic"><input type="radio" name="look" value="lake"><span class="in"><img src="img/looks/lake.jpg" alt="Michigan lake playroom" width="900" height="600" loading="lazy"><b>Michigan lake</b></span></label>
+        <label class="opt pic"><input type="radio" name="look" value="pony"><span class="in"><img src="img/looks/pony.jpg" alt="Pastel rainbow playroom" width="900" height="600" loading="lazy"><b>Pastel rainbow</b></span></label>
       </div>
     </section>
 
@@ -200,29 +203,20 @@ h1 em{font-style:normal;color:var(--glow)}
     </section>
 
     <section class="step">
-      <div class="sh"><span class="sn">04</span><h2>Pick a theme</h2></div>
-      <div class="opts o5" id="theme">
-        <label class="opt"><input type="radio" name="theme" value="lake"><span class="in"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 20c5-4 9-4 13 0s9 4 13 0 9-4 14 0M2 27c5-4 9-4 13 0s9 4 13 0 9-4 14 0" fill="none" stroke="#3B6045" stroke-width="2.4" stroke-linecap="round"/><path d="M30 14l5-12 5 12z" fill="#3B6045"/></svg><b>Lake Cottage</b></span></label>
-        <label class="opt"><input type="radio" name="theme" value="beach"><span class="in"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M18 28l3-22h4l3 22z" fill="none" stroke="#3B6045" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 14h8M18.4 21h9.2" stroke="#E15A3E" stroke-width="2.4"/><path d="M2 28h40" stroke="#3B6045" stroke-width="2.2" stroke-linecap="round"/></svg><b>Beach House</b></span></label>
-        <label class="opt"><input type="radio" name="theme" value="mountain"><span class="in"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 28L15 6l9 14 5-7 13 15z" fill="#3B6045"/></svg><b>Mountain Cabin</b></span></label>
-        <label class="opt"><input type="radio" name="theme" value="rainbow"><span class="in"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M4 28a18 18 0 0 1 36 0" fill="none" stroke="#E15A3E" stroke-width="4"/><path d="M10 28a12 12 0 0 1 24 0" fill="none" stroke="#F3C04A" stroke-width="4"/><path d="M16 28a6 6 0 0 1 12 0" fill="none" stroke="#4FA3BD" stroke-width="4"/></svg><b>Rainbow</b></span></label>
-        <label class="opt"><input type="radio" name="theme" value="house"><span class="in"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M8 28V14L22 3l14 11v14z" fill="none" stroke="#3B6045" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 28v-8h6v8" fill="none" stroke="#3B6045" stroke-width="2.2"/></svg><b>Little House</b></span></label>
+      <div class="sh"><span class="sn">04</span><h2>What kind of setup?</h2></div>
+      <p class="hint">Not sure? Pick "Help me choose" and the render will fit what your room can hold.</p>
+      <div class="opts o3" id="layout">
+        <label class="opt"><input type="radio" name="layout" value="single"><span class="in"><b>Single Run</b><small>Platform, foam pit and climbing wall along one wall</small><span class="pr">from $10,000</span></span></label>
+        <label class="opt"><input type="radio" name="layout" value="twin"><span class="in"><b>Twin Platform</b><small>A platform on each side of the foam pit</small><span class="pr">from $12,500</span></span></label>
+        <label class="opt"><input type="radio" name="layout" value="lshape"><span class="in"><b>L-Shape</b><small>A platform that wraps two walls around a big pit</small><span class="pr">from $13,000</span></span></label>
+        <label class="opt"><input type="radio" name="layout" value="double"><span class="in"><b>Double Decker</b><small>Single Run with a two-story clubhouse</small><span class="pr">from $15,000</span></span></label>
+        <label class="opt"><input type="radio" name="layout" value="lclub"><span class="in"><b>L Clubhouse</b><small>The L-Shape with a clubhouse on top</small><span class="pr">from $18,000</span></span></label>
+        <label class="opt"><input type="radio" name="layout" value="notsure"><span class="in"><b>Help me choose</b><small>Fit the best setup to my room</small><span class="pr">most from $10,000</span></span></label>
       </div>
     </section>
 
     <section class="step">
-      <div class="sh"><span class="sn">05</span><h2>Pick your colors</h2></div>
-      <div class="opts o5" id="colors">
-        <label class="opt"><input type="radio" name="colors" value="forest"><span class="in"><span class="sw"><i style="background:#1F3B2A"></i><i style="background:#8FA98A"></i><i style="background:#F0B44C"></i><i style="background:#F2E9D7"></i></span><b>Forest &amp; amber</b></span></label>
-        <label class="opt"><input type="radio" name="colors" value="lake"><span class="in"><span class="sw"><i style="background:#1C2E4A"></i><i style="background:#3B7EA1"></i><i style="background:#9CCDE8"></i><i style="background:#E8D9B5"></i></span><b>Lake blues</b></span></label>
-        <label class="opt"><input type="radio" name="colors" value="sunset"><span class="in"><span class="sw"><i style="background:#E8644A"></i><i style="background:#F28C38"></i><i style="background:#F3C04A"></i><i style="background:#F2B8B0"></i></span><b>Sunset</b></span></label>
-        <label class="opt"><input type="radio" name="colors" value="bright"><span class="in"><span class="sw"><i style="background:#E14B3B"></i><i style="background:#F3C83E"></i><i style="background:#5DB063"></i><i style="background:#3F8FD1"></i><i style="background:#8E6BC4"></i></span><b>Bright rainbow</b></span></label>
-        <label class="opt"><input type="radio" name="colors" value="neutral"><span class="in"><span class="sw"><i style="background:#D9CDB8"></i><i style="background:#F5F0E6"></i><i style="background:#A7B59C"></i><i style="background:#C46A4A"></i></span><b>Soft neutrals</b></span></label>
-      </div>
-    </section>
-
-    <section class="step">
-      <div class="sh"><span class="sn">06</span><h2>Where should I follow up?</h2></div>
+      <div class="sh"><span class="sn">05</span><h2>Where should I follow up?</h2></div>
       <p class="hint">Your render shows up right here on this page. I'll also reach out about your room. No spam, no list.</p>
       <div class="frow">
         <label class="fl" id="l-name">Your name<input id="name" autocomplete="name"></label>
@@ -286,8 +280,7 @@ h1 em{font-style:normal;color:var(--glow)}
   var NAMES = {
     layout:{single:'Single Run',twin:'Twin Platform',lshape:'L-Shape',double:'Double Decker',lclub:'L Clubhouse',notsure:'Help me choose'},
     lines:{curvy:'Curvy',straight:'Straight'},
-    theme:{lake:'Lake Cottage',beach:'Beach House',mountain:'Mountain Cabin',rainbow:'Rainbow',house:'Little House'},
-    colors:{forest:'Forest & amber',lake:'Lake blues',sunset:'Sunset',bright:'Bright rainbow',neutral:'Soft neutrals'}
+    look:{coastal:'Coastal blues',peaks:'Mountain peaks',ribbons:'Rainbow ribbons',forest:'Forest',lake:'Michigan lake',pony:'Pastel rainbow'}
   };
   var FROM = {single:10000,twin:12500,lshape:13000,double:15000,lclub:18000,notsure:10000};
   var $ = function(id){ return document.getElementById(id); };
@@ -351,12 +344,12 @@ h1 em{font-style:normal;color:var(--glow)}
   $('f').addEventListener('submit', function(e){
     e.preventDefault();
     if(S.busy) return;
-    var c = { layout:val('layout'), lines:val('lines'), theme:val('theme'), colors:val('colors') };
+    var c = { layout:val('layout'), lines:val('lines'), look:val('look') };
     var name = $('name').value.trim(), email = $('email').value.trim();
     $('l-name').classList.toggle('bad', !name);
     $('l-email').classList.toggle('bad', !/^\S+@\S+\.\S+$/.test(email));
     if(!S.photo){ err('Add a photo of your room first.'); $('drop').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-    if(!c.layout || !c.lines || !c.theme || !c.colors){ err('Pick a setup, a style, a theme and colors.'); return; }
+    if(!c.look || !c.lines || !c.layout){ err('Pick a room you love, curvy or straight, and a setup.'); return; }
     if(!name || !/^\S+@\S+\.\S+$/.test(email)){ err('Add your name and email so I can follow up.'); return; }
     if(usedToday() >= DAILY){ err('That’s ' + DAILY + ' renders today. Text me at (734) 249-8126 and I’ll sketch more ideas for your room.'); return; }
     err('');
@@ -368,7 +361,7 @@ h1 em{font-style:normal;color:var(--glow)}
       method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
       body: JSON.stringify({
         _subject:'Render tool lead: ' + name, name:name, email:email, phone:$('phone').value.trim(), city:$('city').value.trim(),
-        source:'Render tool', layout:NAMES.layout[c.layout], style:NAMES.lines[c.lines], theme:NAMES.theme[c.theme], colors:NAMES.colors[c.colors]
+        source:'Render tool', favorite_room:NAMES.look[c.look], style:NAMES.lines[c.lines], layout:NAMES.layout[c.layout]
       })
     }).then(function(r){ if(r.ok) S.leadSent = true; }).catch(function(){});
 
@@ -376,7 +369,7 @@ h1 em{font-style:normal;color:var(--glow)}
     var kill = setTimeout(function(){ if(ctl) ctl.abort(); }, 150000);
     var render = fetch('/api/render', {
       method:'POST', headers:{ 'Content-Type':'application/json' }, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({ photo:S.photo, layout:c.layout, lines:c.lines, theme:c.theme, colors:c.colors, website:$('website').value })
+      body: JSON.stringify({ photo:S.photo, layout:c.layout, lines:c.lines, look:c.look, website:$('website').value })
     }).then(function(r){ return r.json().catch(function(){ return { error:'The render didn’t come through. Try again in a minute.' }; }); });
 
     Promise.all([lead, render]).then(function(res){
@@ -385,17 +378,17 @@ h1 em{font-style:normal;color:var(--glow)}
       addUse();
       $('out').src = j.image; $('dl').href = j.image;
       var from = FROM[c.layout];
-      $('estLbl').textContent = NAMES.layout[c.layout] + ' · ' + NAMES.theme[c.theme];
+      $('estLbl').textContent = NAMES.layout[c.layout] + ' · ' + NAMES.look[c.look];
       $('estH').innerHTML = c.layout === 'notsure' ? 'Most rooms start around <em>' + money(from) + '</em>' : 'Rooms like this start around <em>' + money(from) + '</em>';
       $('estP').textContent = 'That’s the starting price for the build with a 4′ × 8′ foam pit. Paint, murals, stairs and extras add to it. Your firm price comes with your design after a free visit.';
-      var body = 'Hi Johnny, I made a playroom render on your site (' + NAMES.layout[c.layout] + ', ' + NAMES.theme[c.theme] + '). I’d like to book the free visit.';
+      var body = 'Hi Johnny, I made a playroom render on your site (' + NAMES.layout[c.layout] + ', ' + NAMES.look[c.look] + '). I’d like to book the free visit.';
       $('sms').href = 'sms:+17342498126?&body=' + encodeURIComponent(body);
       var left = DAILY - usedToday();
       $('left').textContent = left > 0 ? 'You can try ' + left + ' more style' + (left === 1 ? '' : 's') + ' today.' : 'That’s all the renders for today. Text me for more ideas.';
       $('again').hidden = left <= 0;
       waiting(false);
       $('result').scrollIntoView({ behavior:'smooth', block:'start' });
-      if(window.umami) try{ umami.track('render', { layout:c.layout, theme:c.theme }); }catch(_){}
+      if(window.umami) try{ umami.track('render', { layout:c.layout, look:c.look }); }catch(_){}
     }).catch(function(ex){
       $('result').hidden = true;
       err(ex && ex.name === 'AbortError' ? 'That took too long. Try again in a minute.' : (ex && ex.message) || 'The render didn’t come through. Try again in a minute.');
@@ -407,7 +400,7 @@ h1 em{font-style:normal;color:var(--glow)}
   });
 
   $('again').addEventListener('click', function(){
-    $('lines').scrollIntoView({ behavior:'smooth', block:'center' });
+    $('look').scrollIntoView({ behavior:'smooth', block:'center' });
   });
 })();
 </script>
