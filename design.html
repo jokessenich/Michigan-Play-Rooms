@@ -43,7 +43,7 @@ p{margin:0} a{color:inherit} img{display:block;max-width:100%;height:auto}
 .mark img{height:34px;width:auto}
 .mark i{font-style:normal;color:var(--glow)}
 .nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px}
-.nav-links a{text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent;transition:.18s}
+.nav-links a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent;transition:.18s}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--ink);border-bottom-color:var(--glow)}
 .nav-cta{display:flex;align-items:center;gap:18px}
 .nav-tel{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
@@ -73,6 +73,7 @@ h1 em{font-style:normal;color:var(--glow)}
 .drop b{display:block;font-family:var(--display);font-variation-settings:"wdth" 112;font-size:20px;color:#1B2A20}
 .drop span{font-size:14.5px;color:#6E6152}
 .drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop.has{aspect-ratio:3/2;min-height:0}
 .drop .chg{position:absolute;right:12px;bottom:12px;background:rgba(27,42,32,.88);color:var(--ink);font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:100px;pointer-events:none}
 
 .opts{display:grid;gap:12px}
@@ -127,7 +128,7 @@ h1 em{font-style:normal;color:var(--glow)}
 .foot a{color:var(--glow-hi)}
 
 @media (max-width:960px){.nav-links{display:none}.o5{grid-template-columns:repeat(3,minmax(0,1fr))}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.est{grid-template-columns:1fr}}
-@media (max-width:600px){body{font-size:16.5px}.mark{font-size:16.5px;gap:8px}.mark img{height:28px}.nav .btn{font-size:13.5px;padding:9px 15px}.nav-in{gap:12px;height:60px}.nav-tel{display:none}.o2,.o3,.frow{grid-template-columns:1fr}.o5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){body{font-size:16.5px}.mark{font-size:16.5px;gap:8px}.mark img{height:28px}.nav .btn{font-size:13.5px;padding:9px 15px}.nav-in{gap:12px;height:60px}.nav-tel{display:none}.o2,.frow{grid-template-columns:1fr}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.opt .in{padding:12px}.o5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -142,7 +143,7 @@ h1 em{font-style:normal;color:var(--glow)}
       <a href="index.html#build">What I build</a>
       <a href="services.html">Services</a>
       <a href="index.html#sensory">Sensory rooms</a>
-      <a href="design.html" aria-current="page">See it in your room</a>
+      <a href="design.html" aria-current="page">Free render</a>
       <a href="index.html#how">How it works</a>
     </div>
     <div class="nav-cta">
@@ -320,7 +321,7 @@ h1 em{font-style:normal;color:var(--glow)}
       while(out.length > 3.9e6 && q > .5){ q -= .12; out = c.toDataURL('image/jpeg', q); }
       URL.revokeObjectURL(url);
       S.photo = out;
-      $('prev').src = out; $('prev').hidden = false; $('chg').hidden = false; $('dropTxt').hidden = true;
+      $('prev').src = out; $('prev').hidden = false; $('drop').classList.add('has'); $('chg').hidden = false; $('dropTxt').hidden = true;
     };
     im.onerror = function(){ URL.revokeObjectURL(url); err('That photo couldn’t be opened. Try a JPG or PNG.'); };
     im.src = url;
