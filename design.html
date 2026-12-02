@@ -137,7 +137,7 @@ h1 em{font-style:normal;color:var(--glow)}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
-<body>
+<body data-quiz-open>
 <nav class="nav">
   <div class="nav-in">
     <a class="mark" href="index.html">
@@ -148,7 +148,7 @@ h1 em{font-style:normal;color:var(--glow)}
       <a href="index.html#build">What I build</a>
       <a href="services.html">Services</a>
       <a href="index.html#sensory">Sensory rooms</a>
-      <a href="design.html" aria-current="page">Free render</a>
+      <a href="design.html" data-quiz aria-current="page">Free render</a>
       <a href="index.html#how">How it works</a>
     </div>
     <div class="nav-cta">
@@ -162,103 +162,14 @@ h1 em{font-style:normal;color:var(--glow)}
   <div class="wrap">
     <span class="eyebrow">Free concept render</span>
     <h1>See a playroom <em>in your room</em></h1>
-    <p class="lede">Upload a photo of your basement or bonus room, pick a style, and get a concept render of your room with a playroom built in. It takes about a minute, and you'll get a starting price with it.</p>
+    <p class="lede">Answer five quick picture questions and get a concept render of your playroom, plus a starting price. Add a photo of your basement and it gets built right into your own room.</p>
+    <div style="margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <a class="btn btn-lg" href="#quiz" data-quiz>Start the quiz</a>
+      <span style="font-size:14.5px;color:var(--muted)">Takes about two minutes. Free.</span>
+    </div>
+    <img src="img/looks/lake.jpg" alt="A Michigan lake playroom with a raised platform, foam pit, climbing wall, rope net and monkey bars" width="900" height="600" style="margin-top:clamp(28px,4vw,44px);width:100%;border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.75)">
   </div>
 </header>
-
-<main class="wrap">
-  <form class="card" id="f" novalidate>
-    <section class="step">
-      <div class="sh"><span class="sn">01</span><h2>Your room</h2></div>
-      <p class="hint">Stand in a corner, turn your phone sideways and get as much wall and floor in the shot as you can. An empty room works best.</p>
-      <label class="drop" id="drop">
-        <input type="file" id="photo" accept="image/*" aria-label="Photo of your room">
-        <div id="dropTxt"><b>Add a photo of your room</b><span>Tap to take one or choose from your phone</span></div>
-        <img id="prev" alt="Your room" hidden>
-        <span class="chg" id="chg" hidden>Change photo</span>
-      </label>
-    </section>
-
-    <section class="step">
-      <div class="sh"><span class="sn">02</span><h2>Which room do you love?</h2></div>
-      <p class="hint">Don't overthink it. Tap the one your family would love most. Your render will borrow its mural and colors.</p>
-      <div class="opts o3" id="look">
-        <label class="opt pic"><input type="radio" name="look" value="coastal"><span class="in"><img src="img/looks/coastal.jpg" alt="Coastal blues playroom" width="900" height="600" loading="lazy"><b>Coastal blues</b></span></label>
-        <label class="opt pic"><input type="radio" name="look" value="peaks"><span class="in"><img src="img/looks/peaks.jpg" alt="Mountain peaks playroom" width="900" height="600" loading="lazy"><b>Mountain peaks</b></span></label>
-        <label class="opt pic"><input type="radio" name="look" value="ribbons"><span class="in"><img src="img/looks/ribbons.jpg" alt="Rainbow ribbons playroom" width="900" height="600" loading="lazy"><b>Rainbow ribbons</b></span></label>
-        <label class="opt pic"><input type="radio" name="look" value="forest"><span class="in"><img src="img/looks/forest.jpg" alt="Forest playroom" width="900" height="600" loading="lazy"><b>Forest</b></span></label>
-        <label class="opt pic"><input type="radio" name="look" value="lake"><span class="in"><img src="img/looks/lake.jpg" alt="Michigan lake playroom" width="900" height="600" loading="lazy"><b>Michigan lake</b></span></label>
-        <label class="opt pic"><input type="radio" name="look" value="pony"><span class="in"><img src="img/looks/pony.jpg" alt="Pastel rainbow playroom" width="900" height="600" loading="lazy"><b>Pastel rainbow</b></span></label>
-      </div>
-    </section>
-
-    <section class="step">
-      <div class="sh"><span class="sn">03</span><h2>Which shapes do you like?</h2></div>
-      <p class="hint">Same room, same build. Just the doors, windows and lines change.</p>
-      <div class="opts o2" id="lines">
-        <label class="opt pic"><input type="radio" name="lines" value="clean"><span class="in"><img src="img/shapes/clean.jpg" alt="Clean &amp; simple playroom shapes" width="900" height="600" loading="lazy"><b>Clean &amp; simple</b></span></label>
-        <label class="opt pic"><input type="radio" name="lines" value="arches"><span class="in"><img src="img/shapes/arches.jpg" alt="Soft arches playroom shapes" width="900" height="600" loading="lazy"><b>Soft arches</b></span></label>
-        <label class="opt pic"><input type="radio" name="lines" value="flowing"><span class="in"><img src="img/shapes/flowing.jpg" alt="Curvy &amp; flowing playroom shapes" width="900" height="600" loading="lazy"><b>Curvy &amp; flowing</b></span></label>
-        <label class="opt pic"><input type="radio" name="lines" value="geometric"><span class="in"><img src="img/shapes/geometric.jpg" alt="Playful geometric playroom shapes" width="900" height="600" loading="lazy"><b>Playful geometric</b></span></label>
-      </div>
-    </section>
-
-    <section class="step">
-      <div class="sh"><span class="sn">04</span><h2>Which setup?</h2></div>
-      <p class="hint">Same room, four ways to build it. Not sure? Pick "Help me choose" and the render will fit what your room can hold.</p>
-      <div class="opts o2" id="layout">
-        <label class="opt pic"><input type="radio" name="layout" value="single"><span class="in"><img src="img/layouts/single.jpg" alt="Single Run playroom layout" width="900" height="600" loading="lazy"><b>Single Run</b><span class="pr">from $12,000</span></span></label>
-        <label class="opt pic"><input type="radio" name="layout" value="lshape"><span class="in"><img src="img/layouts/lshape.jpg" alt="L-Shape playroom layout" width="900" height="600" loading="lazy"><b>L-Shape</b><span class="pr">from $15,000</span></span></label>
-        <label class="opt pic"><input type="radio" name="layout" value="double"><span class="in"><img src="img/layouts/double.jpg" alt="Clubhouse playroom layout" width="900" height="600" loading="lazy"><b>Clubhouse</b><span class="pr">from $17,000</span></span></label>
-        <label class="opt pic"><input type="radio" name="layout" value="twinclub"><span class="in"><img src="img/layouts/twinclub.jpg" alt="Twin Clubhouse playroom layout" width="900" height="600" loading="lazy"><b>Twin Clubhouse</b><span class="pr">from $24,000</span></span></label>
-        <label class="opt wide"><input type="radio" name="layout" value="notsure"><span class="in"><b>Help me choose</b><small>Fit the best setup to my room. Most rooms start around $12,000.</small></span></label>
-      </div>
-    </section>
-
-    <section class="step">
-      <div class="sh"><span class="sn">05</span><h2>Where should I follow up?</h2></div>
-      <p class="hint">Your render shows up right here on this page. I'll also reach out about your room. No spam, no list.</p>
-      <div class="frow">
-        <label class="fl" id="l-name">Your name<input id="name" autocomplete="name"></label>
-        <label class="fl" id="l-email">Email<input id="email" type="email" autocomplete="email" inputmode="email"></label>
-        <label class="fl">Phone <span style="font-weight:500">(optional)</span><input id="phone" type="tel" autocomplete="tel"></label>
-        <label class="fl">City<input id="city" autocomplete="address-level2"></label>
-      </div>
-      <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
-    </section>
-
-    <div class="go">
-      <p class="err" id="err" hidden></p>
-      <button class="btn btn-lg" id="go" type="submit">Render my playroom</button>
-      <p class="fine">The render is an AI concept to get you dreaming, not a design. What fits your room, what's behind the walls and your firm price come from a free visit.</p>
-    </div>
-  </form>
-
-  <section class="result" id="result" hidden aria-live="polite">
-    <div class="wait" id="wait">
-      <span class="eyebrow">Working on it</span>
-      <h2 id="waitH">Building your playroom…</h2>
-      <p id="waitP">This usually takes about a minute. Keep this page open.</p>
-      <div class="bar"><i id="barI"></i></div>
-    </div>
-    <div id="done" hidden>
-      <figure class="shot"><img id="out" alt="Concept render of a playroom in your room"><figcaption>Design concept</figcaption></figure>
-      <div class="est">
-        <div>
-          <span class="eyebrow" id="estLbl">Starting price</span>
-          <h2 id="estH"></h2>
-          <p id="estP"></p>
-        </div>
-        <div class="acts">
-          <a class="btn btn-lg" id="sms" href="sms:+17342498126">Text me to book your free visit</a>
-          <a class="btn btn-line" id="dl" download="my-playroom-concept.jpg">Save the image</a>
-          <button class="btn btn-line" id="again" type="button">Try another style</button>
-          <p class="note" id="left"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
 
 <footer class="foot">
   <div class="foot-in">
@@ -273,136 +184,6 @@ h1 em{font-style:normal;color:var(--glow)}
   </div>
 </footer>
 
-<script>
-(function(){
-  var ENDPOINT = 'https://formspree.io/f/xjyvegab';
-  var DAILY = 3;
-  var NAMES = {
-    layout:{single:'Single Run',lshape:'L-Shape',double:'Clubhouse',twinclub:'Twin Clubhouse',notsure:'Help me choose'},
-    lines:{clean:'Clean & simple',arches:'Soft arches',flowing:'Curvy & flowing',geometric:'Playful geometric'},
-    look:{coastal:'Coastal blues',peaks:'Mountain peaks',ribbons:'Rainbow ribbons',forest:'Forest',lake:'Michigan lake',pony:'Pastel rainbow'}
-  };
-  var FROM = {single:12000,lshape:15000,double:17000,twinclub:24000,notsure:12000};
-  var $ = function(id){ return document.getElementById(id); };
-  var S = { photo:null, leadSent:false, busy:false };
-
-  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(_){ return null; } }
-  function usedToday(){
-    var d = new Date().toISOString().slice(0,10);
-    var raw = store('mp-renders'); var o = {};
-    try{ o = JSON.parse(raw||'{}'); }catch(_){}
-    return o.d === d ? (o.n||0) : 0;
-  }
-  function addUse(){
-    var d = new Date().toISOString().slice(0,10);
-    store('mp-renders', JSON.stringify({ d:d, n:usedToday()+1 }));
-  }
-  function val(name){ var c = document.querySelector('input[name="'+name+'"]:checked'); return c ? c.value : ''; }
-  function err(m){ $('err').textContent = m; $('err').hidden = !m; }
-
-  function loadPhoto(file){
-    if(!file) return;
-    err('');
-    var url = URL.createObjectURL(file);
-    var im = new Image();
-    im.onload = function(){
-      var max = 1536, k = Math.min(1, max/Math.max(im.width, im.height));
-      var c = document.createElement('canvas');
-      c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      var q = .86, out = c.toDataURL('image/jpeg', q);
-      while(out.length > 3.9e6 && q > .5){ q -= .12; out = c.toDataURL('image/jpeg', q); }
-      URL.revokeObjectURL(url);
-      S.photo = out;
-      $('prev').src = out; $('prev').hidden = false; $('drop').classList.add('has'); $('chg').hidden = false; $('dropTxt').hidden = true;
-    };
-    im.onerror = function(){ URL.revokeObjectURL(url); err('That photo couldn’t be opened. Try a JPG or PNG.'); };
-    im.src = url;
-  }
-  $('photo').addEventListener('change', function(e){ loadPhoto(e.target.files && e.target.files[0]); });
-  var drop = $('drop');
-  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
-  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(){ drop.classList.remove('over'); }); });
-  drop.addEventListener('drop', function(e){ e.preventDefault(); loadPhoto(e.dataTransfer.files && e.dataTransfer.files[0]); });
-
-  function money(n){ return '$' + n.toLocaleString('en-US'); }
-  var timer = null;
-  function waiting(on){
-    $('result').hidden = false; $('wait').hidden = !on; $('done').hidden = on;
-    clearInterval(timer);
-    if(on){
-      var t0 = Date.now(), msgs = ['Building your playroom…','Framing the platform…','Filling the foam pit…','Painting the mural…','Almost there…'];
-      $('barI').style.width = '0';
-      timer = setInterval(function(){
-        var s = (Date.now()-t0)/1000;
-        $('barI').style.width = Math.min(95, s/70*100) + '%';
-        $('waitH').textContent = msgs[Math.min(msgs.length-1, Math.floor(s/14))];
-      }, 1000);
-    }
-  }
-
-  $('f').addEventListener('submit', function(e){
-    e.preventDefault();
-    if(S.busy) return;
-    var c = { layout:val('layout'), lines:val('lines'), look:val('look') };
-    var name = $('name').value.trim(), email = $('email').value.trim();
-    $('l-name').classList.toggle('bad', !name);
-    $('l-email').classList.toggle('bad', !/^\S+@\S+\.\S+$/.test(email));
-    if(!S.photo){ err('Add a photo of your room first.'); $('drop').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-    if(!c.look || !c.lines || !c.layout){ err('Pick a room you love, the shapes you like, and a setup.'); return; }
-    if(!name || !/^\S+@\S+\.\S+$/.test(email)){ err('Add your name and email so I can follow up.'); return; }
-    if(usedToday() >= DAILY){ err('That’s ' + DAILY + ' renders today. Text me at (734) 249-8126 and I’ll sketch more ideas for your room.'); return; }
-    err('');
-    S.busy = true; $('go').disabled = true; $('go').textContent = 'Rendering…';
-    waiting(true);
-    $('result').scrollIntoView({ behavior:'smooth', block:'start' });
-
-    var lead = S.leadSent ? Promise.resolve() : fetch(ENDPOINT, {
-      method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
-      body: JSON.stringify({
-        _subject:'Render tool lead: ' + name, name:name, email:email, phone:$('phone').value.trim(), city:$('city').value.trim(),
-        source:'Render tool', favorite_room:NAMES.look[c.look], style:NAMES.lines[c.lines], layout:NAMES.layout[c.layout]
-      })
-    }).then(function(r){ if(r.ok) S.leadSent = true; }).catch(function(){});
-
-    var ctl = window.AbortController ? new AbortController() : null;
-    var kill = setTimeout(function(){ if(ctl) ctl.abort(); }, 150000);
-    var render = fetch('/api/render', {
-      method:'POST', headers:{ 'Content-Type':'application/json' }, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({ photo:S.photo, layout:c.layout, lines:c.lines, look:c.look, website:$('website').value })
-    }).then(function(r){ return r.json().catch(function(){ return { error:'The render didn’t come through. Try again in a minute.' }; }); });
-
-    Promise.all([lead, render]).then(function(res){
-      var j = res[1] || {};
-      if(!j.image){ throw new Error(j.error || 'The render didn’t come through. Try again in a minute.'); }
-      addUse();
-      $('out').src = j.image; $('dl').href = j.image;
-      var from = FROM[c.layout];
-      $('estLbl').textContent = NAMES.layout[c.layout] + ' · ' + NAMES.look[c.look];
-      $('estH').innerHTML = c.layout === 'notsure' ? 'Most rooms start around <em>' + money(from) + '</em>' : 'Rooms like this start around <em>' + money(from) + '</em>';
-      $('estP').textContent = 'That’s the starting price for the build with a 4′ × 8′ foam pit. Paint, murals, stairs and extras add to it. Your firm price comes with your design after a free visit.';
-      var body = 'Hi Johnny, I made a playroom render on your site (' + NAMES.layout[c.layout] + ', ' + NAMES.look[c.look] + '). I’d like to book the free visit.';
-      $('sms').href = 'sms:+17342498126?&body=' + encodeURIComponent(body);
-      var left = DAILY - usedToday();
-      $('left').textContent = left > 0 ? 'You can try ' + left + ' more style' + (left === 1 ? '' : 's') + ' today.' : 'That’s all the renders for today. Text me for more ideas.';
-      $('again').hidden = left <= 0;
-      waiting(false);
-      $('result').scrollIntoView({ behavior:'smooth', block:'start' });
-      if(window.umami) try{ umami.track('render', { layout:c.layout, look:c.look }); }catch(_){}
-    }).catch(function(ex){
-      $('result').hidden = true;
-      err(ex && ex.name === 'AbortError' ? 'That took too long. Try again in a minute.' : (ex && ex.message) || 'The render didn’t come through. Try again in a minute.');
-      $('go').scrollIntoView({ behavior:'smooth', block:'center' });
-    }).then(function(){
-      clearTimeout(kill); clearInterval(timer);
-      S.busy = false; $('go').disabled = false; $('go').textContent = 'Render my playroom';
-    });
-  });
-
-  $('again').addEventListener('click', function(){
-    $('look').scrollIntoView({ behavior:'smooth', block:'center' });
-  });
-})();
-</script>
+<script src="quiz.js" defer></script>
 </body>
 </html>

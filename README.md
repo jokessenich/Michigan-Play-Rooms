@@ -8,7 +8,8 @@ No build step, no dependencies. One HTML file plus images.
 ```
 index.html          the home page — markup, styles and script
 services.html       services & pricing page (Design $2,000 / Design + Build from $9,000)
-design.html         "See it in your room": photo + style picks -> AI concept render + starting price
+design.html         landing page for the render quiz (opens it automatically)
+quiz.js             the render quiz popup; any link with data-quiz opens it
 api/render.js       Vercel function behind design.html (calls OpenAI image edits)
 vercel.json         gives the render function up to 120 seconds
 img/
@@ -61,9 +62,9 @@ Ground `--cream`, accent `--glow`, plus six climbing-hold colours `--h1c` to `--
 
 ## Render tool (design.html)
 
-Customers upload a room photo, pick a setup, curvy/straight, theme and colors, and leave
-name + email. The lead goes to Formspree first (subject "Render tool lead"), then
-`/api/render` sends the photo to OpenAI and shows the concept render with a starting price.
+A popup quiz (quiz.js): customers tap their favorite room, shapes and setup, can add an
+inspiration photo and a photo of their room (both optional), and leave name + phone. The lead goes to Formspree first (subject "Render tool lead"), then
+`/api/render` asks OpenAI for the render (in their room if they sent a photo) and shows the concept render with a starting price.
 
 **Switching it on:** in Vercel > Project > Settings > Environment Variables, add
 `OPENAI_API_KEY` (Production), then redeploy. Until then the page says it isn't switched on yet.
@@ -75,4 +76,5 @@ Optional variables: `OPENAI_IMAGE_MODEL` (default `gpt-image-1`) and `RENDER_QUA
 Limits: 3 renders per browser per day, about 4 per hour per IP address, and the function only
 answers requests from michiganplayrooms.com.
 
-**Starting prices** on the page are in `FROM` and the layout cards in design.html.
+**Starting prices** are in `SETUPS` at the top of quiz.js. The picture choices live in img/looks,
+img/shapes and img/layouts, and their AI descriptions are in api/render.js.
