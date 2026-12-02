@@ -93,6 +93,8 @@ h1 em{font-style:normal;color:var(--glow)}
 .pic .in{padding:6px 6px 10px;gap:8px}
 .pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:9px}
 .pic b{padding:0 6px}
+.pic .pr{padding:0 6px}
+.wide{grid-column:1/-1}
 .sw{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
 .sw i{flex:1}
 
@@ -131,7 +133,7 @@ h1 em{font-style:normal;color:var(--glow)}
 .foot a{color:var(--glow-hi)}
 
 @media (max-width:960px){.nav-links{display:none}.o5{grid-template-columns:repeat(3,minmax(0,1fr))}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.est{grid-template-columns:1fr}}
-@media (max-width:600px){body{font-size:16.5px}.mark{font-size:16.5px;gap:8px}.mark img{height:28px}.nav .btn{font-size:13.5px;padding:9px 15px}.nav-in{gap:12px;height:60px}.nav-tel{display:none}.o2,.frow{grid-template-columns:1fr}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.opt .in{padding:12px}.o5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){body{font-size:16.5px}.mark{font-size:16.5px;gap:8px}.mark img{height:28px}.nav .btn{font-size:13.5px;padding:9px 15px}.nav-in{gap:12px;height:60px}.nav-tel{display:none}.o2,.frow{grid-template-columns:1fr}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.opt .in{padding:12px}.o5{grid-template-columns:repeat(2,minmax(0,1fr))}#layout,#look{grid-template-columns:repeat(2,minmax(0,1fr))}.pic .in{padding:5px 5px 9px}.pic b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -203,15 +205,14 @@ h1 em{font-style:normal;color:var(--glow)}
     </section>
 
     <section class="step">
-      <div class="sh"><span class="sn">04</span><h2>What kind of setup?</h2></div>
-      <p class="hint">Not sure? Pick "Help me choose" and the render will fit what your room can hold.</p>
-      <div class="opts o3" id="layout">
-        <label class="opt"><input type="radio" name="layout" value="single"><span class="in"><b>Single Run</b><small>Platform, foam pit and climbing wall along one wall</small><span class="pr">from $10,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="twin"><span class="in"><b>Twin Platform</b><small>A platform on each side of the foam pit</small><span class="pr">from $12,500</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="lshape"><span class="in"><b>L-Shape</b><small>A platform that wraps two walls around a big pit</small><span class="pr">from $13,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="double"><span class="in"><b>Double Decker</b><small>Single Run with a two-story clubhouse</small><span class="pr">from $15,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="lclub"><span class="in"><b>L Clubhouse</b><small>The L-Shape with a clubhouse on top</small><span class="pr">from $18,000</span></span></label>
-        <label class="opt"><input type="radio" name="layout" value="notsure"><span class="in"><b>Help me choose</b><small>Fit the best setup to my room</small><span class="pr">most from $10,000</span></span></label>
+      <div class="sh"><span class="sn">04</span><h2>Which setup?</h2></div>
+      <p class="hint">Same room, four ways to build it. Not sure? Pick "Help me choose" and the render will fit what your room can hold.</p>
+      <div class="opts o2" id="layout">
+        <label class="opt pic"><input type="radio" name="layout" value="single"><span class="in"><img src="img/layouts/single.jpg" alt="Single Run playroom layout" width="900" height="600" loading="lazy"><b>Single Run</b><span class="pr">from $10,000</span></span></label>
+        <label class="opt pic"><input type="radio" name="layout" value="lshape"><span class="in"><img src="img/layouts/lshape.jpg" alt="L-Shape playroom layout" width="900" height="600" loading="lazy"><b>L-Shape</b><span class="pr">from $13,000</span></span></label>
+        <label class="opt pic"><input type="radio" name="layout" value="double"><span class="in"><img src="img/layouts/double.jpg" alt="Clubhouse playroom layout" width="900" height="600" loading="lazy"><b>Clubhouse</b><span class="pr">from $15,000</span></span></label>
+        <label class="opt pic"><input type="radio" name="layout" value="twinclub"><span class="in"><img src="img/layouts/twinclub.jpg" alt="Twin Clubhouse playroom layout" width="900" height="600" loading="lazy"><b>Twin Clubhouse</b><span class="pr">from $22,000</span></span></label>
+        <label class="opt wide"><input type="radio" name="layout" value="notsure"><span class="in"><b>Help me choose</b><small>Fit the best setup to my room. Most rooms start around $10,000.</small></span></label>
       </div>
     </section>
 
@@ -278,11 +279,11 @@ h1 em{font-style:normal;color:var(--glow)}
   var ENDPOINT = 'https://formspree.io/f/xjyvegab';
   var DAILY = 3;
   var NAMES = {
-    layout:{single:'Single Run',twin:'Twin Platform',lshape:'L-Shape',double:'Double Decker',lclub:'L Clubhouse',notsure:'Help me choose'},
+    layout:{single:'Single Run',lshape:'L-Shape',double:'Clubhouse',twinclub:'Twin Clubhouse',notsure:'Help me choose'},
     lines:{curvy:'Curvy',straight:'Straight'},
     look:{coastal:'Coastal blues',peaks:'Mountain peaks',ribbons:'Rainbow ribbons',forest:'Forest',lake:'Michigan lake',pony:'Pastel rainbow'}
   };
-  var FROM = {single:10000,twin:12500,lshape:13000,double:15000,lclub:18000,notsure:10000};
+  var FROM = {single:10000,lshape:13000,double:15000,twinclub:22000,notsure:10000};
   var $ = function(id){ return document.getElementById(id); };
   var S = { photo:null, leadSent:false, busy:false };
 
