@@ -133,7 +133,7 @@ h1 em{font-style:normal;color:var(--glow)}
 .foot a{color:var(--glow-hi)}
 
 @media (max-width:960px){.nav-links{display:none}.o5{grid-template-columns:repeat(3,minmax(0,1fr))}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.est{grid-template-columns:1fr}}
-@media (max-width:600px){body{font-size:16.5px}.mark{font-size:16.5px;gap:8px}.mark img{height:28px}.nav .btn{font-size:13.5px;padding:9px 15px}.nav-in{gap:12px;height:60px}.nav-tel{display:none}.o2,.frow{grid-template-columns:1fr}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.opt .in{padding:12px}.o5{grid-template-columns:repeat(2,minmax(0,1fr))}#layout,#look{grid-template-columns:repeat(2,minmax(0,1fr))}.pic .in{padding:5px 5px 9px}.pic b{font-size:15px}}
+@media (max-width:600px){body{font-size:16.5px}.mark{font-size:16.5px;gap:8px}.mark img{height:28px}.nav .btn{font-size:13.5px;padding:9px 15px}.nav-in{gap:12px;height:60px}.nav-tel{display:none}.o2,.frow{grid-template-columns:1fr}.o3{grid-template-columns:repeat(2,minmax(0,1fr))}.opt .in{padding:12px}.o5{grid-template-columns:repeat(2,minmax(0,1fr))}#layout,#look,#lines{grid-template-columns:repeat(2,minmax(0,1fr))}.pic .in{padding:5px 5px 9px}.pic b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -193,14 +193,13 @@ h1 em{font-style:normal;color:var(--glow)}
     </section>
 
     <section class="step">
-      <div class="sh"><span class="sn">03</span><h2>Curvy or straight?</h2></div>
+      <div class="sh"><span class="sn">03</span><h2>Which shapes do you like?</h2></div>
+      <p class="hint">Same room, same build. Just the doors, windows and lines change.</p>
       <div class="opts o2" id="lines">
-        <label class="opt"><input type="radio" name="lines" value="curvy"><span class="in">
-          <svg width="96" height="44" viewBox="0 0 96 44" aria-hidden="true"><path d="M6 42V26a14 14 0 0 1 28 0v16M40 42V18a12 12 0 0 1 24 0v24M70 42c0-10 6-16 10-16s10 6 10 16" fill="none" stroke="#1B2A20" stroke-width="2.6" stroke-linecap="round"/></svg>
-          <b>Curvy</b><small>Arches, rounded corners, soft wavy shapes</small></span></label>
-        <label class="opt"><input type="radio" name="lines" value="straight"><span class="in">
-          <svg width="96" height="44" viewBox="0 0 96 44" aria-hidden="true"><path d="M6 42V16h26v26M40 42V8h22v34M70 42V24l10-10 10 10v18" fill="none" stroke="#1B2A20" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
-          <b>Straight</b><small>Clean lines, square openings, bold geometric shapes</small></span></label>
+        <label class="opt pic"><input type="radio" name="lines" value="clean"><span class="in"><img src="img/shapes/clean.jpg" alt="Clean &amp; simple playroom shapes" width="900" height="600" loading="lazy"><b>Clean &amp; simple</b></span></label>
+        <label class="opt pic"><input type="radio" name="lines" value="arches"><span class="in"><img src="img/shapes/arches.jpg" alt="Soft arches playroom shapes" width="900" height="600" loading="lazy"><b>Soft arches</b></span></label>
+        <label class="opt pic"><input type="radio" name="lines" value="flowing"><span class="in"><img src="img/shapes/flowing.jpg" alt="Curvy &amp; flowing playroom shapes" width="900" height="600" loading="lazy"><b>Curvy &amp; flowing</b></span></label>
+        <label class="opt pic"><input type="radio" name="lines" value="geometric"><span class="in"><img src="img/shapes/geometric.jpg" alt="Playful geometric playroom shapes" width="900" height="600" loading="lazy"><b>Playful geometric</b></span></label>
       </div>
     </section>
 
@@ -280,7 +279,7 @@ h1 em{font-style:normal;color:var(--glow)}
   var DAILY = 3;
   var NAMES = {
     layout:{single:'Single Run',lshape:'L-Shape',double:'Clubhouse',twinclub:'Twin Clubhouse',notsure:'Help me choose'},
-    lines:{curvy:'Curvy',straight:'Straight'},
+    lines:{clean:'Clean & simple',arches:'Soft arches',flowing:'Curvy & flowing',geometric:'Playful geometric'},
     look:{coastal:'Coastal blues',peaks:'Mountain peaks',ribbons:'Rainbow ribbons',forest:'Forest',lake:'Michigan lake',pony:'Pastel rainbow'}
   };
   var FROM = {single:12000,lshape:15000,double:17000,twinclub:24000,notsure:12000};
@@ -350,7 +349,7 @@ h1 em{font-style:normal;color:var(--glow)}
     $('l-name').classList.toggle('bad', !name);
     $('l-email').classList.toggle('bad', !/^\S+@\S+\.\S+$/.test(email));
     if(!S.photo){ err('Add a photo of your room first.'); $('drop').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-    if(!c.look || !c.lines || !c.layout){ err('Pick a room you love, curvy or straight, and a setup.'); return; }
+    if(!c.look || !c.lines || !c.layout){ err('Pick a room you love, the shapes you like, and a setup.'); return; }
     if(!name || !/^\S+@\S+\.\S+$/.test(email)){ err('Add your name and email so I can follow up.'); return; }
     if(usedToday() >= DAILY){ err('That’s ' + DAILY + ' renders today. Text me at (734) 249-8126 and I’ll sketch more ideas for your room.'); return; }
     err('');

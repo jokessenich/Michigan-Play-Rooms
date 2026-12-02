@@ -11,8 +11,10 @@ const LAYOUTS = {
   notsure: 'a raised birch platform with a wood railing, a foam pit with padded rims, a climbing wall with holds, a rope cargo net and monkey bars, arranged to fit this particular room as well as possible'
 };
 const LINES = {
-  curvy: 'Soft, curvy design language: arched openings, rounded corners and wavy, flowing shapes in the painted mural.',
-  straight: 'Clean, straight design language: square openings, crisp edges and bold geometric shapes in the painted mural.'
+  clean: 'Clean, simple shapes: straight lines, square and rectangular openings with softly rounded corners, crisp edges, and a calm mural with straight horizon lines.',
+  arches: 'Soft arched shapes: tall arched doorways and arched windows trimmed in a contrasting color, rounded top corners on the structure, and gently wavy lines in the mural.',
+  flowing: 'Curvy, flowing shapes: a wavy, swooping roofline, round porthole windows, curved deck edges and a curved foam pit rim, arched tunnel openings, and swirling, flowing lines in the mural.',
+  geometric: 'Playful geometric shapes: peaked roof lines, triangle and pentagon-shaped windows and doorways, angled tunnel openings, and bold angular shapes in the mural.'
 };
 const LOOKS = {
   coastal: 'Mural and colors: soft layered hills painted in light, medium and deep blue across the walls on a cream background, with one big golden-yellow sun. Navy and blue padding, foam cubes in navy, light blue and cream, monkey bar rungs alternating blue and yellow, climbing holds in navy, yellow and cream.',
@@ -88,7 +90,7 @@ module.exports = async (req, res) => {
   if (b.website) { res.status(400).json({ error: 'Bad request.' }); return; } // honeypot
   const c = { layout: b.layout, lines: b.lines, look: b.look };
   if (!LAYOUTS[c.layout] || !LINES[c.lines] || !LOOKS[c.look]) {
-    res.status(400).json({ error: 'Pick a room you love, a shape style and a setup first.' }); return;
+    res.status(400).json({ error: 'Pick a room you love, the shapes you like and a setup first.' }); return;
   }
   const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.photo || ''));
   if (!m) { res.status(400).json({ error: 'Add a photo of your room first.' }); return; }
