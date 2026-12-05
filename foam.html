@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b5ab1fa2-ea72-49f1-9d8f-01fe64be636c"></script>
+<script defer src="track.js"></script>
 <style>
 :root{
   --forest:#1B2A20; --pine:#3B6045; --paper:#FBF8F1; --line:#E6DECD; --text:#2B2318; --muted:#6E6152;
@@ -129,7 +130,7 @@ h1{font-size:clamp(32px,3.8vw,46px);margin:8px 0 8px}
       </div>
 
 
-      <a class="btn" id="buy" href="https://buy.stripe.com/dRmbJ1e0hgLMg2JeX357W06">Buy now</a>
+      <a class="btn" id="buy" href="https://buy.stripe.com/dRmbJ1e0hgLMg2JeX357W06" data-track="shop-buy" data-track-wait>Buy now</a>
       <p class="alt" id="qtyNote">Want more than one refill? Choose how many at checkout.</p>
       <p class="alt">Questions first? <a id="order" href="sms:+17342498126">Text me</a> or call <a href="tel:+17342498126">(734) 249-8126</a>.</p>
     </div>
@@ -202,6 +203,7 @@ h1{font-size:clamp(32px,3.8vw,46px);margin:8px 0 8px}
     $('price').textContent = money(z.price);
     $('sizeLbl').textContent = z.name + ' · ' + z.cubes + ' cubes';
     $('buy').href = 'https://buy.stripe.com/' + LINKS[z.id][key(S.color)];
+    $('buy').setAttribute('data-track-size', z.id); $('buy').setAttribute('data-track-color', S.color); $('buy').setAttribute('data-track-price', String(z.price));
     $('colorLbl').textContent = S.color;
     $('sizes').innerHTML = SIZES.map(function(s){ return '<button type="button" data-s="'+s.id+'" aria-pressed="'+(s.id===S.size)+'">'+s.name+'</button>'; }).join('');
     $('sw').innerHTML = COLORS.map(function(c){ return '<button type="button" data-c="'+c[0]+'" style="background:'+c[1]+'" aria-pressed="'+(c[0]===S.color)+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>'; }).join('');
@@ -212,8 +214,9 @@ h1{font-size:clamp(32px,3.8vw,46px);margin:8px 0 8px}
     $('order').href = 'sms:+17342498126?&body=' + encodeURIComponent(msg);
   }
   document.addEventListener('click', function(e){
-    var s = e.target.closest('[data-s]'); if(s){ S.size = s.dataset.s; render(); return; }
+    var s = e.target.closest('[data-s]'); if(s){ S.size = s.dataset.s; render(); if(window.mpTrack) mpTrack('shop-size', { size: S.size }); return; }
     var c = e.target.closest('[data-c]');
+    if(c && window.mpTrack) mpTrack('shop-color', { color: c.dataset.c });
     if(c){
       S.color = c.dataset.c; render();
       // jump back to the cube photo so the new color shows
@@ -223,6 +226,7 @@ h1{font-size:clamp(32px,3.8vw,46px);margin:8px 0 8px}
       return;
     }
     var t = e.target.closest('[data-img]');
+    if(t && window.mpTrack) mpTrack('shop-photo', { photo: t.dataset.img.split('/').pop() });
     if(t){
       [].forEach.call(document.querySelectorAll('#thumbs button'), function(b){ b.setAttribute('aria-pressed', String(b === t)); });
       $('main').src = t.dataset.img; $('main').alt = t.dataset.alt;

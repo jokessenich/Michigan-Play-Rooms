@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Space+Mono&display=swap" rel="stylesheet">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b5ab1fa2-ea72-49f1-9d8f-01fe64be636c"></script>
+<script defer src="track.js"></script>
   <style>
 :root{
   --cream:#1B2A20; --night:#131E17; --lift:#243727; --forest:#3B6045;
@@ -407,13 +408,13 @@ h1 em{font-style:normal;color:var(--glow)}
     <span class="eyebrow">Layouts</span>
     <h1>Five ways to <em>start.</em></h1>
     <p class="lede">Every playroom is built to fit your room. These are the layouts families start from, with starting prices for a 4&prime; &times; 8&prime; or 5&prime; &times; 10&prime; foam pit and the upgrades you see in each photo.</p>
-    <ul class="jump"><li><a href="#single-run">Single Run</a></li><li><a href="#double-decker">Double Decker</a></li><li><a href="#l-shape">L-Shape</a></li><li><a href="#l-clubhouse">L Clubhouse</a></li><li><a href="#twin-platform">Twin Platform</a></li></ul>
+    <ul class="jump"><li><a href="#single-run" data-track="layout-jump" data-track-layout="single-run">Single Run</a></li><li><a href="#double-decker" data-track="layout-jump" data-track-layout="double-decker">Double Decker</a></li><li><a href="#l-shape" data-track="layout-jump" data-track-layout="l-shape">L-Shape</a></li><li><a href="#l-clubhouse" data-track="layout-jump" data-track-layout="l-clubhouse">L Clubhouse</a></li><li><a href="#twin-platform" data-track="layout-jump" data-track-layout="twin-platform">Twin Platform</a></li></ul>
   </div>
 </header>
 
 <section class="lays">
   <div class="wrap">
-<article class="lay rise" id="single-run">
+<article class="lay rise" id="single-run" data-view="layout-single-run">
   <figure class="lay-img"><img src="img/layouts-page/single-run.jpg" alt="Single run playroom: raised platform with a ladder, foam pit, climbing wall, rope net and monkey bars along one wall" width="1200" height="900" loading="eager"></figure>
   <div class="lay-body">
     <span class="lay-no">No. 01</span>
@@ -435,7 +436,7 @@ h1 em{font-style:normal;color:var(--glow)}
     <a class="btn btn-glow" href="design.html" data-quiz>See it in your room</a>
   </div>
 </article>
-<article class="lay rise flip" id="double-decker">
+<article class="lay rise flip" id="double-decker" data-view="layout-double-decker">
   <figure class="lay-img"><img src="img/layouts-page/double-decker.jpg" alt="Double decker clubhouse playroom: two-story clubhouse with stairs, monkey bars over the foam pit, painted climbing wall, rope net, climbing rope and floor mats" width="512" height="384" loading="lazy"></figure>
   <div class="lay-body">
     <span class="lay-no">No. 02</span>
@@ -457,7 +458,7 @@ h1 em{font-style:normal;color:var(--glow)}
     <a class="btn btn-glow" href="design.html" data-quiz>See it in your room</a>
   </div>
 </article>
-<article class="lay rise" id="l-shape">
+<article class="lay rise" id="l-shape" data-view="layout-l-shape">
   <figure class="lay-img"><img src="img/layouts-page/l-shape.jpg" alt="L-shaped playroom: platform with railing wrapping two walls around a large foam pit, stairs, a tunnel under the platform, monkey bars, rope net, climbing wall and a mountain mural" width="1400" height="933" loading="lazy"></figure>
   <div class="lay-body">
     <span class="lay-no">No. 03</span>
@@ -479,7 +480,7 @@ h1 em{font-style:normal;color:var(--glow)}
     <a class="btn btn-glow" href="design.html" data-quiz>See it in your room</a>
   </div>
 </article>
-<article class="lay rise flip" id="l-clubhouse">
+<article class="lay rise flip" id="l-clubhouse" data-view="layout-l-clubhouse">
   <figure class="lay-img"><img src="img/layouts-page/l-clubhouse.jpg" alt="L-shaped playroom with a clubhouse on the platform: ladders, a tunnel under the platform, monkey bars, rope net over a sunset mural, painted climbing wall and foam pit" width="1400" height="1050" loading="lazy"></figure>
   <div class="lay-body">
     <span class="lay-no">No. 04</span>
@@ -501,7 +502,7 @@ h1 em{font-style:normal;color:var(--glow)}
     <a class="btn btn-glow" href="design.html" data-quiz>See it in your room</a>
   </div>
 </article>
-<article class="lay rise" id="twin-platform">
+<article class="lay rise" id="twin-platform" data-view="layout-twin-platform">
   <figure class="lay-img"><img src="img/layouts-page/twin-platform.jpg" alt="Two-sided playroom: platforms on both sides of a foam pit with climbing ramps, tunnels under each platform, monkey bars, a rope net, a climbing wall, a mountain mural and floor mats" width="512" height="384" loading="lazy"></figure>
   <div class="lay-body">
     <span class="lay-no">No. 05</span>
@@ -527,7 +528,7 @@ h1 em{font-style:normal;color:var(--glow)}
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band" data-area="bottom-banner" data-view="bottom-banner">
   <div class="wrap cta-in rise">
     <div>
       <h2>Thinking about your basement?</h2>

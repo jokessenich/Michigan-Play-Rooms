@@ -16,6 +16,7 @@
 
   var CSS = '\
 .mpq{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,16,12,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s}\
+.mpq[hidden]{display:none}\
 .mpq.on{opacity:1}\
 .mpq *{box-sizing:border-box}\
 .mpq-card{position:relative;width:100%;max-width:760px;max-height:calc(100dvh - 48px);display:flex;flex-direction:column;background:#F8F2E4;color:#2B2318;border-radius:20px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);overflow:hidden;font-family:"Karla","Helvetica Neue",Arial,sans-serif;font-size:16.5px;line-height:1.55;transform:translateY(14px) scale(.98);transition:transform .25s cubic-bezier(.34,1.4,.64,1)}\
@@ -80,7 +81,9 @@
 @media (prefers-reduced-motion:reduce){.mpq,.mpq-card,.mpq-pick,.mpq-bar i{transition:none!important}}';
 
   var S = { step:0, look:'', lines:'', layout:'', inspo:null, room:null, leadSent:false, busy:false, name:'', phone:'', email:'', city:'', ok:false };
-  var el, body, lastFocus, timer;
+  var el, body, lastFocus, timer, t0;
+  // Umami events (see track.js). Funnel: quiz-step -> quiz-submit -> render-done / render-fail.
+  function T(n, d){ try{ if(window.mpTrack) mpTrack(n, d || {}); else if(window.umami) umami.track(n, d || {}); }catch(_){} }
 
   function h(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function name(list, k){ for(var i=0;i<list.length;i++) if(list[i][0]===k) return list[i][1]; return ''; }
@@ -121,10 +124,10 @@
     el.hidden = false; document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(function(){ el.classList.add('on'); });
     if(!S.busy && S.step < STEPS.length) go(S.step);
-    if(window.umami) try{ umami.track('quiz-open'); }catch(_){}
   }
   function close(){
     if(!el) return;
+    if(!el.hidden) T('quiz-close', { at: S.busy ? 'waiting' : (STEPS[S.step] || 'result') });
     el.classList.remove('on'); document.documentElement.style.overflow = '';
     setTimeout(function(){ el.hidden = true; }, 180);
     if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -153,7 +156,7 @@
   function go(n){
     S.step = n; clearInterval(timer);
     var k = STEPS[n], html = '';
-    if(n < STEPS.length) top(n, 'Step ' + (n+1) + ' of ' + STEPS.length);
+    if(n < STEPS.length){ top(n, 'Step ' + (n+1) + ' of ' + STEPS.length); T('quiz-step', { step: (n+1) + '-' + STEPS[n] }); }
     if(k === 'look'){
       html = '<h2>Which room do you love?</h2><p class="sub">Don’t overthink it. Tap the one your family would love most.</p>' + picks(LOOKS, 'look', 'looks', 3);
     } else if(k === 'lines'){
@@ -200,15 +203,15 @@
     if(!el || el.hidden) return;
     var p = e.target.closest('.mpq-pick');
     if(p){
-      S[p.dataset.k] = p.dataset.v;
+      S[p.dataset.k] = p.dataset.v; T('quiz-pick', { question: p.dataset.k, answer: p.dataset.v });
       body.querySelectorAll('.mpq-pick').forEach(function(b){ b.setAttribute('aria-pressed', b === p ? 'true' : 'false'); });
       var at = S.step; setTimeout(function(){ if(S.step === at) go(at+1); }, 260);
       return;
     }
-    if(e.target.closest('[data-skip]')){ S[STEPS[S.step]] = null; go(S.step+1); return; }
+    if(e.target.closest('[data-skip]')){ T('quiz-skip', { photo: STEPS[S.step] }); S[STEPS[S.step]] = null; go(S.step+1); return; }
     if(e.target.closest('[data-next]')){ go(S.step+1); return; }
     if(e.target.closest('[data-render]')){ submit(); return; }
-    if(e.target.closest('[data-again]')){ go(0); return; }
+    if(e.target.closest('[data-again]')){ T('render-again'); go(0); return; }
   }
 
   function onChange(e){
@@ -216,7 +219,7 @@
     var key = t.dataset.up;
     shrink(t.files[0], key === 'room' ? 1536 : 1024, function(out){
       if(!out){ alert('That photo couldn’t be opened. Try a JPG or PNG.'); return; }
-      S[key] = out; go(S.step);
+      S[key] = out; T('quiz-photo', { photo: key }); go(S.step);
     });
   }
 
@@ -233,17 +236,18 @@
     body.querySelector('[data-f=email]').classList.toggle('bad', !okEmail);
     var er = document.getElementById('mpq-err');
     function fail(m){ er.textContent = m; er.hidden = false; }
-    if(!okName || !okPhone || !S.email){ fail('Add your name, phone and email so I can reach you.'); return; }
-    if(!okEmail){ fail('That email doesn’t look right.'); return; }
+    if(!okName || !okPhone || !S.email){ T('quiz-form-error', { missing: [!okName&&'name', !okPhone&&'phone', !S.email&&'email'].filter(Boolean).join(',') }); fail('Add your name, phone and email so I can reach you.'); return; }
+    if(!okEmail){ T('quiz-form-error', { missing: 'bad-email' }); fail('That email doesn’t look right.'); return; }
     if(!S.look || !S.lines || !S.layout){ go(!S.look ? 0 : !S.lines ? 1 : 2); return; }
-    if(used() >= DAILY){ fail('That’s ' + DAILY + ' renders today. Text me at (734) 249-8126 and I’ll sketch more ideas for your room.'); return; }
+    if(used() >= DAILY){ T('render-limit'); fail('That’s ' + DAILY + ' renders today. Text me at (734) 249-8126 and I’ll sketch more ideas for your room.'); return; }
 
     S.busy = true;
     var c = { look:S.look, lines:S.lines, layout:S.layout };
+    T('quiz-submit', { setup:c.layout, look:c.look, shapes:c.lines, room_photo:S.room?'yes':'no', inspo_photo:S.inspo?'yes':'no', consent:S.ok?'yes':'no' });
     top(STEPS.length, 'Building your playroom');
     body.innerHTML = '<div class="mpq-wait"><h2 id="mpq-wh">Framing the platform…</h2><p class="sub" style="margin-bottom:0">This usually takes about a minute. Keep this open.</p><div class="mpq-bar"><i id="mpq-wb"></i></div></div>';
     focusHead();
-    var t0 = Date.now(), msgs = ['Framing the platform…','Filling the foam pit…','Hanging the monkey bars…','Painting the mural…','Almost there…'];
+    t0 = Date.now(); var msgs = ['Framing the platform…','Filling the foam pit…','Hanging the monkey bars…','Painting the mural…','Almost there…'];
     timer = setInterval(function(){
       var s = (Date.now()-t0)/1000, b = document.getElementById('mpq-wb'), hd = document.getElementById('mpq-wh');
       if(b) b.style.width = Math.min(95, s/70*100) + '%';
@@ -277,14 +281,15 @@
       body.innerHTML = '<figure class="mpq-shot"><img src="'+j.image+'" alt="Concept render of your playroom"><figcaption>Design concept</figcaption></figure>' +
         '<h2 class="mpq-price">' + h(name(SETUPS,c.layout)) + ' rooms start around <em>' + money(price(c.layout)) + '</em></h2>' +
         '<p class="sub" style="margin-bottom:0">That’s with a 4′ × 8′ foam pit, paint and a mural. Stairs, a bigger pit and other upgrades add to it. Your firm price comes with your design after a free visit. <a href="/layouts.html" style="color:#3B6045">See every layout and upgrade</a></p>' +
-        '<div class="mpq-row"><a class="mpq-btn" href="sms:+17342498126?&body='+encodeURIComponent(sms)+'">Text me to book your free visit</a></div>' +
-        '<div class="mpq-row" style="margin-top:10px"><a class="mpq-btn ghost" href="'+j.image+'" download="my-playroom-concept.jpg">Save the image</a>' +
+        '<div class="mpq-row" data-area="visualizer-result"><a class="mpq-btn" href="sms:+17342498126?&body='+encodeURIComponent(sms)+'">Text me to book your free visit</a></div>' +
+        '<div class="mpq-row" style="margin-top:10px"><a class="mpq-btn ghost" href="'+j.image+'" download="my-playroom-concept.jpg" data-track="render-save">Save the image</a>' +
         (left > 0 ? '<button type="button" class="mpq-btn ghost" data-again>Try another style</button>' : '') + '</div>' +
         '<p class="mpq-note">' + (left > 0 ? 'You can try ' + left + ' more style' + (left===1?'':'s') + ' today.' : 'That’s all the renders for today. Text me for more ideas.') + '</p>';
       S.step = STEPS.length + 1; focusHead();
-      if(window.umami) try{ umami.track('render', c); }catch(_){}
+      T('render-done', { setup:c.layout, look:c.look, room_photo:S.room?'yes':'no', seconds: Math.round((Date.now()-t0)/1000) });
     }).catch(function(ex){
       clearInterval(timer);
+      T('render-fail', { reason: ex && ex.name === 'AbortError' ? 'timeout' : String((ex && ex.message) || 'unknown').slice(0,60) });
       go(STEPS.length - 1);
       var er = document.getElementById('mpq-err');
       er.textContent = ex && ex.name === 'AbortError' ? 'That took too long. Try again in a minute.' : (ex && ex.message) || 'The render didn’t come through. Try again in a minute.';
@@ -295,6 +300,7 @@
   /* Popup card that invites visitors to try the Playroom Visualizer.
      Shows after 10 seconds or once they scroll halfway, at most once a week, never on the visualizer page itself.
      Centered card over a dimmed page; compact on phones. */
+  var ctaWhy = 'timer';
   var CTA_KEY = 'mp-cta', DONE_KEY = 'mp-viz-done', WEEK = 7*24*3600*1000, cta, ctaTimer, ctaFocus;
   // Saved in this browser once someone sends their info through the Visualizer: they never see the popup again.
   function vizDone(){ return store(DONE_KEY) === '1'; }
@@ -348,17 +354,17 @@
       '<button type="button" class="mpc-no">No thanks</button></div></div>';
     document.body.appendChild(cta);
     document.documentElement.style.overflow = 'hidden';
-    cta.addEventListener('click', function(e){ if(e.target === cta) ctaHide(); });
-    cta.querySelector('.mpc-go').onclick = function(){ ctaHide(); open(); if(window.umami) try{ umami.track('cta-click'); }catch(_){} };
-    cta.querySelector('.mpc-x').onclick = ctaHide;
-    cta.querySelector('.mpc-no').onclick = ctaHide;
+    cta.addEventListener('click', function(e){ if(e.target === cta){ T('popup-dismiss', { how:'outside' }); ctaHide(); } });
+    cta.querySelector('.mpc-go').onclick = function(){ T('popup-click'); T('visualizer-open', { from:'popup' }); ctaHide(); open(); };
+    cta.querySelector('.mpc-x').onclick = function(){ T('popup-dismiss', { how:'x' }); ctaHide(); };
+    cta.querySelector('.mpc-no').onclick = function(){ T('popup-dismiss', { how:'no-thanks' }); ctaHide(); };
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(cta){ cta.classList.add('on'); cta.querySelector('.mpc-go').focus({preventScroll:true}); } }); });
-    if(window.umami) try{ umami.track('cta-show'); }catch(_){}
+    T('popup-show', { trigger: ctaWhy });
   }
   window.addEventListener('scroll', function(){ if(cta && nearForm()) ctaHide(); }, { passive:true });
   function ctaScroll(){
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
-    if(max > 0 && window.scrollY / max >= 0.5) ctaShow();
+    if(max > 0 && window.scrollY / max >= 0.5){ ctaWhy = 'scroll'; ctaShow(); }
   }
   var CTA_TEST = /[?&]popup\b/.test(location.search); // add ?popup to any page to see it again (for testing)
   function ctaArm(){
@@ -370,7 +376,7 @@
   }
   document.addEventListener('keydown', function(e){
     if(!cta) return;
-    if(e.key === 'Escape'){ ctaHide(); return; }
+    if(e.key === 'Escape'){ T('popup-dismiss', { how:'esc' }); ctaHide(); return; }
     if(e.key === 'Tab'){
       var f = cta.querySelectorAll('button'), a = f[0], z = f[f.length-1];
       if(e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
@@ -387,6 +393,6 @@
   document.addEventListener('change', onChange);
   document.addEventListener('input', function(e){ if(e.target.id && e.target.id.indexOf('mpq-') === 0) save(); });
   document.addEventListener('change', function(e){ if(e.target.id === 'mpq-ok') save(); });
-  function auto(){ if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz') open(); else ctaArm(); }
+  function auto(){ if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz'){ T('visualizer-open', { from:'visualizer-page' }); open(); } else ctaArm(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
