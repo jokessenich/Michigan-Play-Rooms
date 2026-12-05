@@ -276,7 +276,7 @@
       top(STEPS.length, 'Your playroom');
       body.innerHTML = '<figure class="mpq-shot"><img src="'+j.image+'" alt="Concept render of your playroom"><figcaption>Design concept</figcaption></figure>' +
         '<h2 class="mpq-price">' + h(name(SETUPS,c.layout)) + ' rooms start around <em>' + money(price(c.layout)) + '</em></h2>' +
-        '<p class="sub" style="margin-bottom:0">That’s the starting price with a 4′ × 8′ foam pit. Paint, murals, stairs and extras add to it. Your firm price comes with your design after a free visit.</p>' +
+        '<p class="sub" style="margin-bottom:0">That’s with a 4′ × 8′ foam pit, paint and a mural. Stairs, a bigger pit and other upgrades add to it. Your firm price comes with your design after a free visit. <a href="/layouts.html" style="color:#3B6045">See every layout and upgrade</a></p>' +
         '<div class="mpq-row"><a class="mpq-btn" href="sms:+17342498126?&body='+encodeURIComponent(sms)+'">Text me to book your free visit</a></div>' +
         '<div class="mpq-row" style="margin-top:10px"><a class="mpq-btn ghost" href="'+j.image+'" download="my-playroom-concept.jpg">Save the image</a>' +
         (left > 0 ? '<button type="button" class="mpq-btn ghost" data-again>Try another style</button>' : '') + '</div>' +
