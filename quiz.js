@@ -312,7 +312,12 @@
     if(!cta) return; var c = cta; cta = null;
     c.classList.remove('on'); setTimeout(function(){ c.remove(); }, 300);
   }
+  function nearForm(){
+    var f = document.getElementById('waitlist'); if(!f) return false;
+    var r = f.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0;
+  }
   function ctaShow(){
+    if(nearForm()){ clearTimeout(ctaTimer); ctaTimer = setTimeout(ctaShow, 5000); return; } // never cover the booking form
     clearTimeout(ctaTimer); window.removeEventListener('scroll', ctaScroll);
     if(cta || ctaRecent() || (el && !el.hidden) || used() > 0) return;
     ctaMark();
@@ -333,6 +338,7 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(cta) cta.classList.add('on'); }); });
     if(window.umami) try{ umami.track('cta-show'); }catch(_){}
   }
+  window.addEventListener('scroll', function(){ if(cta && nearForm()) ctaHide(); }, { passive:true });
   function ctaScroll(){
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
     if(max > 0 && window.scrollY / max >= 0.5) ctaShow();
