@@ -12,7 +12,7 @@
   var SETUPS = [['single','Single Run',12000],['lshape','L-Shape',15000],['double','Clubhouse',17000],['twinclub','Twin Clubhouse',24000]];
   var STEPS = ['look','lines','layout','inspo','room','contact'];
   // Opt-in for marketing calls and texts. Unchecked by default and never required: the render works either way.
-  var CONSENT = 'Yes, Michigan Playrooms can call and text me at the number above with ideas, offers and updates, including by automated means. Not required to get a render or buy anything. Message and data rates may apply. Reply STOP to opt out.';
+  var CONSENT = 'Yes, Michigan Playrooms (Kessenich Contracting LLC) can call and text me at the number above with ideas, offers and updates, including by automated means. Not required to get a render or buy anything. Message and data rates may apply. Reply STOP to opt out.';
 
   var CSS = '\
 .mpq{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,16,12,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s}\
