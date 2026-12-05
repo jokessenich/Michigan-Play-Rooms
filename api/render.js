@@ -2,7 +2,8 @@
 // Makes a concept render of a Michigan Playrooms build: in the customer's own room when they send a
 // photo of it, otherwise in a typical finished basement. An optional inspiration photo guides the feel.
 // Needs the OPENAI_API_KEY environment variable, set in the Vercel dashboard.
-// Optional: OPENAI_IMAGE_MODEL (default gpt-image-1), RENDER_QUALITY (low | medium | high, default medium).
+// Optional: OPENAI_IMAGE_MODEL (tried first), RENDER_QUALITY (low | medium | high, default medium).
+// OpenAI retires image models now and then, so if one is gone the next model in MODELS is tried.
 
 const LAYOUTS = {
   single: 'a "single run" along the back wall: a raised birch platform about 4 feet high with a wood railing and a ladder, a cozy padded nook under the platform, a floor-level foam pit with a padded rim right beside it, a climbing wall with holds on the wall behind the pit, a freestanding rope cargo net panel in a birch frame at the end of the pit, and birch monkey bars hung from the ceiling over the pit',
@@ -64,30 +65,34 @@ function buildPrompt(c, hasRoom, hasInspo) {
   return parts.concat(STYLE_TAIL).join(' ');
 }
 
+const MODELS = [...new Set([process.env.OPENAI_IMAGE_MODEL, 'gpt-image-2.5-sunburst', 'gpt-image-2.6-sunburst', 'gpt-image-2.5-flare'].filter(Boolean))];
+function modelGone(out) {
+  return !out.ok && (out.status === 400 || out.status === 404) && /model/i.test(JSON.stringify(out.j)) && /does not exist|not found|invalid_value|deprecated|shut down/i.test(JSON.stringify(out.j));
+}
+
 function quality() {
   return ['low', 'medium', 'high'].includes(process.env.RENDER_QUALITY) ? process.env.RENDER_QUALITY : 'medium';
 }
 
-async function callEdits(key, prompt, images, withFidelity) {
+async function callEdits(key, model, prompt, images) {
   const form = new FormData();
-  form.append('model', process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1');
+  form.append('model', model);
   images.forEach((buf, i) => form.append(images.length > 1 ? 'image[]' : 'image', new Blob([buf], { type: 'image/jpeg' }), `img${i}.jpg`));
   form.append('prompt', prompt);
   form.append('size', '1536x1024');
   form.append('quality', quality());
   form.append('output_format', 'jpeg');
   form.append('output_compression', '85');
-  if (withFidelity) form.append('input_fidelity', 'high');
   const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: form });
   const j = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, j };
 }
 
-async function callGenerate(key, prompt) {
+async function callGenerate(key, model, prompt) {
   const r = await fetch('https://api.openai.com/v1/images/generations', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1', prompt, size: '1536x1024', quality: quality(), output_format: 'jpeg', output_compression: 85, n: 1 })
+    body: JSON.stringify({ model, prompt, size: '1536x1024', quality: quality(), output_format: 'jpeg', output_compression: 85, n: 1 })
   });
   const j = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, j };
@@ -125,11 +130,10 @@ module.exports = async (req, res) => {
   const images = [room, inspo].filter(Boolean);
   try {
     let out;
-    if (images.length) {
-      out = await callEdits(key, prompt, images, !!room);
-      if (!out.ok && out.status === 400 && /input_fidelity/i.test(JSON.stringify(out.j))) out = await callEdits(key, prompt, images, false);
-    } else {
-      out = await callGenerate(key, prompt);
+    for (const model of MODELS) {
+      out = images.length ? await callEdits(key, model, prompt, images) : await callGenerate(key, model, prompt);
+      if (!modelGone(out)) break;
+      console.error('model unavailable, trying next', model, JSON.stringify(out.j).slice(0, 200));
     }
     const b64 = out.ok && out.j && out.j.data && out.j.data[0] && out.j.data[0].b64_json;
     if (!b64) {
