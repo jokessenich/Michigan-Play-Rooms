@@ -257,6 +257,7 @@
         room_photo:S.room ? 'yes' : 'no', inspiration_photo:S.inspo ? 'yes' : 'no',
         marketing_consent:S.ok ? 'YES' : 'no', consent_text:S.ok ? CONSENT : '', consent_time:new Date().toISOString(), consent_page:location.href })
     }).then(function(r){ if(r.ok) S.leadSent = true; }).catch(function(){});
+    store(DONE_KEY, '1');
 
     var ctl = window.AbortController ? new AbortController() : null;
     var kill = setTimeout(function(){ if(ctl) ctl.abort(); }, 150000);
@@ -294,7 +295,9 @@
   /* Popup card that invites visitors to try the Playroom Visualizer.
      Shows after 10 seconds or once they scroll halfway, at most once a week, never on the visualizer page itself.
      Centered card over a dimmed page; compact on phones. */
-  var CTA_KEY = 'mp-cta', WEEK = 7*24*3600*1000, cta, ctaTimer, ctaFocus;
+  var CTA_KEY = 'mp-cta', DONE_KEY = 'mp-viz-done', WEEK = 7*24*3600*1000, cta, ctaTimer, ctaFocus;
+  // Saved in this browser once someone sends their info through the Visualizer: they never see the popup again.
+  function vizDone(){ return store(DONE_KEY) === '1'; }
   var CTA_CSS = '\
 .mpc-bg{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,16,12,.6);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}\
 .mpc-bg.on{opacity:1}\
@@ -330,7 +333,7 @@
   function ctaShow(){
     if(nearForm()){ clearTimeout(ctaTimer); ctaTimer = setTimeout(ctaShow, 5000); return; } // never cover the booking form
     clearTimeout(ctaTimer); window.removeEventListener('scroll', ctaScroll);
-    if(cta || ctaRecent() || (el && !el.hidden) || (used() > 0 && !CTA_TEST)) return;
+    if(cta || ctaRecent() || (el && !el.hidden) || ((used() > 0 || vizDone()) && !CTA_TEST)) return;
     ctaMark();
     var st = document.createElement('style'); st.textContent = CTA_CSS; document.head.appendChild(st);
     ctaFocus = document.activeElement;
@@ -361,7 +364,7 @@
   function ctaArm(){
     if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz') return;
     if(CTA_TEST){ try{ localStorage.removeItem(CTA_KEY); }catch(_){} ctaTimer = setTimeout(ctaShow, 2000); return; }
-    if(ctaRecent()) return;
+    if(ctaRecent() || vizDone()) return;
     ctaTimer = setTimeout(ctaShow, 10000);
     window.addEventListener('scroll', ctaScroll, { passive:true });
   }
