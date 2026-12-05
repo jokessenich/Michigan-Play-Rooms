@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foam Pit Cubes — Michigan Playrooms</title>
+<meta name="description" content="6-inch CertiPUR-US foam pit cubes for home playrooms. Mix up to three colors, buy just what your pit needs, delivered in Michigan.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Karla:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ab1fa2-ea72-49f1-9d8f-01fe64be636c"></script>
+<style>
+:root{
+  --cream:#1B2A20; --night:#131E17; --lift:#243727; --forest:#3B6045;
+  --paper:#F8F2E4; --field:#EFE6D3;
+  --ink:#F2E9D7; --muted:#A6B8A4; --rule:rgba(242,233,215,.16);
+  --glow:#F0B44C; --glow-hi:#F5C978;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Karla","Helvetica Neue",Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0;font-variation-settings:"wdth" 112;letter-spacing:-.022em}
+p{margin:0} a{color:inherit} img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2.5px solid var(--glow);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+.nav{position:sticky;top:0;z-index:60;background:rgba(20,31,23,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-in{display:flex;align-items:center;gap:28px;height:68px;max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.mark{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:11px;font-variation-settings:"wdth" 112}
+.mark img{height:34px;width:auto}
+.mark i{font-style:normal;color:var(--glow)}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.nav-links a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink);border-bottom-color:var(--glow)}
+.nav-tel{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--glow);color:#2A1E08;text-decoration:none;font-family:var(--body);font-weight:700;font-size:16px;padding:14px 26px;border:none;border-radius:100px;cursor:pointer;box-shadow:0 4px 0 rgba(43,35,24,.18);transition:transform .2s cubic-bezier(.34,1.7,.64,1),background .16s}
+.btn:hover{background:var(--glow-hi);transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--glow)}
+.btn-line:hover{background:rgba(240,180,76,.12)}
+
+.crumb{padding:22px 0 0;font-size:14px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--ink)}
+
+.prod{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(26px,4vw,56px);padding:18px 0 clamp(40px,6vw,70px);align-items:start}
+.gal{position:sticky;top:92px}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:var(--paper);aspect-ratio:4/3}
+.stage > *{position:absolute;inset:0;width:100%;height:100%}
+.stage img{object-fit:cover}
+.stage .tag{position:absolute;inset:auto auto 14px 14px;width:auto;height:auto;background:rgba(19,30,23,.86);color:var(--ink);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:100px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--paper);aspect-ratio:4/3}
+.thumbs button[aria-pressed=true]{border-color:var(--glow)}
+.thumbs img,.thumbs svg{width:100%;height:100%;object-fit:cover;display:block}
+
+h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
+.lede{color:var(--muted);font-size:17.5px;max-width:48ch}
+.price{display:flex;align-items:baseline;gap:12px;margin:22px 0 4px}
+.price b{font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:800;font-size:40px;letter-spacing:-.02em;color:var(--ink)}
+.price span{font-family:var(--mono);font-size:13.5px;color:var(--muted)}
+.ship{font-size:14.5px;color:var(--muted)}
+
+.blk{margin-top:26px}
+.blk h3{font-family:var(--body);font-variation-settings:normal;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.blk h3 em{font-style:normal;letter-spacing:0;text-transform:none;font-size:14px;color:var(--ink);font-weight:600}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pack{text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px solid var(--rule);background:var(--lift);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s}
+.pack:hover{border-color:rgba(240,180,76,.5)}
+.pack[aria-pressed=true]{border-color:var(--glow);background:rgba(240,180,76,.08)}
+.pack b{font-family:var(--display);font-variation-settings:"wdth" 112;font-size:17px;letter-spacing:-.01em}
+.pack small{font-size:13.5px;color:var(--muted);line-height:1.35}
+.pack i{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--glow-hi);margin-top:4px}
+
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{position:relative;width:46px;height:46px;border-radius:10px;border:2px solid rgba(242,233,215,.25);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--glow)}
+.sw button[aria-pressed=true]::after{content:attr(data-n);position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--glow);color:#2A1E08;font-size:12px;font-weight:800;display:grid;place-items:center}
+.swnote{font-size:14px;color:var(--muted);margin-top:10px}
+
+.buy{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.buy .btn{flex:1 1 220px}
+.fine{font-size:13.5px;color:var(--muted);margin-top:12px}
+
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin-top:30px;padding-top:24px;border-top:1px solid var(--rule)}
+.ben div{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.45}
+.ben svg{flex:none;margin-top:2px}
+.ben b{display:block;color:var(--ink)}
+.ben span{color:var(--muted)}
+
+.band{background:var(--paper);color:#2B2318;padding:clamp(40px,6vw,70px) 0}
+.band h2{font-size:clamp(28px,3.4vw,40px);color:#1B2A20}
+.band p.sub{color:#6E6152;margin-top:10px;max-width:56ch}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:12px;margin-top:24px;align-items:end}
+.calc label{font-size:13.5px;font-weight:700;color:#5A4E3E}
+.calc input{display:block;width:100%;margin-top:5px;font:inherit;font-size:17px;color:#2B2318;padding:12px 13px;border:1.5px solid #D6C7A8;border-radius:10px;background:#FFFCF5}
+.calc input:focus{outline:none;border-color:#B88A2E;box-shadow:0 0 0 3px rgba(240,180,76,.35)}
+.out{background:#1B2A20;color:var(--ink);border-radius:14px;padding:14px 16px}
+.out b{font-family:var(--display);font-variation-settings:"wdth" 112;font-size:28px;letter-spacing:-.02em;color:var(--glow)}
+.out span{display:block;font-size:14px;color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(30px,4vw,44px);border-top:1.5px solid #1B2A20}
+.specs div{padding:14px 14px 0 0}
+.specs dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7A6A50}
+.specs dd{margin:4px 0 0;font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:700;font-size:19px;color:#1B2A20}
+
+.foot{border-top:1px solid var(--rule);padding:40px 0 34px}
+.foot-in{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start;max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.foot p{font-size:14.5px;color:var(--muted)}
+.foot a{color:var(--glow-hi)}
+.stamp{border:1.5px solid var(--glow);border-radius:8px;padding:13px 17px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.9;color:var(--glow)}
+
+@media (max-width:960px){.nav-links{display:none}.prod{grid-template-columns:1fr}.gal{position:static}.calc{grid-template-columns:repeat(3,minmax(0,1fr))}.calc .out{grid-column:1/-1}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){body{font-size:16.5px}.mark{font-size:16.5px;gap:8px}.mark img{height:28px}.nav-in{gap:12px;height:60px}.ben{grid-template-columns:1fr}.price b{font-size:34px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html"><img src="img/mark.png" alt="" width="415" height="510"><span>Michigan<i>&nbsp;·&nbsp;</i>Playrooms</span></a>
+    <div class="nav-links">
+      <a href="index.html#build">What I build</a>
+      <a href="services.html">Services</a>
+      <a href="foam.html" aria-current="page">Shop</a>
+      <a href="index.html#how">How it works</a>
+    </div>
+    <a class="nav-tel" href="tel:+17342498126">(734) 249-8126</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="foam.html">Shop</a> &nbsp;/&nbsp; Foam pit cubes</p>
+
+  <div class="prod">
+    <div class="gal">
+      <div class="stage" id="stage"></div>
+      <div class="thumbs" id="thumbs">
+        <button type="button" data-g="0" aria-pressed="true" aria-label="Your color mix"><svg id="thumbMix" viewBox="0 0 400 300" aria-hidden="true"></svg></button>
+        <button type="button" data-g="1" aria-pressed="false" aria-label="Cubes in a Michigan Playrooms build"><img src="img/build-pads.jpg" alt=""></button>
+        <button type="button" data-g="2" aria-pressed="false" aria-label="A finished pit"><img src="img/shop/pit-forest.jpg" alt=""></button>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow">Playroom shop</span>
+      <h1>Foam pit cubes</h1>
+      <p class="lede">The same 6″ cubes I put in every Michigan Playrooms build. Soft, springy and clean foam, in just the amount your pit needs, in up to three colors.</p>
+
+      <div class="price"><b id="price">$599</b><span id="per">256 cubes · $2.34 each</span></div>
+      <p class="ship">Local delivery in Southeast Michigan. Shipping elsewhere is quoted.</p>
+
+      <div class="blk">
+        <h3>Pack size</h3>
+        <div class="packs" id="packs"></div>
+      </div>
+
+      <div class="blk">
+        <h3>Colors <em id="colorLbl">Pick up to 3</em></h3>
+        <div class="sw" id="sw"></div>
+        <p class="swnote">Your pack is split evenly across the colors you pick. Want a custom color or a specific mix? Text me.</p>
+      </div>
+
+      <div class="buy">
+        <a class="btn" id="order" href="sms:+17342498126">Order by text</a>
+        <a class="btn btn-line" href="tel:+17342498126">Call (734) 249-8126</a>
+      </div>
+      <p class="fine">Text me your order and I'll confirm the colors and delivery, then send a secure card link. Foam is cut to order and can't be returned once it ships.</p>
+
+      <div class="ben">
+        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>CertiPUR-US certified</b><span>Tested for emissions and made without mercury, lead or formaldehyde.</span></p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>No added flame retardants</b><span>Standard cubes still meet California TB 117.</span></p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Anti-microbial</b><span>Built into the foam, so the pit stays fresher.</span></p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Gym-grade bounce</b><span>The same density gymnastics pits use. Soft landings, springs right back.</span></p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>From a Michigan foam shop</b><span>Cut by a Michigan foam fabricator, not shipped from overseas.</span></p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Mix your colors</b><span>Most suppliers sell one color by the pallet. Pick up to three here.</span></p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How many cubes do I need?</h2>
+    <p class="sub">Enter your pit's inside size in feet. Most home pits are filled about 1½ feet deep over the landing pad.</p>
+    <div class="calc">
+      <label>Length (ft)<input id="cl" type="number" inputmode="decimal" min="1" step="0.5" value="8"></label>
+      <label>Width (ft)<input id="cw" type="number" inputmode="decimal" min="1" step="0.5" value="4"></label>
+      <label>Fill depth (ft)<input id="cd" type="number" inputmode="decimal" min="0.5" step="0.5" value="1.5"></label>
+      <div class="out" aria-live="polite"><b id="cn">269 cubes</b><span id="cs">The 4′ × 8′ pit pack covers it.</span></div>
+    </div>
+    <dl class="specs">
+      <div><dt>Size</dt><dd>6″ × 6″ × 6″</dd></div>
+      <div><dt>Foam</dt><dd>Open-cell polyurethane</dd></div>
+      <div><dt>Density</dt><dd>1.45 lb · 45 ILD</dd></div>
+      <div><dt>Certified</dt><dd>CertiPUR-US · TB 117</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a href="index.html" style="display:inline-block"><img src="img/logo-lockup.png" alt="Michigan Playrooms" width="932" height="382" style="height:52px;width:auto"></a>
+      <p style="margin-top:14px"><a href="tel:+17342498126">(734) 249-8126</a> &nbsp;·&nbsp; <a href="sms:+17342498126">Text me</a></p>
+    </div>
+    <div class="stamp">Kessenich Carpentry<br>Licensed Residential Builder #242601393<br>Insured &middot; Ann Arbor, Michigan</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PACKS = [
+    { id:'refill', name:'Refill', cubes:64, price:175, note:'Top up a pit that’s packed down' },
+    { id:'p48', name:'4′ × 8′ pit', cubes:256, price:599, note:'Fills a 4′ × 8′ pit about 1½ ft deep' },
+    { id:'p510', name:'5′ × 10′ pit', cubes:400, price:899, note:'Fills a 5′ × 10′ pit about 1½ ft deep' },
+    { id:'pallet', name:'Full pallet', cubes:960, price:1799, note:'For big pits. Delivered on a pallet' }
+  ];
+  var COLORS = [
+    ['Blue','#2F6FD0'],['Purple','#6E4BB5'],['Pink','#EE8DB5'],['Red','#D23B33'],['Orange','#F08A2B'],['Yellow','#F5C842'],
+    ['Lime','#9BCB3C'],['Kelly green','#2E9E4F'],['Light gray','#C3C7CB'],['Charcoal','#4A4F55'],['Black','#1F1F1F']
+  ];
+  var S = { pack:'p48', colors:['Blue','Yellow','Kelly green'], g:0 };
+  var $ = function(id){ return document.getElementById(id); };
+  function hex(n){ for(var i=0;i<COLORS.length;i++) if(COLORS[i][0]===n) return COLORS[i][1]; return '#ccc'; }
+  function pack(){ for(var i=0;i<PACKS.length;i++) if(PACKS[i].id===S.pack) return PACKS[i]; }
+  function money(n){ return '$' + n.toLocaleString('en-US'); }
+  function shade(h, k){
+    var n = parseInt(h.slice(1),16), r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+    function f(c){ return Math.max(0, Math.min(255, Math.round(k<0 ? c*(1+k) : c+(255-c)*k))); }
+    return '#' + [f(r),f(g),f(b)].map(function(c){ return ('0'+c.toString(16)).slice(-2); }).join('');
+  }
+  // isometric pile of cubes in the chosen colors
+  function pile(){
+    var cols = S.colors.length ? S.colors : ['Light gray'];
+    var s = 34, out = '<rect width="400" height="300" fill="#F8F2E4"/>';
+    var spots = [], seed = 7;
+    function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+    for(var row=0; row<4; row++) for(var i=0; i<7-row; i++){
+      spots.push({ x: 60 + i*44 + row*22 + (rnd()-.5)*10, y: 238 - row*30 + (rnd()-.5)*6 });
+    }
+    spots.forEach(function(p, idx){
+      var c = hex(cols[idx % cols.length]), x=p.x, y=p.y;
+      var top = shade(c,.18), left = c, right = shade(c,-.22);
+      out += '<g><path d="M'+x+' '+(y-s*.5)+'l'+(s*.87)+' '+(-s*.5)+'l'+(s*.87)+' '+(s*.5)+'l'+(-s*.87)+' '+(s*.5)+'z" fill="'+top+'"/>' +
+        '<path d="M'+x+' '+(y-s*.5)+'l'+(s*.87)+' '+(s*.5)+'v'+s+'l'+(-s*.87)+' '+(-s*.5)+'z" fill="'+left+'"/>' +
+        '<path d="M'+(x+s*.87)+' '+y+'l'+(s*.87)+' '+(-s*.5)+'v'+s+'l'+(-s*.87)+' '+(s*.5)+'z" fill="'+right+'"/></g>';
+    });
+    return out;
+  }
+  var GAL = [
+    function(){ return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foam cubes in your colors">'+pile()+'</svg><span class="tag">Your mix: '+(S.colors.join(', ')||'pick colors')+'</span>'; },
+    function(){ return '<img src="img/build-pads.jpg" alt="Foam cubes in a Michigan Playrooms build in progress"><span class="tag">In one of my builds</span>'; },
+    function(){ return '<img src="img/shop/pit-forest.jpg" alt="A finished foam pit in a forest-themed playroom"><span class="tag">Design concept</span>'; }
+  ];
+  function render(){
+    var p = pack();
+    $('price').textContent = money(p.price);
+    $('per').textContent = p.cubes + ' cubes · $' + (p.price/p.cubes).toFixed(2) + ' each';
+    $('packs').innerHTML = PACKS.map(function(k){
+      return '<button type="button" class="pack" data-p="'+k.id+'" aria-pressed="'+(k.id===S.pack)+'"><b>'+k.name+'</b><small>'+k.cubes+' cubes. '+k.note+'</small><i>'+money(k.price)+'</i></button>';
+    }).join('');
+    $('sw').innerHTML = COLORS.map(function(c){
+      var i = S.colors.indexOf(c[0]);
+      return '<button type="button" style="background:'+c[1]+'" data-c="'+c[0]+'" data-n="'+(i+1)+'" aria-pressed="'+(i>-1)+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>';
+    }).join('');
+    $('colorLbl').textContent = S.colors.length ? S.colors.join(' + ') : 'Pick up to 3';
+    $('stage').innerHTML = GAL[S.g]();
+    $('thumbMix').innerHTML = pile();
+    [].forEach.call(document.querySelectorAll('#thumbs button'), function(b){ b.setAttribute('aria-pressed', String(+b.dataset.g === S.g)); });
+    var msg = 'Hi Johnny, I’d like to order foam pit cubes: ' + p.name + ' (' + p.cubes + ' cubes, ' + money(p.price) + ') in ' + (S.colors.join(', ') || 'colors TBD') + '. My zip code is ';
+    $('order').href = 'sms:+17342498126?&body=' + encodeURIComponent(msg);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-p]'); if(b){ S.pack = b.dataset.p; render(); return; }
+    var c = e.target.closest('[data-c]');
+    if(c){
+      var n = c.dataset.c, i = S.colors.indexOf(n);
+      if(i > -1) S.colors.splice(i,1); else { if(S.colors.length >= 3) S.colors.shift(); S.colors.push(n); }
+      S.g = 0; render(); return;
+    }
+    var t = e.target.closest('[data-g]'); if(t){ S.g = +t.dataset.g; render(); }
+  });
+  function calc(){
+    var l = parseFloat($('cl').value)||0, w = parseFloat($('cw').value)||0, d = parseFloat($('cd').value)||0;
+    var n = Math.ceil(l*w*d*0.7*8);
+    $('cn').textContent = n.toLocaleString('en-US') + ' cubes';
+    var fit = null; for(var i=0;i<PACKS.length;i++){ if(PACKS[i].id!=='refill' && PACKS[i].cubes >= n*0.95){ fit = PACKS[i]; break; } }
+    $('cs').textContent = !n ? 'Enter your pit size.' : fit ? 'The ' + fit.name + ' pack covers it.' : 'That’s a big pit. Text me for a pallet quote.';
+  }
+  ['cl','cw','cd'].forEach(function(id){ $(id).addEventListener('input', calc); });
+  render(); calc();
+})();
+</script>
+</body>
+</html>
