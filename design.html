@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>See a playroom in your room — Michigan Playrooms</title>
+<title>Playroom Visualizer: see a playroom in your room — Michigan Playrooms</title>
 <meta name="description" content="Upload a photo of your basement, pick a style, and get a free concept render of a custom playroom in your own room, plus a starting price.">
-<meta property="og:title" content="See a playroom in your room">
+<meta property="og:title" content="Playroom Visualizer: see a playroom in your room">
 <meta property="og:description" content="Upload a photo, pick a style, get a free concept render and a starting price.">
 <meta property="og:image" content="img/playroom-hero.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -47,6 +47,10 @@ p{margin:0} a{color:inherit} img{display:block;max-width:100%;height:auto}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--ink);border-bottom-color:var(--glow)}
 .nav-cta{display:flex;align-items:center;gap:18px}
 .nav-tel{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav-links{gap:14px;font-size:14px}.nav-cta{gap:14px}.nav-cta .btn{white-space:nowrap;padding-left:16px;padding-right:16px;font-size:14px}
+.nav-links .nav-opt{display:none}
+@media (max-width:1440px){.nav-cta .nav-tel{display:none}}
+@media (max-width:1100px){.nav-links .nav-opt2{display:none}}
 .btn{display:inline-block;background:var(--glow);color:#2A1E08;text-decoration:none;font-family:var(--body);font-weight:700;font-size:15px;padding:12px 22px;border:none;border-radius:100px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.7,.64,1),background .16s;box-shadow:0 4px 0 rgba(43,35,24,.18);text-align:center}
 .btn:hover{background:var(--glow-hi);transform:translateY(-3px) rotate(-1.2deg)}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
@@ -147,9 +151,10 @@ h1 em{font-style:normal;color:var(--glow)}
     <div class="nav-links">
       <a href="index.html#build">What I build</a>
       <a href="services.html">Services</a>
-      <a href="index.html#sensory">Sensory rooms</a>
-      <a href="design.html" data-quiz aria-current="page">Free render</a>
-      <a href="index.html#how">How it works</a>
+      <a href="foam.html">Shop</a>
+      <a class="nav-opt2" href="index.html#sensory">Sensory rooms</a>
+      <a href="design.html" data-quiz aria-current="page">Playroom Visualizer</a>
+      <a class="nav-opt" href="index.html#how">How it works</a>
     </div>
     <div class="nav-cta">
       <a class="nav-tel" href="tel:+17342498126">(734) 249-8126</a>
@@ -160,11 +165,11 @@ h1 em{font-style:normal;color:var(--glow)}
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Free concept render</span>
+    <span class="eyebrow">Playroom Visualizer &middot; Free</span>
     <h1>See a playroom <em>in your room</em></h1>
     <p class="lede">Answer five quick picture questions and get a concept render of your playroom, plus a starting price. Add a photo of your basement and it gets built right into your own room.</p>
     <div style="margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-      <a class="btn btn-lg" href="#quiz" data-quiz>Start the quiz</a>
+      <a class="btn btn-lg" href="#quiz" data-quiz>Start the Playroom Visualizer</a>
       <span style="font-size:14.5px;color:var(--muted)">Takes about two minutes. Free.</span>
     </div>
     <img src="img/looks/lake.jpg" alt="A Michigan lake playroom with a raised platform, foam pit, climbing wall, rope net and monkey bars" width="900" height="600" style="margin-top:clamp(28px,4vw,44px);width:100%;border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.75)">
