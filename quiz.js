@@ -330,7 +330,7 @@
   function ctaShow(){
     if(nearForm()){ clearTimeout(ctaTimer); ctaTimer = setTimeout(ctaShow, 5000); return; } // never cover the booking form
     clearTimeout(ctaTimer); window.removeEventListener('scroll', ctaScroll);
-    if(cta || ctaRecent() || (el && !el.hidden) || used() > 0) return;
+    if(cta || ctaRecent() || (el && !el.hidden) || (used() > 0 && !CTA_TEST)) return;
     ctaMark();
     var st = document.createElement('style'); st.textContent = CTA_CSS; document.head.appendChild(st);
     ctaFocus = document.activeElement;
@@ -357,8 +357,11 @@
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
     if(max > 0 && window.scrollY / max >= 0.5) ctaShow();
   }
+  var CTA_TEST = /[?&]popup\b/.test(location.search); // add ?popup to any page to see it again (for testing)
   function ctaArm(){
-    if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz' || ctaRecent()) return;
+    if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz') return;
+    if(CTA_TEST){ try{ localStorage.removeItem(CTA_KEY); }catch(_){} ctaTimer = setTimeout(ctaShow, 2000); return; }
+    if(ctaRecent()) return;
     ctaTimer = setTimeout(ctaShow, 10000);
     window.addEventListener('scroll', ctaScroll, { passive:true });
   }
