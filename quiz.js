@@ -165,7 +165,7 @@
       html = '<h2>Where should I send it?</h2><p class="sub">Your render shows up right here. I’ll also text you about your room. No spam, no list.</p>' +
         '<div class="mpq-f"><label data-f="name">Your name<input id="mpq-name" autocomplete="name" value="'+h(S.name)+'"></label>' +
         '<label data-f="phone">Phone<input id="mpq-phone" type="tel" autocomplete="tel" inputmode="tel" value="'+h(S.phone)+'"></label>' +
-        '<label>Email <em>(optional)</em><input id="mpq-email" type="email" autocomplete="email" inputmode="email" value="'+h(S.email)+'"></label>' +
+        '<label data-f="email">Email<input id="mpq-email" type="email" autocomplete="email" inputmode="email" value="'+h(S.email)+'"></label>' +
         '<label>City <em>(optional)</em><input id="mpq-city" autocomplete="address-level2" value="'+h(S.city)+'"></label></div>' +
         '<div class="mpq-hp" aria-hidden="true"><label>Website<input id="mpq-web" tabindex="-1" autocomplete="off"></label></div>' +
         '<p class="mpq-err" id="mpq-err" hidden></p>' +
@@ -221,13 +221,14 @@
     save();
     var digits = S.phone.replace(/\D/g,'');
     var okName = !!S.name, okPhone = digits.length >= 10 && digits.length <= 11;
-    var okEmail = !S.email || /^\S+@\S+\.\S+$/.test(S.email);
+    var okEmail = /^\S+@\S+\.\S+$/.test(S.email);
     body.querySelector('[data-f=name]').classList.toggle('bad', !okName);
     body.querySelector('[data-f=phone]').classList.toggle('bad', !okPhone);
+    body.querySelector('[data-f=email]').classList.toggle('bad', !okEmail);
     var er = document.getElementById('mpq-err');
     function fail(m){ er.textContent = m; er.hidden = false; }
-    if(!okName || !okPhone){ fail('Add your name and a phone number so I can reach you.'); return; }
-    if(!okEmail){ fail('That email doesn’t look right. Fix it or leave it blank.'); return; }
+    if(!okName || !okPhone || !S.email){ fail('Add your name, phone and email so I can reach you.'); return; }
+    if(!okEmail){ fail('That email doesn’t look right.'); return; }
     if(!S.look || !S.lines || !S.layout){ go(!S.look ? 0 : !S.lines ? 1 : 2); return; }
     if(used() >= DAILY){ fail('That’s ' + DAILY + ' renders today. Text me at (734) 249-8126 and I’ll sketch more ideas for your room.'); return; }
 
