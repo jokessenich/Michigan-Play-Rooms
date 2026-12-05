@@ -81,6 +81,10 @@ h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
 .sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--glow)}
 .sw button[aria-pressed=true]::after{content:attr(data-n);position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--glow);color:#2A1E08;font-size:12px;font-weight:800;display:grid;place-items:center}
 .swnote{font-size:14px;color:var(--muted);margin-top:10px}
+.mixes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mix{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--lift);border:2px solid var(--rule);border-radius:100px;padding:6px 12px 6px 6px;cursor:pointer}
+.mix i{width:24px;height:24px;border-radius:50%}
+.mix[aria-pressed=true]{border-color:var(--glow)}
 
 .buy{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
 .buy .btn{flex:1 1 220px}
@@ -147,9 +151,9 @@ h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
     <div>
       <span class="eyebrow">Playroom shop</span>
       <h1>Foam pit cubes</h1>
-      <p class="lede">The same 6″ cubes I put in every Michigan Playrooms build. Soft, springy and clean foam, in just the amount your pit needs, in up to three colors.</p>
+      <p class="lede">The same 6″ cubes I put in every Michigan Playrooms build. Soft, springy and clean foam, sold by the case so you get just what your pit needs, in your colors.</p>
 
-      <div class="price"><b id="price">$599</b><span id="per">256 cubes · $2.34 each</span></div>
+      <div class="price"><b id="price">$649</b><span id="per"></span></div>
       <p class="ship">Local delivery in Southeast Michigan. Shipping elsewhere is quoted.</p>
 
       <div class="blk">
@@ -160,7 +164,8 @@ h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
       <div class="blk">
         <h3>Colors <em id="colorLbl">Pick up to 3</em></h3>
         <div class="sw" id="sw"></div>
-        <p class="swnote">Your pack is split evenly across the colors you pick. Want a custom color or a specific mix? Text me.</p>
+        <p class="swnote" id="swnote"></p>
+        <div class="mixes" id="mixes"></div>
       </div>
 
       <div class="buy">
@@ -175,7 +180,7 @@ h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
         <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Anti-microbial</b><span>Built into the foam, so the pit stays fresher.</span></p></div>
         <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Gym-grade bounce</b><span>The same density gymnastics pits use. Soft landings, springs right back.</span></p></div>
         <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>From a Michigan foam shop</b><span>Cut by a Michigan foam fabricator, not shipped from overseas.</span></p></div>
-        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Mix your colors</b><span>Most suppliers sell one color by the pallet. Pick up to three here.</span></p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#3B6045"/><path d="M6 11.4l3.2 3.1L16 7.8" fill="none" stroke="#F2E9D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Mix your colors</b><span>Pick a color for each case, or grab a premixed case.</span></p></div>
       </div>
     </div>
   </div>
@@ -189,7 +194,7 @@ h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
       <label>Length (ft)<input id="cl" type="number" inputmode="decimal" min="1" step="0.5" value="8"></label>
       <label>Width (ft)<input id="cw" type="number" inputmode="decimal" min="1" step="0.5" value="4"></label>
       <label>Fill depth (ft)<input id="cd" type="number" inputmode="decimal" min="0.5" step="0.5" value="1.5"></label>
-      <div class="out" aria-live="polite"><b id="cn">269 cubes</b><span id="cs">The 4′ × 8′ pit pack covers it.</span></div>
+      <div class="out" aria-live="polite"><b id="cn">269 cubes</b><span id="cs"></span></div>
     </div>
     <dl class="specs">
       <div><dt>Size</dt><dd>6″ × 6″ × 6″</dd></div>
@@ -213,16 +218,18 @@ h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
 <script>
 (function(){
   var PACKS = [
-    { id:'refill', name:'Refill', cubes:64, price:175, note:'Top up a pit that’s packed down' },
-    { id:'p48', name:'4′ × 8′ pit', cubes:256, price:599, note:'Fills a 4′ × 8′ pit about 1½ ft deep' },
-    { id:'p510', name:'5′ × 10′ pit', cubes:400, price:899, note:'Fills a 5′ × 10′ pit about 1½ ft deep' },
-    { id:'pallet', name:'Full pallet', cubes:960, price:1799, note:'For big pits. Delivered on a pallet' }
+    { id:'refill', name:'Refill', cases:1, cubes:64, price:175, note:'Top up a pit that’s packed down' },
+    { id:'p48', name:'4′ × 8′ pit', cases:4, cubes:256, price:649, note:'Fills a 4′ × 8′ pit about 1½ ft deep' },
+    { id:'p510', name:'5′ × 10′ pit', cases:6, cubes:384, price:949, note:'Fills a 5′ × 10′ pit about 1½ ft deep' },
+    { id:'pallet', name:'Full pallet', cases:15, cubes:960, price:1799, note:'For big pits. Delivered on a pallet' }
   ];
   var COLORS = [
     ['Blue','#2F6FD0'],['Purple','#6E4BB5'],['Pink','#EE8DB5'],['Red','#D23B33'],['Orange','#F08A2B'],['Yellow','#F5C842'],
     ['Lime','#9BCB3C'],['Kelly green','#2E9E4F'],['Light gray','#C3C7CB'],['Charcoal','#4A4F55'],['Black','#1F1F1F']
   ];
-  var S = { pack:'p48', colors:['Blue','Yellow','Kelly green'], g:0 };
+  var MIXES = [['Garden mix',['Kelly green','Purple','Orange']],['Primary mix',['Blue','Red','Yellow']],['Bumblebee mix',['Black','Light gray','Yellow']]];
+  function maxColors(){ return Math.min(3, pack().cases); }
+  var S = { pack:'p48', colors:['Blue','Yellow','Kelly green'], mix:'', g:0 };
   var $ = function(id){ return document.getElementById(id); };
   function hex(n){ for(var i=0;i<COLORS.length;i++) if(COLORS[i][0]===n) return COLORS[i][1]; return '#ccc'; }
   function pack(){ for(var i=0;i<PACKS.length;i++) if(PACKS[i].id===S.pack) return PACKS[i]; }
@@ -258,37 +265,46 @@ h1{font-size:clamp(34px,4vw,50px);margin:6px 0 10px}
   function render(){
     var p = pack();
     $('price').textContent = money(p.price);
-    $('per').textContent = p.cubes + ' cubes · $' + (p.price/p.cubes).toFixed(2) + ' each';
+    $('per').textContent = p.cubes + ' cubes · ' + p.cases + (p.cases===1?' case':' cases') + ' · $' + (p.price/p.cubes).toFixed(2) + ' each';
     $('packs').innerHTML = PACKS.map(function(k){
-      return '<button type="button" class="pack" data-p="'+k.id+'" aria-pressed="'+(k.id===S.pack)+'"><b>'+k.name+'</b><small>'+k.cubes+' cubes. '+k.note+'</small><i>'+money(k.price)+'</i></button>';
+      return '<button type="button" class="pack" data-p="'+k.id+'" aria-pressed="'+(k.id===S.pack)+'"><b>'+k.name+'</b><small>'+k.cubes+' cubes ('+k.cases+(k.cases===1?' case':' cases')+'). '+k.note+'</small><i>'+money(k.price)+'</i></button>';
     }).join('');
     $('sw').innerHTML = COLORS.map(function(c){
       var i = S.colors.indexOf(c[0]);
       return '<button type="button" style="background:'+c[1]+'" data-c="'+c[0]+'" data-n="'+(i+1)+'" aria-pressed="'+(i>-1)+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>';
     }).join('');
-    $('colorLbl').textContent = S.colors.length ? S.colors.join(' + ') : 'Pick up to 3';
+    $('mixes').innerHTML = MIXES.map(function(m){
+      var bg = 'linear-gradient(90deg,' + m[1].map(function(c,i){ return hex(c)+' '+(i*33.4)+'%,'+hex(c)+' '+((i+1)*33.3)+'%'; }).join(',') + ')';
+      return '<button type="button" class="mix" data-m="'+m[0]+'" aria-pressed="'+(S.mix===m[0])+'"><i style="background:'+bg+'"></i>'+m[0]+'</button>';
+    }).join('');
+    var mx = maxColors();
+    $('colorLbl').textContent = S.mix ? S.mix + ' (' + S.colors.join(', ') + ')' : (S.colors.length ? S.colors.join(' + ') : 'Pick up to ' + mx);
+    $('swnote').textContent = pack().cases === 1 ? 'A refill is one case, so it comes in one color or one premixed case.' : 'Each case of 64 is one color. Your ' + pack().cases + ' cases are split across the colors you pick (up to ' + mx + '), or choose a premixed case below.';
     $('stage').innerHTML = GAL[S.g]();
     $('thumbMix').innerHTML = pile();
     [].forEach.call(document.querySelectorAll('#thumbs button'), function(b){ b.setAttribute('aria-pressed', String(+b.dataset.g === S.g)); });
-    var msg = 'Hi Johnny, I’d like to order foam pit cubes: ' + p.name + ' (' + p.cubes + ' cubes, ' + money(p.price) + ') in ' + (S.colors.join(', ') || 'colors TBD') + '. My zip code is ';
+    var msg = 'Hi Johnny, I’d like to order foam pit cubes: ' + p.name + ' (' + p.cases + (p.cases===1?' case, ':' cases, ') + p.cubes + ' cubes, ' + money(p.price) + ') in ' + (S.mix ? S.mix : (S.colors.join(', ') || 'colors TBD')) + '. My zip code is ';
     $('order').href = 'sms:+17342498126?&body=' + encodeURIComponent(msg);
   }
   document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-p]'); if(b){ S.pack = b.dataset.p; render(); return; }
+    var b = e.target.closest('[data-p]'); if(b){ S.pack = b.dataset.p; if(!S.mix) S.colors = S.colors.slice(-maxColors()); render(); return; }
+    var m = e.target.closest('[data-m]');
+    if(m){ for(var k=0;k<MIXES.length;k++) if(MIXES[k][0]===m.dataset.m){ S.mix = MIXES[k][0]; S.colors = MIXES[k][1].slice(); } S.g = 0; render(); return; }
     var c = e.target.closest('[data-c]');
     if(c){
+      if(S.mix){ S.mix = ''; S.colors = []; }
       var n = c.dataset.c, i = S.colors.indexOf(n);
-      if(i > -1) S.colors.splice(i,1); else { if(S.colors.length >= 3) S.colors.shift(); S.colors.push(n); }
+      if(i > -1) S.colors.splice(i,1); else { if(S.colors.length >= maxColors()) S.colors.shift(); S.colors.push(n); }
       S.g = 0; render(); return;
     }
     var t = e.target.closest('[data-g]'); if(t){ S.g = +t.dataset.g; render(); }
   });
   function calc(){
     var l = parseFloat($('cl').value)||0, w = parseFloat($('cw').value)||0, d = parseFloat($('cd').value)||0;
-    var n = Math.ceil(l*w*d*0.7*8);
+    var n = Math.ceil(l*w*d*0.7*8), cs = Math.ceil(n/64);
     $('cn').textContent = n.toLocaleString('en-US') + ' cubes';
     var fit = null; for(var i=0;i<PACKS.length;i++){ if(PACKS[i].id!=='refill' && PACKS[i].cubes >= n*0.95){ fit = PACKS[i]; break; } }
-    $('cs').textContent = !n ? 'Enter your pit size.' : fit ? 'The ' + fit.name + ' pack covers it.' : 'That’s a big pit. Text me for a pallet quote.';
+    $('cs').textContent = !n ? 'Enter your pit size.' : fit ? 'The ' + fit.name + ' pack (' + fit.cases + (fit.cases===1?' case':' cases') + ') covers it.' : 'About ' + cs + ' cases of 64. Text me and I’ll quote it.';
   }
   ['cl','cw','cd'].forEach(function(id){ $(id).addEventListener('input', calc); });
   render(); calc();
