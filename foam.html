@@ -34,6 +34,9 @@ p{margin:0} img{display:block;max-width:100%;height:auto}
 .nav-links a{color:var(--sage);text-decoration:none;white-space:nowrap}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--ink)}
 .nav-tel{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav-btn{margin-left:22px;white-space:nowrap;text-decoration:none;font-weight:700;font-size:15px;color:#2A1E08;background:#F0B44C;padding:11px 20px;border-radius:100px}
+.nav-btn:hover{background:#F5C978}
+@media (max-width:900px){.nav-btn{margin-left:auto;padding:9px 15px;font-size:14px}}
 
 .prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding:clamp(28px,5vw,56px) 0;align-items:start}
 .photo{border-radius:16px;overflow:hidden;background:#EFEFEF;aspect-ratio:4/5}
@@ -88,11 +91,11 @@ h1{font-size:clamp(32px,3.8vw,46px);margin:8px 0 8px}
   <div class="nav-in">
     <a class="mark" href="index.html"><img src="img/mark.png" alt="" width="415" height="510"><span>Michigan<i>&nbsp;·&nbsp;</i>Playrooms</span></a>
     <div class="nav-links">
-      <a href="index.html#build">What I build</a>
-      <a href="services.html">Services</a>
+      <a href="index.html">Home</a>
       <a href="foam.html" aria-current="page">Shop</a>
+      <a href="design.html">Playroom Visualizer</a>
     </div>
-    <a class="nav-tel" href="tel:+17342498126">(734) 249-8126</a>
+    <a class="nav-btn" href="index.html#waitlist">Join the waitlist</a>
   </div>
 </nav>
 
