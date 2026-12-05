@@ -169,17 +169,25 @@ h1{font-size:clamp(32px,3.8vw,46px);margin:8px 0 8px}
 
 <script>
 (function(){
+  // One Stripe link per size and color, each with that color preselected in checkout
+  var LINKS = {
+    refill:{black:'6oUeVd6xPeDE17P8yF57W09',charcoal:'6oUaEX4pHfHI2bT3el57W0a',lightgray:'dRm3cv09r2UWbMt9CJ57W0b',blue:'4gM28r8FXano3fX02957W0c',purple:'4gM3cv8FXano4k15mt57W0d',pink:'9B600j9K153417PdSZ57W0e',red:'14AdR9f4l3Z05o53el57W0f',orange:'fZubJ18FX8fg8AhcOV57W0g',yellow:'5kQ14ne0hfHI17P2ah57W0h',lime:'6oU4gz6xPano8Ah16d57W0i',kellygreen:'28E3cv7BT7bc4k18yF57W0j'},
+    p48:{black:'eVq3cv09r678g2J02957W0k',charcoal:'7sY14n3lDcvw5o59CJ57W0l',lightgray:'fZubJ1f4l5347wd5mt57W0m',blue:'bJebJ1g8peDE4k14ip57W0n',purple:'28E00jbS9eDE17Pg1757W0o',pink:'fZubJ11dv3Z09El5mt57W0p',red:'bJe3cv8FXano03L7uB57W0q',orange:'fZufZh6xP9jk03L6qx57W0r',yellow:'eVqcN5cWdeDEdUBdSZ57W0s',lime:'aFa9ATe0hgLM9ElcOV57W0t',kellygreen:'8x23cv6xPbrscQxeX357W0u'},
+    p510:{black:'9B6eVde0h5347wd3el57W0v',charcoal:'00w00je0hgLM5o5cOV57W0w',lightgray:'9B6aEX6xP7bc9El7uB57W0x',blue:'7sYbJ1g8p2UWeYF6qx57W0y',purple:'aFa28rf4lbrs2bT5mt57W0z',pink:'bJe5kDaO57bcg2J3el57W0A',red:'dRm14nbS9678bMt6qx57W0B',orange:'6oU7sL5tL5346s9eX357W0C',yellow:'5kQ9ATaO50MO3fXbKR57W0D',lime:'00w28r3lD678cQxdSZ57W0E',kellygreen:'bJe5kD3lD7bcbMt6qx57W0F'}
+  };
   var SIZES = [
-    { id:'refill', name:'Refill', cubes:64, price:175, link:'https://buy.stripe.com/dRmbJ1e0hgLMg2JeX357W06' },
-    { id:'p48', name:'4′ × 8′ pit', cubes:256, price:649, link:'https://buy.stripe.com/6oUaEXf4leDE7wdaGN57W07' },
-    { id:'p510', name:'5′ × 10′ pit', cubes:384, price:949, link:'https://buy.stripe.com/5kQfZh09r534bMt6qx57W08' }
+    { id:'refill', name:'Refill', cubes:64, price:175 },
+    { id:'p48', name:'4′ × 8′ pit', cubes:256, price:649 },
+    { id:'p510', name:'5′ × 10′ pit', cubes:384, price:949 }
   ];
   var COLORS = [
     ['Black','#1F1F1F'],['Charcoal','#4E5257'],['Light gray','#9EA1A3'],['Blue','#1556A6'],['Purple','#523C94'],['Pink','#E06AAE'],
     ['Red','#D42A2A'],['Orange','#EE7F25'],['Yellow','#EDE03A'],['Lime','#8CC63F'],['Kelly green','#22A04B']
   ];
-  // Add a photo per color here as EnviroLite sends them, e.g. Blue: 'img/shop/cubes-blue.jpg'
-  var PHOTOS = { Pink:'img/shop/cubes-pink.jpg' };
+  function key(c){ return c.toLowerCase().replace(/[^a-z]/g, ''); }
+  function photo(c){ return 'img/shop/cubes-' + key(c) + '.jpg'; }
+  // load every color photo up front so swatch clicks swap instantly
+  COLORS.forEach(function(c){ new Image().src = photo(c[0]); });
   var S = { size:'refill', color:'Pink' };
   var $ = function(id){ return document.getElementById(id); };
   function size(){ for(var i=0;i<SIZES.length;i++) if(SIZES[i].id===S.size) return SIZES[i]; }
@@ -189,22 +197,27 @@ h1{font-size:clamp(32px,3.8vw,46px);margin:8px 0 8px}
     $('qtyNote').hidden = z.id !== 'refill';
     $('price').textContent = money(z.price);
     $('sizeLbl').textContent = z.name + ' · ' + z.cubes + ' cubes';
-    // Stripe shows the color on the payment as its client reference
-    $('buy').href = z.link + '?client_reference_id=' + S.color.toLowerCase().replace(/[^a-z]/g, '');
+    $('buy').href = 'https://buy.stripe.com/' + LINKS[z.id][key(S.color)];
     $('colorLbl').textContent = S.color;
     $('sizes').innerHTML = SIZES.map(function(s){ return '<button type="button" data-s="'+s.id+'" aria-pressed="'+(s.id===S.size)+'">'+s.name+'</button>'; }).join('');
     $('sw').innerHTML = COLORS.map(function(c){ return '<button type="button" data-c="'+c[0]+'" style="background:'+c[1]+'" aria-pressed="'+(c[0]===S.color)+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>'; }).join('');
-    var photo = PHOTOS[S.color];
-    var first = document.querySelector('#thumbs button');
-    if(photo){ first.dataset.img = photo; first.querySelector('img').src = photo; }
-    $('shown').textContent = photo ? 'Shown in ' + S.color.toLowerCase() + '.' : 'Shown in pink. Yours will be ' + S.color.toLowerCase() + '.';
-    if(first.getAttribute('aria-pressed') === 'true') $('main').src = first.dataset.img;
+    var first = document.querySelector('#thumbs button'), src = photo(S.color);
+    first.dataset.img = src; first.dataset.alt = S.color + ' foam pit cubes'; first.querySelector('img').src = src;
+    $('shown').textContent = 'Shown in ' + S.color.toLowerCase() + '. Colors may look a little different on screen.';
     var msg = 'Hi Johnny, I have a question about the foam pit cubes (' + z.name + ', ' + S.color + '): ';
     $('order').href = 'sms:+17342498126?&body=' + encodeURIComponent(msg);
   }
   document.addEventListener('click', function(e){
     var s = e.target.closest('[data-s]'); if(s){ S.size = s.dataset.s; render(); return; }
-    var c = e.target.closest('[data-c]'); if(c){ S.color = c.dataset.c; render(); return; }
+    var c = e.target.closest('[data-c]');
+    if(c){
+      S.color = c.dataset.c; render();
+      // jump back to the cube photo so the new color shows
+      var first = document.querySelector('#thumbs button');
+      [].forEach.call(document.querySelectorAll('#thumbs button'), function(b){ b.setAttribute('aria-pressed', String(b === first)); });
+      $('main').src = first.dataset.img; $('main').alt = first.dataset.alt;
+      return;
+    }
     var t = e.target.closest('[data-img]');
     if(t){
       [].forEach.call(document.querySelectorAll('#thumbs button'), function(b){ b.setAttribute('aria-pressed', String(b === t)); });
