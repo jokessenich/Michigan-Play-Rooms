@@ -58,6 +58,10 @@ h1{font-size:clamp(34px,4vw,48px);margin:8px 0 14px}
 .sw{display:flex;flex-wrap:wrap;gap:10px}
 .sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #CFC5B1;cursor:pointer;padding:0}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--forest)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid #CFC5B1;border-radius:100px;background:#fff}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:22px;color:var(--forest);cursor:pointer;border-radius:100px}
+.qty button:disabled{color:#CFC5B1;cursor:default}
+.qty span{min-width:34px;text-align:center;font-weight:700;font-size:17px}
 
 .btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:30px;background:var(--glow);color:#2A1E08;text-decoration:none;font-weight:700;font-size:17px;padding:16px 24px;border-radius:100px;box-shadow:0 4px 0 rgba(43,35,24,.15)}
 .btn:hover{background:var(--glow-hi)}
@@ -109,7 +113,7 @@ h1{font-size:clamp(34px,4vw,48px);margin:8px 0 14px}
     <div>
       <p class="brand">EnviroLite foam</p>
       <h1>Foam Pit Cubes</h1>
-      <p class="price" id="price">$649</p>
+      <p class="price" id="price">$175</p>
       <p class="ship">Free shipping in Michigan</p>
 
       <div class="opt">
@@ -120,6 +124,11 @@ h1{font-size:clamp(34px,4vw,48px);margin:8px 0 14px}
       <div class="opt">
         <p class="lbl">Color: <b id="colorLbl"></b></p>
         <div class="sw" id="sw"></div>
+      </div>
+
+      <div class="opt" id="qtyRow">
+        <p class="lbl">Quantity</p>
+        <div class="qty"><button type="button" data-q="-1" aria-label="One fewer">&minus;</button><span id="qty" aria-live="polite">1</span><button type="button" data-q="1" aria-label="One more">+</button></div>
       </div>
 
       <a class="btn" id="order" href="sms:+17342498126">Order by text</a>
@@ -176,14 +185,18 @@ h1{font-size:clamp(34px,4vw,48px);margin:8px 0 14px}
   ];
   // Add a photo per color here as EnviroLite sends them, e.g. Blue: 'img/shop/cubes-blue.jpg'
   var PHOTOS = { Pink:'img/shop/cubes-pink.jpg' };
-  var S = { size:'p48', color:'Pink' };
+  var S = { size:'refill', color:'Pink', qty:1 };
   var $ = function(id){ return document.getElementById(id); };
   function size(){ for(var i=0;i<SIZES.length;i++) if(SIZES[i].id===S.size) return SIZES[i]; }
   function money(n){ return '$' + n.toLocaleString('en-US'); }
   function render(){
-    var z = size();
-    $('price').textContent = money(z.price);
-    $('sizeLbl').textContent = z.name + ' · ' + z.cubes + ' cubes';
+    var z = size(), q = z.id === 'refill' ? S.qty : 1;
+    $('qtyRow').hidden = z.id !== 'refill';
+    $('qty').textContent = q;
+    document.querySelector('[data-q="-1"]').disabled = q <= 1;
+    document.querySelector('[data-q="1"]').disabled = q >= 10;
+    $('price').textContent = money(z.price * q);
+    $('sizeLbl').textContent = z.name + ' · ' + (z.cubes * q) + ' cubes';
     $('colorLbl').textContent = S.color;
     $('sizes').innerHTML = SIZES.map(function(s){ return '<button type="button" data-s="'+s.id+'" aria-pressed="'+(s.id===S.size)+'">'+s.name+'</button>'; }).join('');
     $('sw').innerHTML = COLORS.map(function(c){ return '<button type="button" data-c="'+c[0]+'" style="background:'+c[1]+'" aria-pressed="'+(c[0]===S.color)+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>'; }).join('');
@@ -192,11 +205,13 @@ h1{font-size:clamp(34px,4vw,48px);margin:8px 0 14px}
     if(photo){ first.dataset.img = photo; first.querySelector('img').src = photo; }
     $('shown').textContent = photo ? 'Shown in ' + S.color.toLowerCase() + '.' : 'Shown in pink. Yours will be ' + S.color.toLowerCase() + '.';
     if(first.getAttribute('aria-pressed') === 'true') $('main').src = first.dataset.img;
-    var msg = 'Hi Johnny, I’d like to order foam pit cubes: ' + z.name + ' (' + z.cubes + ' cubes, ' + money(z.price) + ') in ' + S.color + '. My zip code is ';
+    var what = q > 1 ? q + ' refills (' + (z.cubes*q) + ' cubes, ' + money(z.price*q) + ')' : z.name + ' (' + z.cubes + ' cubes, ' + money(z.price) + ')';
+    var msg = 'Hi Johnny, I’d like to order foam pit cubes: ' + what + ' in ' + S.color + '. My zip code is ';
     $('order').href = 'sms:+17342498126?&body=' + encodeURIComponent(msg);
   }
   document.addEventListener('click', function(e){
     var s = e.target.closest('[data-s]'); if(s){ S.size = s.dataset.s; render(); return; }
+    var qb = e.target.closest('[data-q]'); if(qb){ S.qty = Math.max(1, Math.min(10, S.qty + (+qb.dataset.q))); render(); return; }
     var c = e.target.closest('[data-c]'); if(c){ S.color = c.dataset.c; render(); return; }
     var t = e.target.closest('[data-img]');
     if(t){
