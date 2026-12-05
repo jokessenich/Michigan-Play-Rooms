@@ -49,6 +49,9 @@ p{margin:0} a{color:inherit} img{display:block;max-width:100%;height:auto}
 .nav-links a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:4px 0;
   border-bottom:2px solid transparent;transition:.18s}
 .nav-links a:hover{color:var(--ink);border-bottom-color:var(--glow)}
+.nav-links{gap:14px;font-size:14px}.nav-cta{gap:14px}.nav-cta .btn{white-space:nowrap;padding-left:16px;padding-right:16px;font-size:14px}
+@media (max-width:1360px){.nav-cta .nav-tel{display:none}}
+@media (max-width:1100px){.nav-links .nav-opt{display:none}}
 .btn{display:inline-block;background:var(--glow);color:#2A1E08;text-decoration:none;
   font-family:var(--body);font-weight:700;font-size:15px;padding:12px 22px;border:none;
   border-radius:100px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.7,.64,1),background .16s;
@@ -316,7 +319,7 @@ h1 em{font-style:normal;color:var(--glow)}
       <a href="foam.html">Shop</a>
       <a href="#sensory">Sensory rooms</a>
       <a href="design.html" data-quiz>Free render</a>
-      <a href="#how">How it works</a>
+      <a class="nav-opt" href="#how">How it works</a>
     </div>
     <div class="nav-cta">
       <a class="nav-tel" href="tel:+17342498126">(734) 249-8126</a>
