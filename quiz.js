@@ -11,6 +11,8 @@
   var SHAPES = [['clean','Clean & simple'],['arches','Soft arches'],['flowing','Curvy & flowing'],['geometric','Playful geometric']];
   var SETUPS = [['single','Single Run',12000],['lshape','L-Shape',15000],['double','Clubhouse',17000],['twinclub','Twin Clubhouse',24000]];
   var STEPS = ['look','lines','layout','inspo','room','contact'];
+  // Opt-in for marketing calls and texts. Unchecked by default and never required: the render works either way.
+  var CONSENT = 'Yes, Michigan Playrooms can call and text me at the number above with ideas, offers and updates, including by automated means. Not required to get a render or buy anything. Message and data rates may apply. Reply STOP to opt out.';
 
   var CSS = '\
 .mpq{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,16,12,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s}\
@@ -62,6 +64,9 @@
 .mpq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}\
 .mpq-err{color:#B23A22;font-weight:700;font-size:15px;margin-top:12px}\
 .mpq-fine{font-size:13px;color:#7A6A50;margin-top:12px}\
+.mpq-fine a,.mpq-ok a{color:#5A4E3E}\
+.mpq-ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;line-height:1.45;color:#6E6152;cursor:pointer}\
+.mpq-ok input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#1B2A20;cursor:pointer}\
 .mpq-wait{text-align:center;padding:40px 6px}\
 .mpq-wait .mpq-bar{max-width:380px;margin:24px auto 0;height:8px}\
 .mpq-wait .mpq-bar i{transition:width 1s linear}\
@@ -74,7 +79,7 @@
 @media (max-width:600px){.mpq{padding:0}.mpq-card{max-width:none;max-height:none;height:100dvh;border-radius:0}.mpq-body{padding:18px 16px 26px}.mpq-grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.mpq-f{grid-template-columns:1fr}.mpq-pick{padding:5px 5px 9px}.mpq-pick b{font-size:15px}}\
 @media (prefers-reduced-motion:reduce){.mpq,.mpq-card,.mpq-pick,.mpq-bar i{transition:none!important}}';
 
-  var S = { step:0, look:'', lines:'', layout:'', inspo:null, room:null, leadSent:false, busy:false, name:'', phone:'', email:'', city:'' };
+  var S = { step:0, look:'', lines:'', layout:'', inspo:null, room:null, leadSent:false, busy:false, name:'', phone:'', email:'', city:'', ok:false };
   var el, body, lastFocus, timer;
 
   function h(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -167,10 +172,11 @@
         '<label data-f="phone">Phone<input id="mpq-phone" type="tel" autocomplete="tel" inputmode="tel" value="'+h(S.phone)+'"></label>' +
         '<label data-f="email">Email<input id="mpq-email" type="email" autocomplete="email" inputmode="email" value="'+h(S.email)+'"></label>' +
         '<label>City <em>(optional)</em><input id="mpq-city" autocomplete="address-level2" value="'+h(S.city)+'"></label></div>' +
+        '<label class="mpq-ok"><input type="checkbox" id="mpq-ok"'+(S.ok?' checked':'')+'><span>' + CONSENT + ' <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Privacy</a></span></label>' +
         '<div class="mpq-hp" aria-hidden="true"><label>Website<input id="mpq-web" tabindex="-1" autocomplete="off"></label></div>' +
         '<p class="mpq-err" id="mpq-err" hidden></p>' +
         '<div class="mpq-row"><button type="button" class="mpq-btn" data-render>See my playroom</button></div>' +
-        '<p class="mpq-fine">The render is an AI concept to get you dreaming, not a design. What fits your room, what’s behind the walls and your firm price come from a free visit.</p>';
+        '<p class="mpq-fine">The render is an AI concept to get you dreaming, not a design. What fits your room, what’s behind the walls and your firm price come from a free visit. Photos you add are sent to our AI provider (OpenAI) only to make your render. By continuing you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Privacy</a>.</p>';
     }
     body.innerHTML = html;
     focusHead();
@@ -214,7 +220,7 @@
     });
   }
 
-  function save(){ ['name','phone','email','city'].forEach(function(f){ var i = document.getElementById('mpq-'+f); if(i) S[f] = i.value.trim(); }); }
+  function save(){ ['name','phone','email','city'].forEach(function(f){ var i = document.getElementById('mpq-'+f); if(i) S[f] = i.value.trim(); }); var c = document.getElementById('mpq-ok'); if(c) S.ok = c.checked; }
 
   function submit(){
     if(S.busy) return;
@@ -248,7 +254,8 @@
       method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
       body: JSON.stringify({ _subject:'Playroom Visualizer lead: ' + S.name, name:S.name, phone:S.phone, email:S.email, city:S.city, source:'Playroom Visualizer',
         favorite_room:name(LOOKS,c.look), shapes:name(SHAPES,c.lines), setup:name(SETUPS,c.layout),
-        room_photo:S.room ? 'yes' : 'no', inspiration_photo:S.inspo ? 'yes' : 'no' })
+        room_photo:S.room ? 'yes' : 'no', inspiration_photo:S.inspo ? 'yes' : 'no',
+        marketing_consent:S.ok ? 'YES' : 'no', consent_text:S.ok ? CONSENT : '', consent_time:new Date().toISOString(), consent_page:location.href })
     }).then(function(r){ if(r.ok) S.leadSent = true; }).catch(function(){});
 
     var ctl = window.AbortController ? new AbortController() : null;
@@ -285,32 +292,36 @@
   }
 
   /* Popup card that invites visitors to try the Playroom Visualizer.
-     Shows after 20 seconds or once they scroll halfway, at most once a week, never on the visualizer page itself.
-     Desktop: small card in the bottom-right corner. Phones: card along the bottom, not a full-screen block. */
-  var CTA_KEY = 'mp-cta', WEEK = 7*24*3600*1000, cta, ctaTimer;
+     Shows after 10 seconds or once they scroll halfway, at most once a week, never on the visualizer page itself.
+     Centered card over a dimmed page; compact on phones. */
+  var CTA_KEY = 'mp-cta', WEEK = 7*24*3600*1000, cta, ctaTimer, ctaFocus;
   var CTA_CSS = '\
-.mpc{position:fixed;right:24px;bottom:24px;z-index:150;width:360px;max-width:calc(100vw - 24px);background:#F8F2E4;color:#2B2318;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -25px rgba(0,0,0,.65),0 0 0 1px rgba(27,42,32,.08);font-family:"Karla","Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.5;transform:translateY(24px);opacity:0;transition:transform .35s cubic-bezier(.34,1.3,.64,1),opacity .25s}\
-.mpc.on{transform:none;opacity:1}\
+.mpc-bg{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,16,12,.6);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}\
+.mpc-bg.on{opacity:1}\
+.mpc{position:relative;width:420px;max-width:100%;max-height:calc(100dvh - 40px);overflow:auto;background:#F8F2E4;color:#2B2318;border-radius:20px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);font-family:"Karla","Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.5;transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.34,1.3,.64,1)}\
+.mpc-bg.on .mpc{transform:none}\
 .mpc *{box-sizing:border-box}\
-.mpc-img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}\
-.mpc-in{padding:16px 18px 18px}\
+.mpc-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}\
+.mpc-in{padding:20px 24px 20px;text-align:center}\
 .mpc-eye{font-family:"Space Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#3B6045}\
-.mpc h2{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 112;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.1;color:#1B2A20;margin:6px 0 6px}\
-.mpc p{margin:0;color:#5E5244}\
-.mpc-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:14px;border:0;border-radius:100px;background:#F0B44C;color:#2A1E08;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(43,35,24,.18)}\
+.mpc h2{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 112;font-weight:800;font-size:26px;letter-spacing:-.022em;line-height:1.08;color:#1B2A20;margin:8px 0 8px}\
+.mpc p{margin:0 auto;color:#5E5244;max-width:34ch}\
+.mpc-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:100px;background:#F0B44C;color:#2A1E08;font:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 4px 0 rgba(43,35,24,.18)}\
 .mpc-go:hover{background:#F5C978}\
-.mpc-no{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-size:14px;color:#7A6A50;text-decoration:underline;cursor:pointer}\
-.mpc-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(19,30,23,.72);color:#F2E9D7;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}\
+.mpc-no{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:14px;color:#7A6A50;text-decoration:underline;cursor:pointer}\
+.mpc-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(19,30,23,.72);color:#F2E9D7;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}\
 .mpc-go:focus-visible,.mpc-no:focus-visible,.mpc-x:focus-visible{outline:2.5px solid #B88A2E;outline-offset:3px}\
-@media (max-width:600px){.mpc{left:10px;right:10px;bottom:10px;width:auto;max-width:none;border-radius:16px}.mpc-img{display:none}.mpc-x{top:6px;right:6px;background:transparent;color:#7A6A50;font-size:22px}.mpc-in{padding:12px 16px 10px}.mpc-eye{padding-right:30px}.mpc h2{font-size:19px;margin:4px 0}.mpc p{font-size:14px;line-height:1.4}.mpc-go{min-height:44px;margin-top:10px;font-size:15px}.mpc-no{margin-top:6px;font-size:13.5px}}\
-@media (prefers-reduced-motion:reduce){.mpc{transition:none}}';
+@media (max-width:600px){.mpc-bg{padding:16px}.mpc-img{aspect-ratio:16/8}.mpc-in{padding:16px 18px 16px}.mpc h2{font-size:22px}.mpc p{font-size:14.5px}}\
+@media (prefers-reduced-motion:reduce){.mpc-bg,.mpc{transition:none}}';
 
   function ctaRecent(){ var t = +store(CTA_KEY) || 0; return Date.now() - t < WEEK; }
   function ctaMark(){ store(CTA_KEY, String(Date.now())); }
   function ctaHide(){
     clearTimeout(ctaTimer); window.removeEventListener('scroll', ctaScroll);
     if(!cta) return; var c = cta; cta = null;
-    c.classList.remove('on'); setTimeout(function(){ c.remove(); }, 300);
+    c.classList.remove('on'); document.documentElement.style.overflow = '';
+    setTimeout(function(){ c.remove(); }, 300);
+    if(ctaFocus && ctaFocus.focus) try{ ctaFocus.focus({preventScroll:true}); }catch(_){}
   }
   function nearForm(){
     var f = document.getElementById('waitlist'); if(!f) return false;
@@ -322,20 +333,23 @@
     if(cta || ctaRecent() || (el && !el.hidden) || used() > 0) return;
     ctaMark();
     var st = document.createElement('style'); st.textContent = CTA_CSS; document.head.appendChild(st);
-    cta = document.createElement('aside');
-    cta.className = 'mpc'; cta.setAttribute('role','dialog'); cta.setAttribute('aria-labelledby','mpc-h');
-    cta.innerHTML = '<img class="mpc-img" src="/img/looks/lake.jpg" alt="" width="900" height="600">' +
+    ctaFocus = document.activeElement;
+    cta = document.createElement('div');
+    cta.className = 'mpc-bg';
+    cta.innerHTML = '<div class="mpc" role="dialog" aria-modal="true" aria-labelledby="mpc-h"><img class="mpc-img" src="/img/looks/lake.jpg" alt="" width="900" height="600">' +
       '<button type="button" class="mpc-x" aria-label="Close">&times;</button>' +
       '<div class="mpc-in"><div class="mpc-eye">Free &middot; about 2 minutes</div>' +
       '<h2 id="mpc-h">See your playroom before it’s built</h2>' +
       '<p>Pick a style, add a photo of your room, and the Playroom Visualizer shows you a concept and a starting price.</p>' +
       '<button type="button" class="mpc-go">Try the Playroom Visualizer</button>' +
-      '<button type="button" class="mpc-no">No thanks</button></div>';
+      '<button type="button" class="mpc-no">No thanks</button></div></div>';
     document.body.appendChild(cta);
+    document.documentElement.style.overflow = 'hidden';
+    cta.addEventListener('click', function(e){ if(e.target === cta) ctaHide(); });
     cta.querySelector('.mpc-go').onclick = function(){ ctaHide(); open(); if(window.umami) try{ umami.track('cta-click'); }catch(_){} };
     cta.querySelector('.mpc-x').onclick = ctaHide;
     cta.querySelector('.mpc-no').onclick = ctaHide;
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(cta) cta.classList.add('on'); }); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(cta){ cta.classList.add('on'); cta.querySelector('.mpc-go').focus({preventScroll:true}); } }); });
     if(window.umami) try{ umami.track('cta-show'); }catch(_){}
   }
   window.addEventListener('scroll', function(){ if(cta && nearForm()) ctaHide(); }, { passive:true });
@@ -345,10 +359,19 @@
   }
   function ctaArm(){
     if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz' || ctaRecent()) return;
-    ctaTimer = setTimeout(ctaShow, 20000);
+    ctaTimer = setTimeout(ctaShow, 10000);
     window.addEventListener('scroll', ctaScroll, { passive:true });
   }
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && cta) ctaHide(); });
+  document.addEventListener('keydown', function(e){
+    if(!cta) return;
+    if(e.key === 'Escape'){ ctaHide(); return; }
+    if(e.key === 'Tab'){
+      var f = cta.querySelectorAll('button'), a = f[0], z = f[f.length-1];
+      if(e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+      else if(!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+      else if(!cta.contains(document.activeElement)){ e.preventDefault(); a.focus(); }
+    }
+  });
 
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest('[data-quiz]');
@@ -357,6 +380,7 @@
   });
   document.addEventListener('change', onChange);
   document.addEventListener('input', function(e){ if(e.target.id && e.target.id.indexOf('mpq-') === 0) save(); });
+  document.addEventListener('change', function(e){ if(e.target.id === 'mpq-ok') save(); });
   function auto(){ if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz') open(); else ctaArm(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
