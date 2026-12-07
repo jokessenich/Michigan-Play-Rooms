@@ -21,7 +21,18 @@
 
   function track(name, data){
     var d = data || {}; d.page = d.page || page;
-    try { if (window.umami && umami.track) return umami.track(name, d); } catch(_){}
+    // Two Umami websites are tagged on every page. umami.track only reaches the one whose
+    // script loaded last, so send each event to every website-id on the page.
+    try {
+      if (window.umami && umami.track) {
+        var ids = [].map.call(document.querySelectorAll('script[data-website-id]'),
+          function(s){ return s.getAttribute('data-website-id'); });
+        if (!ids.length) return umami.track(name, d);
+        return Promise.all(ids.map(function(id){
+          return umami.track(function(p){ p.website = id; p.name = name; p.data = d; return p; });
+        }));
+      }
+    } catch(_){}
     return Promise.resolve();
   }
   window.mpTrack = track;
