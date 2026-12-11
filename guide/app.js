@@ -195,7 +195,7 @@ function checkAccess() {
   function costText() {
     var c = plan.cost;
     if (!c.any) return 'Not priced yet';
-    return moneyRange(c.lo, c.hi) + (c.unpriced ? ' + ' + plural(c.unpriced, 'item') + ' to confirm' : '');
+    return moneyRange(c.lo, c.hi) + (c.unpriced ? ' + ' + plural(c.unpriced, 'item') + ' priced at the store' : '');
   }
   function timeText() {
     var t = plan.time;
@@ -225,7 +225,7 @@ function checkAccess() {
     var c = plan.cost;
     $('costBand').innerHTML =
       '<div class="cb-main"><span class="cb-k">Known materials</span><b>' + (c.any ? esc(moneyRange(c.lo, c.hi)) : 'Not priced yet') + '</b>' +
-      (c.unpriced ? '<span class="cb-plus">+ ' + plural(c.unpriced, 'item') + ' to confirm</span>' : '') + '</div>' +
+      (c.unpriced ? '<span class="cb-plus">+ ' + plural(c.unpriced, 'item') + ' priced at the store</span>' : '') + '</div>' +
       '<p class="cb-note">' + plural(plan.materials.length, 'item') + ' from ' + plural(plan.groups.length, 'store') + '.' +
       (c.unpriced ? ' Items without a price are not in the total, so the real number is higher.' : '') +
       ' Prices change. Check before you buy.</p>';

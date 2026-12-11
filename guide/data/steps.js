@@ -140,7 +140,7 @@ window.GUIDE_STEPS = [
   { id: 'k1', section: 'pit', component: 'foampit', title: 'Walls around the pit', source: 'johnny',
     body: '<p>No liner needed on the room walls. If your climbing wall sits beside the pit, you can run the bottom panel down to the floor behind the foam.</p>' },
   { id: 'k2', section: 'pit', component: 'foampit', title: 'Landing mat in', source: 'claude-proposed',
-    body: '<p>8" mat on the floor, butted tight to all sides.</p>' },
+    body: '<p>Landing mat flat on the floor, butted tight to all sides.</p>' },
   { id: 'k3', section: 'pit', component: 'pads', title: 'Corner pad on the platform edge', source: 'johnny',
     body: '<p>Laps onto the deck and drops down the pit face. Velcro to the pit-side plywood.</p>' },
   { id: 'k4', photo: '/img/build-pads.jpg', section: 'pit', component: 'pads', title: 'Deck pads', source: 'johnny',
