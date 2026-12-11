@@ -59,8 +59,8 @@ window.GUIDE_STEPS = [
     body: '<p>2x6 sides and treads. 60°. For a 28" platform: 3 treads with tops at 7", 14", 21". The platform is the top step. Ease the front edge of each tread.</p>' },
   { id: 's7', section: 'shop', component: 'railing', title: 'Build railing panels', source: 'johnny',
     body: '<p>Cut and finish balusters flat. Assemble each panel on the bench to the exact opening. Gaps 3" to 3 3/16". Pocket screws from the rail into the baluster.</p>' },
-  { id: 's8', section: 'shop', component: 'clubhouse', title: 'Cut and prefinish clubhouse panels', source: 'claude-proposed', needsJohnny: true,
-    body: '<p>Walls from 1/2" plywood. 48" tall walls get two per sheet. Prime tongue-and-groove on three sides before install.</p>' },
+  { id: 's8', section: 'shop', component: 'clubhouse', title: 'Build the clubhouse walls flat', source: 'johnny',
+    body: '<p>Frame each wall on the bench: 2x3 studs 16" on center, top and bottom plate, 54" tall overall. Frame the openings: 18" front door, 12" wide x 20" tall windows, 30" opening to the platform. Skin the outside with 1/2" plywood, glued and screwed. Cut the openings through the skin with a jigsaw and round every corner.</p><p>Sand and finish the walls flat. Prime tongue-and-groove on three sides before it goes on.</p>' },
 
   /* ---------- LEDGERS ---------- */
   { id: 'l1', section: 'ledgers', component: 'all', title: 'Protect the room', source: 'claude-proposed',
@@ -110,8 +110,9 @@ window.GUIDE_STEPS = [
     body: '<p>An adult hangs on each rung before kids use it.</p>' },
 
   /* ---------- CLUBHOUSE ---------- */
-  { id: 'c1', section: 'clubhouse', component: 'clubhouse', title: 'Frame the clubhouse', source: null, needsJohnny: true,
-    body: '<p>Johnny to confirm clubhouse framing (studs, door and window sizes, roof).</p>' },
+  { id: 'c1', section: 'clubhouse', component: 'clubhouse', title: 'Stand the walls', source: 'claude-proposed',
+    body: '<p>Set each wall on the deck. Screw the bottom plate down through the deck into the joists and rims below, two structural screws per joist. Screw the corners together and plumb each wall before the next.</p><p>Leave it open-top, or add a roof or gable front: your call. If you leave it open, cap the top of every wall with a 1x4 and round both edges. Kids grab it.</p>',
+    warn: 'Window openings are 12" wide on purpose. Never build an opening between 3 1/2" and 9": a head goes through, the body does not.' },
   { id: 'c2', section: 'clubhouse', component: 'clubhouse', title: 'Skin and trim', source: 'johnny',
     body: '<p>Plywood walls. Tongue-and-groove needs backing at every corner and an expansion gap top and bottom. Paint the inside before carpet and trim.</p>' },
   { id: 'c3', section: 'clubhouse', component: 'secondlevel', title: 'Second level', source: null, needsJohnny: true,
