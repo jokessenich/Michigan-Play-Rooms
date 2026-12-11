@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thanks for your order — Michigan Playrooms</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Karla:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#1B2A20; --night:#131E17; --lift:#243727; --forest:#3B6045;
+  --ink:#F2E9D7; --muted:#A6B8A4; --rule:rgba(242,233,215,.16);
+  --glow:#F0B44C; --glow-hi:#F5C978;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Karla","Helvetica Neue",Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 112;letter-spacing:-.028em;line-height:1.04;font-size:clamp(30px,3.4vw,44px);margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--glow)}
+p{margin:0 0 14px} a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--pad)}
+.nav{border-bottom:1px solid var(--rule);background:var(--night)}
+.nav .wrap{display:flex;align-items:center;height:64px}
+.mark{font-family:var(--display);font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:11px}
+.mark img{height:32px;width:auto} .mark i{font-style:normal;color:var(--glow)}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+main{padding:clamp(36px,6vw,72px) 0}
+.card{background:var(--lift);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;margin:22px 0}
+.link{font-family:var(--mono);font-size:15px;word-break:break-all;background:var(--night);border-radius:10px;padding:14px 16px;margin:10px 0 14px;user-select:all}
+.btn{display:inline-block;background:var(--glow);color:#2A1E08;text-decoration:none;font-family:var(--body);font-weight:700;font-size:16px;padding:14px 28px;border:none;border-radius:100px;cursor:pointer;box-shadow:0 4px 0 rgba(43,35,24,.18)}
+.btn:hover{background:var(--glow-hi)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--glow)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted);font-size:15px}
+.err{color:#F3A08A}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="mark" href="/"><img src="/img/favicon.png" alt="">Michigan <i>Playrooms</i></a></div></nav>
+<main><div class="wrap">
+  <span class="eyebrow">Order received</span>
+
+  <div id="wait">
+    <h1>Thanks for your order.</h1>
+    <p class="muted" id="checking">Checking your order&hellip;</p>
+    
+  </div>
+
+  <div id="done" hidden>
+    <h1>Thanks for your order. <em>Your DIY guide is free.</em></h1>
+    <p class="muted">Orders of $500 or more come with the Michigan Playrooms DIY Build Guide. It&rsquo;s yours.</p>
+    <div class="card">
+      <p><strong>Your private link:</strong></p>
+      <div class="link" id="link"></div>
+      <p>Bookmark it or copy it somewhere safe. Lost it? Text us your order email and we&rsquo;ll resend it. Don&rsquo;t share it &mdash; it&rsquo;s tied to your order.</p>
+      <div class="row">
+        <a class="btn" id="go" href="/guide/">Open the guide</a>
+        <button class="btn btn-line" id="copy" type="button">Copy link</button>
+      </div>
+    </div>
+    <p class="muted" id="who"></p>
+    <p class="muted">You&rsquo;ll get your receipt by email. Questions about your order? Text (734) 249-8126.</p>
+  </div>
+
+  <div id="plain" hidden>
+    <h1>Thanks for your order.</h1>
+    <p>You&rsquo;ll get your receipt by email. Questions? Text (734) 249-8126.</p>
+    <div class="card">
+      <p><strong>Building it yourself?</strong> The DIY Build Guide gives you the cut list, shopping list and step-by-step plan for your layout. $49, or free with orders of $500 or more.</p>
+      <div class="row"><a class="btn" href="/guide/buy.html">Get the guide</a></div>
+    </div>
+  </div>
+
+  <div id="fail" hidden>
+    <h1>Thanks for your order.</h1>
+    <p class="err" id="why"></p>
+    <p>You&rsquo;ll get your receipt by email. If your order was $500 or more, text (734) 249-8126 with the email you used and we&rsquo;ll send your free guide link.</p>
+    <div class="row"><button class="btn btn-line" type="button" onclick="location.reload()">Try again</button></div>
+  </div>
+</div></main>
+
+<script>
+(function () {
+  var KEY = 'mp_guide_token';
+  var sid = new URLSearchParams(location.search).get('session_id');
+  var $ = function (id) { return document.getElementById(id); };
+
+  function fail(msg) {
+    $('wait').hidden = true; $('fail').hidden = false;
+    $('why').textContent = msg || 'Something went wrong.';
+  }
+  function show(token, email) {
+    try { localStorage.setItem(KEY, token); } catch (_) {}
+    // Same cookie the server gate (middleware.js) checks. Opening the private link also sets it.
+    document.cookie = 'guide_token=' + encodeURIComponent(token) + '; Path=/; Max-Age=31536000; SameSite=Lax' +
+      (location.protocol === 'https:' ? '; Secure' : '');
+    var full = location.origin + '/guide/?t=' + encodeURIComponent(token);
+    var shown = location.host + '/guide/?t=' + token;
+    $('link').textContent = shown;
+    $('go').href = full;
+    $('copy').onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject())
+        .then(function () { $('copy').textContent = 'Copied'; })
+        .catch(function () { $('copy').textContent = 'Select the link and copy it'; });
+    };
+    if (email) $('who').textContent = 'Order email: ' + email + '.';
+    $('wait').hidden = true; $('done').hidden = false;
+  }
+
+  function plain() { $('wait').hidden = true; $('plain').hidden = false; }
+  if (!sid) { plain(); return; }
+
+  var tries = 0;
+  (function check() {
+    fetch('/api/guide-access?session_id=' + encodeURIComponent(sid))
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: {} }; }); })
+      .then(function (o) {
+        if (o.j && o.j.ok && o.j.token) { show(o.j.token, o.j.email); return; }
+        if (o.status === 403 && o.j && o.j.eligible === false && o.j.paid) { plain(); return; }
+        // 402 = payment still processing. Retry a few times.
+        if (o.status === 402 && tries++ < 5) { setTimeout(check, 3000); return; }
+        fail(o.j && o.j.error);
+      })
+      .catch(function () { fail('Couldn’t reach the server. Check your connection and try again.'); });
+  })();
+})();
+</script>
+</body>
+</html>

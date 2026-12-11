@@ -1,4 +1,5 @@
-// GET /api/guide-access?session_id=cs_...  -> checks with Stripe that the guide was paid for,
+// GET /api/guide-access?session_id=cs_...  -> checks with Stripe that the guide was paid for
+//                                             (or that it was a $500+ store order: free guide),
 //                                             returns {ok, token, tier, email}
 // GET /api/guide-access?token=...           -> checks the signature, returns {ok, tier, email}
 // Needs: STRIPE_SECRET_KEY, GUIDE_TOKEN_SECRET (long random string).
@@ -44,7 +45,19 @@ module.exports = async (req, res) => {
     const s = out.j;
     const md = s.metadata || {};
     if (md.product !== PRODUCT_TAG || !TIERS.includes(md.tier)) {
-      res.status(403).json({ ok: false, error: 'That purchase isn’t for the build guide.' }); return;
+      // Not a guide purchase. Any other Michigan Playrooms order (foam, pads, mats) of
+      // GUIDE_FREE_MIN_CENTS or more (default $500) unlocks the guide free, automatically.
+      const min = parseInt(process.env.GUIDE_FREE_MIN_CENTS || '50000', 10);
+      const total = typeof s.amount_total === 'number' ? s.amount_total : 0;
+      if (s.payment_status === 'paid' && total >= min) {
+        const email = (s.customer_details && s.customer_details.email) || s.customer_email || '';
+        const token = signToken({ sid, email, tier: 'full', iat: today() }, secret);
+        res.status(200).json({ ok: true, token, tier: 'full', email, bonus: true });
+        return;
+      }
+      res.status(403).json({ ok: false, eligible: false, paid: s.payment_status === 'paid',
+        error: 'That order is under $500, so the guide isn’t included.' });
+      return;
     }
     if (s.payment_status !== 'paid' && s.payment_status !== 'no_payment_required') {
       res.status(402).json({ ok: false, error: 'Payment hasn’t gone through yet. Refresh in a minute.' }); return;
