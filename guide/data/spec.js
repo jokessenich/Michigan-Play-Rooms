@@ -147,9 +147,9 @@ window.GUIDE_SPEC = {
       supplier: 'Michigan Playrooms', link: '/foam.html', source: 'site',
       note: '4x8 set = 256 cubes. 5x10 set = 384 cubes. Refills are 64 cubes for $175.' },
     { id: 'landing-mat', component: 'foampit', name: 'Landing mat for the pit floor, 8" thick, non-folding',
-      unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 950, '5x10': 1400 } },
-      supplier: 'Michigan Playrooms', link: null, source: 'sheet', needsJohnny: true,
-      note: 'Made to your pit size, 18 oz vinyl, your color. Ordered through Michigan Playrooms. Price shown is an estimate including shipping.' },
+      unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 1350, '5x10': 2000 } },
+      supplier: 'Michigan Playrooms', link: null, source: 'johnny',
+      note: 'Made to your pit size, 18 oz vinyl, your color. Ordered through Michigan Playrooms. Includes shipping.' },
     // PADS
     { id: 'pads-set', component: 'pads', name: 'Corner pad for the platform pit edge + deck pads',
       unit: 'set', qty: { fixed: 1 },
