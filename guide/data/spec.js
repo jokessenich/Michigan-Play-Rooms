@@ -202,8 +202,9 @@ window.GUIDE_SPEC = {
       link: 'https://www.homedepot.com/s/10%20x%203%20construction%20screws', source: 'johnny',
       note: 'Construction screws like GRK R4 or SPAX, not drywall or deck screws. No lags needed.' },
     { id: 'satin-clear', component: 'climbingwall', name: 'Water-based clear satin (2 coats on the climbing face)',
-      unit: 'quart', qty: { fixed: 1 }, costEach: null, supplier: 'Home Depot',
-      link: 'https://www.homedepot.com/s/water%20based%20satin%20polyurethane', source: 'claude-proposed', needsJohnny: true },
+      unit: 'quart', qty: { byPit: { '4x8': 1, '5x10': 2 } }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/water%20based%20satin%20polyurethane', source: 'claude-proposed',
+      note: 'A quart covers about two 4x8 panels with two coats. Check the can.' },
     { id: 'wedge-anchors', component: 'climbingwall', when: { wallType: 'furring' },
       name: '3/8" wedge anchors into the block (furring walls only)', unit: 'box', qty: { fixed: null }, costEach: null,
       supplier: 'Home Depot', link: 'https://www.homedepot.com/s/3%2F8%20wedge%20anchor', source: 'claude-proposed', needsJohnny: true,
@@ -307,9 +308,9 @@ window.GUIDE_SPEC = {
       supplier: 'Home Depot', link: 'https://www.homedepot.com/s/1x4%20pine', source: 'claude-proposed',
       note: 'Kids grab the top edge. Cap it flat over the top plate and skin, and round both edges.' },
     // PAINT
-    { id: 'paint', component: 'paint', name: 'Low-VOC primer and paint', unit: 'gallon', qty: { fixed: null }, costEach: null,
-      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/zero%20voc%20paint', source: 'johnny', needsJohnny: true,
-      note: 'Johnny builds with VOC-free / low-VOC paint.' }
+    { id: 'paint', component: 'paint', name: 'Low-VOC primer and paint', unit: 'gallon', qty: { fixed: 1 }, costEach: null,
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/zero%20voc%20paint', source: 'johnny',
+      note: 'Low- or zero-VOC only. Amount depends on your colors and how much you paint. One gallon of each color is a good start.' }
   ],
 
 
