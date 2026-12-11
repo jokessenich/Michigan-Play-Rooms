@@ -142,7 +142,7 @@ window.GUIDE_STEPS = [
     body: '<p>Heavy-duty velcro, hook side stapled to the plywood. Pads butt into the corner pad lip. No bare wood a kid can land on.</p>' },
   { id: 'k5', section: 'pit', component: 'foampit', title: 'Fill with foam', source: 'claude-proposed',
     body: '<p>Fill an inch or two above the rim. It settles.</p>' },
-  { id: 'k6', section: 'pit', component: 'floormats', title: 'Floor mats', source: 'johnny', needsJohnny: true,
+  { id: 'k6', section: 'pit', component: 'floormats', title: 'Floor mats', source: 'johnny',
     body: '<p>Mats on open floor under anything kids climb that is not over the pit.</p>' },
 
   /* ---------- FINISH ---------- */

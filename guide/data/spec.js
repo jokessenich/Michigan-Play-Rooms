@@ -147,7 +147,7 @@ window.GUIDE_SPEC = {
       supplier: 'Michigan Playrooms', link: '/foam.html', source: 'site',
       note: '4x8 set = 256 cubes. 5x10 set = 384 cubes. Refills are 64 cubes for $175.' },
     { id: 'landing-mat', component: 'foampit', name: 'Landing mat for the pit floor, 8" thick, non-folding',
-      unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 1350, '5x10': 2000 } },
+      unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 1600, '5x10': 2000 } },
       supplier: 'Michigan Playrooms', link: null, source: 'johnny',
       note: 'Made to your pit size, 18 oz vinyl, your color. Ordered through Michigan Playrooms. Includes shipping.' },
     // PADS
@@ -160,9 +160,9 @@ window.GUIDE_SPEC = {
     { id: 'velcro', component: 'pads', name: 'Velcro strips for the pads',
       unit: 'set', qty: { fixed: 1 }, costEach: null, supplier: 'Michigan Playrooms', link: null, source: 'johnny',
       note: 'Comes with the pad order: velcro strips for the wall and deck side, loop side sewn to the pads.' },
-    { id: 'floor-mats', component: 'floormats', name: 'Floor mats', unit: 'set', qty: { fixed: 1 }, costEach: null,
-      supplier: 'Michigan Playrooms', link: null, source: 'johnny', needsJohnny: true,
-      note: 'Johnny prices floor mats at $500 installed. Mat size and cost not set.' },
+    { id: 'floor-mats', component: 'floormats', name: '12 ft folding floor mat (standard size)', unit: 'each', qty: { fixed: 1 }, costEach: 400,
+      supplier: 'Michigan Playrooms', link: null, source: 'johnny',
+      note: 'Standard folding mat for open floor under climbing that is not over the pit. Add more if you have more open floor. Ordered through Michigan Playrooms.' },
     // CLIMBING WALL
     { id: 'climb-ply', component: 'climbingwall', name: '3/4" plywood, climbing panel (4\' x 8\' sheets)',
       unit: 'sheet', qty: { byPit: { '4x8': 2, '5x10': 3 } }, costEach: 90,
