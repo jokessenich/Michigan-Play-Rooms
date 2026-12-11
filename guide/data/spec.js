@@ -204,7 +204,7 @@ window.GUIDE_SPEC = {
     { id: 'bars', component: 'monkeybars', name: 'Purife monkey bars, powder-coated steel, sets of 6 (16.5")',
       unit: 'set', qty: { fixed: 1 }, costEach: 300, supplier: 'Amazon',
       link: 'https://www.amazon.com/s?k=purife+monkey+bars+set+of+6', source: 'johnny',
-      note: 'Johnny uses Purife. Sold in sets of 6, so a full run takes two sets (cost line covers the run). Set the two ledgers so each bar\'s end plates land centered on a ledger. Check the weight rating on the listing. Rungs 11" apart: 9 rungs for an 8 ft run (4x8 pit), 11 for a 10 ft run (5x10 pit). Screws that come in the box are often too short: see bar fasteners.' },
+      note: 'Johnny uses Purife. Sold in sets of 6, so a full run takes two sets (cost line covers the run). Set the two ledgers so each bar\'s end plates land centered on a ledger. Buy only the Purife sets with the higher weight rating. Check the listing before you order. Rungs 11" apart: 9 rungs for an 8 ft run (4x8 pit), 11 for a 10 ft run (5x10 pit). Use the screws that come in the box to fasten the bars to the ledgers.' },
     { id: 'bar-ledgers', component: 'monkeybars', name: '2x6 bar ledgers (two, laid flat on the ceiling)',
       unit: 'board', qty: { fixed: 2 }, costEach: null, supplier: 'Home Depot',
       link: 'https://www.homedepot.com/s/2x6', source: 'johnny',

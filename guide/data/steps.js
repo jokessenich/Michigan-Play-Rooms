@@ -38,7 +38,7 @@ window.GUIDE_STEPS = [
   { id: 'o2', section: 'order', component: 'pads', title: 'Order pads', source: 'johnny',
     body: '<p>Corner pad for the platform edge that faces the pit, and deck pads for the platform top. Ask for loop tape sewn to the underside. You cannot add it later.</p>' },
   { id: 'o3', section: 'order', component: 'all', title: 'Order holds, t-nuts, net and bars', source: 'johnny',
-    body: '<p>Holds with 3/8"-16 bolts to match the t-nuts. Net with its anchors. Pre-painted monkey bar rungs. Check the screws in the bar box: they are often too short.</p>' },
+    body: '<p>Holds with 3/8"-16 bolts to match the t-nuts. Net with its anchors. Purife monkey bars, the higher weight-rated sets only. The screws in the box go into the ledgers.</p>' },
   { id: 'o4', section: 'order', component: 'all', title: 'Buy lumber', source: 'johnny',
     body: '<p>Pick the straightest 2x6s in the stack. Put a tape on long boards before loading them. Ask the store to rip deck sheets if your layout needs it.</p>' },
 
