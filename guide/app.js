@@ -19,7 +19,7 @@ function checkAccess() {
   var KEY = 'mpg.guide.inputs.v1', KEY_DONE = 'mpg.guide.done.v1', KEY_AGREE = 'mpg.guide.agree.v1';
   var $ = function (id) { return document.getElementById(id); };
   // Review marks are for Johnny's preview. Set to false (or make it depend on ?preview=1) before launch.
-  var SHOW_REVIEW_MARKS = true;
+  var SHOW_REVIEW_MARKS = false;
   var JTAG = SHOW_REVIEW_MARKS ? '<span class="jtag" title="Unknown or unconfirmed. Johnny to confirm before launch.">Johnny to confirm</span>' : '';
   function marks(o) {             // amber tag, Claude-suggestion marker, open question, route label
     if (!o) return '';
