@@ -115,8 +115,9 @@ window.GUIDE_STEPS = [
     warn: 'Window openings are 12" wide on purpose. Never build an opening between 3 1/2" and 9": a head goes through, the body does not.' },
   { id: 'c2', section: 'clubhouse', component: 'clubhouse', title: 'Skin and trim', source: 'johnny',
     body: '<p>Plywood walls. Tongue-and-groove needs backing at every corner and an expansion gap top and bottom. Paint the inside before carpet and trim.</p>' },
-  { id: 'c3', section: 'clubhouse', component: 'secondlevel', title: 'Second level', source: null, needsJohnny: true,
-    body: '<p>Johnny to add second-level steps.</p>' },
+  { id: 'c3', section: 'clubhouse', component: 'secondlevel', title: 'Second level', source: 'johnny',
+    body: '<p>Decide what goes underneath first. A full ground-floor clubhouse needs a tall ceiling. With a lower ceiling, make the space under the upper room a tunnel instead.</p><p>Frame the upper floor with 2x6 rims and 2x6 joists in hangers, 16" on center, and deck it with 3/4" plywood. Bear the floor on posts or the walls below, and tie it into the platform. Build walls around the upper room the same way as the clubhouse walls: 2x3 framing, 1/2" plywood. Leave room between the top of the walls and the ceiling so a kid can never get wedged there.</p>',
+    warn: 'The upper room always gets walls, never an open edge.' },
 
   /* ---------- CLIMBING WALL & ROPE ---------- */
   { id: 'w1', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (studs)', source: 'johnny', when: { wallType: 'studs' },
