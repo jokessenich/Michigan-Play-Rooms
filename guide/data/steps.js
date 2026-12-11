@@ -66,7 +66,7 @@ window.GUIDE_STEPS = [
   { id: 'l1', section: 'ledgers', component: 'all', title: 'Protect the room', source: 'claude-proposed',
     body: '<p>Plastic down, stairs protected, shop vac with a HEPA bag ready.</p>' },
   { id: 'l2', section: 'ledgers', component: 'platform', title: 'Platform ledgers on the wall (studs)', source: 'johnny', when: { wallType: 'studs' },
-    body: '<p>2x6 ledgers on the wall where the platform meets it. Structural screws into studs, catching at least two studs, three if you can. Level end to end, twice. Everything after this references it.</p>', needsJohnny: true },
+    body: '<p>2x6 ledgers on the wall where the platform meets it. GRK structural screws, two per stud, into at least two studs. Level end to end, twice. Everything after this references it.</p>' },
   { id: 'l3', section: 'ledgers', component: 'platform', title: 'Platform ledgers on a block wall', source: 'claude-proposed', when: { wallType: 'furring' }, needsJohnny: true,
     body: '<p>Use 3/8" wedge anchors through the drywall and furring into the block. Hit the webs, not the hollow cores. If the block is soft, build a freestanding 2x4 wall on the slab, tied to the joists, and fasten to that.</p>' },
   { id: 'l4', section: 'ledgers', component: 'all', title: 'Not sure about the wall? Stop and check', source: 'claude-proposed', when: { wallType: 'unknown' },
