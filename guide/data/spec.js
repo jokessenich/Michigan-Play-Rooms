@@ -34,6 +34,9 @@ window.GUIDE_SPEC = {
         { id: '4', label: '4" landing mat (lower cost)' }
       ],
       help: 'The mat sits on the floor under the foam. A thinner mat means more foam for the same pit depth.' },
+    { id: 'clubLenFt', label: 'Clubhouse length', type: 'select', default: '6',
+      options: [ { id: '4', label: "4 ft" }, { id: '5', label: "5 ft" }, { id: '6', label: "6 ft" }, { id: '7', label: "7 ft" }, { id: '8', label: "8 ft" } ],
+      help: 'Width matches your pit: 4 ft for a 4x8 pit, 5 ft for a 5x10. Length is up to your room.' },
     { id: 'clubhouse', label: 'Clubhouse', type: 'bool', default: false,
       note: 'Double Decker and L Clubhouse include it. Locked on for those.' },
     { id: 'components', label: 'What you want in the room', type: 'toggles', optionsFrom: 'components' },
@@ -60,6 +63,9 @@ window.GUIDE_SPEC = {
     ceilingIn: 'ceiling height input, inches',
     platforms: 'number of platforms for the layout',
     clubhouse: '1 if clubhouse on, else 0',
+    clubWFt: 'clubhouse width, ft (= pit width: 4 or 5)',
+    clubLFt: 'clubhouse length, ft (buyer picks 4-8)',
+    clubPerimFt: 'clubhouse wall length all the way round, ft',
     barRunIn: 'monkey bar run, inches (= pit length, see components.monkeybars)'
   },
 
@@ -277,13 +283,13 @@ window.GUIDE_SPEC = {
       unit: 'set', qty: { byPitFamily: { single: { '4x8': 1, '5x10': 1.5 }, l: { '4x8': 1, '5x10': 1 }, twin: { '4x8': null, '5x10': null } } },
       costEach: 1000, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/1%2F2%20plywood', source: 'sheet' },
     { id: 'clubhouse-ply', component: 'clubhouse', name: '1/2" plywood, clubhouse walls (one sheet per 4 ft of wall)',
-      unit: 'sheet', qty: { fixed: null }, costEach: null, supplier: 'Home Depot',
-      link: 'https://www.homedepot.com/s/1%2F2%20plywood', source: 'claude-proposed', needsJohnny: true,
+      unit: 'sheet', qty: { expr: 'ceil(clubPerimFt / 4)' }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/1%2F2%20plywood', source: 'claude-proposed',
       note: 'Stand the sheet up and cut it at 54". Save the 42" offcuts for a gable front or the cap. Part of the clubhouse set above.' },
-    { id: 'clubhouse-studs', component: 'clubhouse', name: '2x3 x 8 ft studs, clubhouse framing', unit: 'board', qty: { fixed: null }, costEach: null,
-      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x3%208', source: 'claude-proposed', needsJohnny: true,
+    { id: 'clubhouse-studs', component: 'clubhouse', name: '2x3 x 8 ft studs, clubhouse framing', unit: 'board', qty: { expr: 'ceil(clubPerimFt * 12 / 16) + 10 + ceil(clubPerimFt / 4) + 1' }, costEach: null,
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x3%208', source: 'claude-proposed',
       note: 'Studs 16" on center, bottom plate, top plate, plus king studs and a flat header at each door and window. 2x3 saves weight and inside space over 2x4.' },
-    { id: 'clubhouse-cap', component: 'clubhouse', name: '1x4 cap for the top of the walls (open-top clubhouse)', unit: 'board', qty: { fixed: null }, costEach: null,
+    { id: 'clubhouse-cap', component: 'clubhouse', name: '1x4 x 8 ft cap for the top of the walls (open-top clubhouse)', unit: 'board', qty: { expr: 'ceil(clubPerimFt / 8) + 1' }, costEach: null,
       supplier: 'Home Depot', link: 'https://www.homedepot.com/s/1x4%20pine', source: 'claude-proposed',
       note: 'Kids grab the top edge. Cap it flat over the top plate and skin, and round both edges.' },
     // PAINT

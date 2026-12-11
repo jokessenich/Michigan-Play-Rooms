@@ -327,6 +327,10 @@
     };
     // names used by spec.js formulaVars
     ctx.pitW = ctx.pitWIn; ctx.pitL = ctx.pitLIn; ctx.barRunIn = ctx.pitLIn;
+    // clubhouse footprint: width = pit width (4 or 5 ft), length chosen 4-8 ft
+    ctx.clubWFt = ctx.pitWIn !== null ? ctx.pitWIn / 12 : 4;
+    ctx.clubLFt = Math.min(8, Math.max(4, parseFloat(inp.clubLenFt) || 6));
+    ctx.clubPerimFt = 2 * (ctx.clubWFt + ctx.clubLFt);
     ctx.wallsIn = ctx.wallAIn === null ? null : ctx.wallAIn + (ctx.wallBIn || 0);
     ctx.pitPerimIn = ctx.pitWIn !== null && ctx.pitLIn !== null ? 2 * (ctx.pitWIn + ctx.pitLIn) : null;
     ctx.pitAreaSqFt = ctx.pitWIn !== null && ctx.pitLIn !== null ? ctx.pitWIn * ctx.pitLIn / 144 : null;

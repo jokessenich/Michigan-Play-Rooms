@@ -46,7 +46,7 @@ function checkAccess() {
   var state = Object.assign({
     layout: inputDefault('layout', null), pit: inputDefault('pit', null), clubhouse: false, components: {},
     ceilingIn: null, wallAIn: null, wallBIn: null,
-    joists: inputDefault('joists', 'unknown'), wallType: inputDefault('wallType', 'unknown'), matIn: inputDefault('matIn', '8')
+    joists: inputDefault('joists', 'unknown'), wallType: inputDefault('wallType', 'unknown'), matIn: inputDefault('matIn', '8'), clubLenFt: inputDefault('clubLenFt', '6')
   }, load(KEY, {}));
   // components are remembered per layout, so switching layouts gives that layout's defaults
   if (!state.compsByLayout) state.compsByLayout = {};
@@ -163,6 +163,7 @@ function checkAccess() {
 
     var ct = $('clubToggle'), cs = plan.clubhouseState;
     ct.checked = plan.clubhouse; ct.disabled = cs !== 'optional';
+    var clf = $('clubLenField'); if (clf) clf.hidden = !plan.clubhouse;
     $('clubWrap').classList.toggle('locked', cs !== 'optional');
     $('clubText').textContent = cs === 'required' ? 'Included in this layout' : cs === 'none' ? 'Not offered on this layout' : (plan.clubhouse ? 'Clubhouse added' : 'Add a clubhouse');
     var club = (SPEC.components || []).filter(function (c) { return c.id === 'clubhouse'; })[0];
@@ -378,7 +379,7 @@ function checkAccess() {
       var d = inputDef(k); (d && d.options || []).forEach(function (o) { lbl[o.id] = String(o.label).replace(/\s*\(.*\)\s*$/, ''); });
     });
     var rows = [
-      ['Layout', l.name], ['Foam pit', plan.pit.name], ['Landing mat', (lbl[ctx.matIn] || ctx.matIn + '"')], ['Clubhouse', plan.clubhouse ? 'Yes' : 'No'],
+      ['Layout', l.name], ['Foam pit', plan.pit.name], ['Landing mat', (lbl[ctx.matIn] || ctx.matIn + '"')], ['Clubhouse', plan.clubhouse ? ctx.clubWFt + ' x ' + ctx.clubLFt + ' ft' : 'No'],
       ['Parts', plan.activeComponents.map(function (c) { return c.name; }).join(', ')],
       ['Ceiling height', ctx.ceilingIn ? C.fmtIn(ctx.ceilingIn) : 'Not entered'],
       ['Main wall', ctx.wallAIn ? C.fmtIn(ctx.wallAIn) : 'Not entered'],
