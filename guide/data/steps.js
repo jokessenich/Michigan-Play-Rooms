@@ -123,7 +123,7 @@ window.GUIDE_STEPS = [
   { id: 'w2', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (block wall)', source: 'claude-proposed', when: { wallType: 'furring' }, needsJohnny: true,
     body: '<p>Wedge anchors into the block webs, or fasten to a freestanding 2x4 wall. Not into furring.</p>' },
   { id: 'w3', section: 'climbing', component: 'ropenet', title: 'Mount the net channels', source: 'johnny',
-    body: '<p>Jammar sells small mounting channels for the net. Each one takes a 1/4" lag bolt on either side, into a stud or a ceiling joist. Mark studs and joists first and lay the net out so the channels land on them. Pre-drill every lag.</p>' },
+    body: '<p>Jammar sells small mounting channels for the net. Each one takes a 1/4" lag bolt on either side, into a stud or a ceiling joist. Mark studs and joists first and lay the net out so the channels land on them. If they will not line up, fasten a 2x6 ledger across the studs or joists and lag the channels into that. 1/4" x 3" lags, pre-drilled.</p>' },
   { id: 'w4', section: 'climbing', component: 'ropenet', title: 'Hang and tension the net', source: 'claude-proposed',
     body: '<p>Anchor top and bottom. Tension as you go, then check openings under load: under 17" or over 28" around.</p>' },
   { id: 'w5', section: 'climbing', component: 'swingrope', title: 'Hang the swinging rope', source: null, needsJohnny: true,
