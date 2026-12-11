@@ -48,14 +48,30 @@ module.exports = async (req, res) => {
       // Not a guide purchase. Any other Michigan Playrooms order (foam, pads, mats) of
       // GUIDE_FREE_MIN_CENTS or more (default $500) unlocks the guide free, automatically.
       const min = parseInt(process.env.GUIDE_FREE_MIN_CENTS || '50000', 10);
-      const total = typeof s.amount_total === 'number' ? s.amount_total : 0;
+      let total = typeof s.amount_total === 'number' ? s.amount_total : 0;
+      const buyer = (s.customer_details && s.customer_details.email) || s.customer_email || '';
+      // Each cube color is its own payment link, so one shopping trip can be several orders.
+      // Under the line? Add up this customer's other paid store orders from the last 30 days.
+      if (s.payment_status === 'paid' && total < min && buyer) {
+        try {
+          const since = Math.floor(Date.now() / 1000) - 30 * 86400;
+          const list = await stripe('GET', '/checkout/sessions', key, {
+            'customer_details[email]': buyer, 'created[gte]': String(since), status: 'complete', limit: '100'
+          });
+          const rows = (list.ok && list.j && Array.isArray(list.j.data)) ? list.j.data : [];
+          const sum = rows.filter(x => x.id !== sid && x.payment_status === 'paid' &&
+            !(x.metadata && x.metadata.product === PRODUCT_TAG))
+            .reduce((n, x) => n + (typeof x.amount_total === 'number' ? x.amount_total : 0), 0);
+          total += sum;
+        } catch (_) { /* fall back to this order alone */ }
+      }
       if (s.payment_status === 'paid' && total >= min) {
         const email = (s.customer_details && s.customer_details.email) || s.customer_email || '';
         const token = signToken({ sid, email, tier: 'full', iat: today() }, secret);
         res.status(200).json({ ok: true, token, tier: 'full', email, bonus: true });
         return;
       }
-      res.status(403).json({ ok: false, eligible: false, paid: s.payment_status === 'paid',
+      res.status(403).json({ ok: false, eligible: false, paid: s.payment_status === 'paid', totalCents: total, minCents: min,
         error: 'That order is under $500, so the guide isn’t included.' });
       return;
     }

@@ -73,7 +73,8 @@ main{padding:clamp(36px,6vw,72px) 0}
     <h1>Thanks for your order.</h1>
     <p>You&rsquo;ll get your receipt by email. Questions? Text (734) 249-8126.</p>
     <div class="card">
-      <p><strong>Building it yourself?</strong> The DIY Build Guide gives you the cut list, shopping list and step-by-step plan for your layout. $49, or free with orders of $500 or more.</p>
+      <p id="away" hidden></p>
+      <p><strong>Building it yourself?</strong> The DIY Build Guide gives you the cut list, shopping list and step-by-step plan for your layout. $49, or free once your orders with us reach $500 in 30 days.</p>
       <div class="row"><a class="btn" href="/guide/buy.html">Get the guide</a></div>
     </div>
   </div>
@@ -123,7 +124,14 @@ main{padding:clamp(36px,6vw,72px) 0}
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: {} }; }); })
       .then(function (o) {
         if (o.j && o.j.ok && o.j.token) { show(o.j.token, o.j.email); return; }
-        if (o.status === 403 && o.j && o.j.eligible === false && o.j.paid) { plain(); return; }
+        if (o.status === 403 && o.j && o.j.eligible === false && o.j.paid) {
+          var left = (o.j.minCents || 0) - (o.j.totalCents || 0);
+          if (left > 0 && left <= 25000) {
+            $('away').hidden = false;
+            $('away').innerHTML = '<strong>You&rsquo;re $' + Math.ceil(left / 100) + ' away from a free DIY guide.</strong> Orders with the same email in the next 30 days count toward it.';
+          }
+          plain(); return;
+        }
         // 402 = payment still processing. Retry a few times.
         if (o.status === 402 && tries++ < 5) { setTimeout(check, 3000); return; }
         fail(o.j && o.j.error);
