@@ -201,10 +201,10 @@ window.GUIDE_SPEC = {
       link: 'https://www.homedepot.com/s/2x6', source: 'johnny', needsJohnny: true,
       note: 'Johnny: 2x6 on the wall, screwed into studs. Board length depends on net width.' },
     // MONKEY BARS
-    { id: 'bars', component: 'monkeybars', name: 'Monkey bar rungs, pre-painted, screw-mount',
+    { id: 'bars', component: 'monkeybars', name: 'Purife monkey bars, powder-coated steel, sets of 6 (16.5")',
       unit: 'set', qty: { fixed: 1 }, costEach: 300, supplier: 'Amazon',
-      link: 'https://www.amazon.com/s?k=indoor+monkey+bars+handles+powder+coated', source: 'sheet',
-      note: 'Johnny buys them pre-painted on Amazon. Rungs 11" apart: 9 rungs for an 8 ft run (4x8 pit), 11 for a 10 ft run (5x10 pit). Screws that come in the box are often too short: see bar fasteners.' },
+      link: 'https://www.amazon.com/s?k=purife+monkey+bars+set+of+6', source: 'johnny',
+      note: 'Johnny uses Purife. Sold in sets of 6, so a full run takes two sets (cost line covers the run). Set the two ledgers so each bar\'s end plates land centered on a ledger. Check the weight rating on the listing. Rungs 11" apart: 9 rungs for an 8 ft run (4x8 pit), 11 for a 10 ft run (5x10 pit). Screws that come in the box are often too short: see bar fasteners.' },
     { id: 'bar-ledgers', component: 'monkeybars', name: '2x6 bar ledgers (two, laid flat on the ceiling)',
       unit: 'board', qty: { fixed: 2 }, costEach: null, supplier: 'Home Depot',
       link: 'https://www.homedepot.com/s/2x6', source: 'johnny',
