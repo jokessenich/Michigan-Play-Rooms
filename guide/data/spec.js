@@ -427,10 +427,9 @@ window.GUIDE_SPEC = {
     { id: 's-rails', title: 'Rails on open edges', source: 'claude-proposed',
       body: 'Edges facing open floor get a railing. Edges facing the pit stay open as jump-off points. Say that out loud in your house rules. For kids 2-5, platforms over 20" need a rail; for 5-12, over 30".' },
     { id: 's-supervision', title: 'Weight limit and supervision', source: 'johnny',
-      body: '200 lb or less per person, and never more than the lowest weight rating on the parts you bought (monkey bars, rope hanger, net). One kid per rung and one on the rope at a time. An adult nearby whenever kids are playing. Post your house rules by the room.' },
-    { id: 's-inspect', title: 'Monthly inspection', source: null, needsJohnny: true,
-      body: 'Check holds, rungs, ledger screws, net knots and pad velcro on a schedule.',
-      question: 'Is monthly right? What is your checklist? (Dana handover: re-torque holds, hang on every rung, check gaps and net openings.)' },
+      body: '150 lb or less per person, and never more than the lowest weight rating on the parts you bought (monkey bars, rope hanger, net). One kid per rung and one on the rope at a time. An adult nearby whenever kids are playing. Post your house rules by the room.' },
+    { id: 's-inspect', title: 'Inspect every 3 months', source: 'johnny',
+      body: 'After the first week, re-tighten every hold: they loosen as the wood settles. After the first month, do a full check. Then every 3 months: re-tighten holds, hang your own weight on every rung and the rope, look at the ledger and hanger screws, check net knots and anchors, check pad velcro, and measure gaps and net openings. Fix anything loose before anyone plays again.' },
     { id: 's-utilities', title: 'Keep clear of utilities', source: 'claude-proposed',
       body: 'Working smoke detector in the basement. Keep the pit clear of the furnace, water heater and electrical panel. Check for wiring before driving long screws near ceiling lights.' }
   ],
