@@ -338,7 +338,7 @@
 
   var DEFAULT_SUPPLIERS = [
     { id: 'michigan-playrooms', name: 'Michigan Playrooms', link: '/foam.html', ours: true,
-      note: 'Same EnviroLite cubes I use in my own builds.' },
+      note: 'The same foam, pads and mats I put in my own builds. Pads and mats are made to your sizes: text me your plan and I\'ll send a quote.' },
     { id: 'home-depot', name: 'Home Depot', searchUrl: 'https://www.homedepot.com/s/{q}' },
     { id: 'lowes', name: "Lowe's", searchUrl: 'https://www.lowes.com/search?searchTerm={q}' },
     { id: 'amazon', name: 'Amazon', searchUrl: 'https://www.amazon.com/s?k={q}' },

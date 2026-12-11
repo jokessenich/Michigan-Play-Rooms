@@ -33,10 +33,10 @@ window.GUIDE_STEPS = [
     body: '<p>Ask: "Interior play structures and a climbing wall, no electrical or plumbing changes. Does this need a permit?" Framing a new wall usually does in Michigan.</p>' },
 
   /* ---------- ORDER ---------- */
-  { id: 'o1', section: 'order', component: 'foampit', title: 'Order foam and the landing mat first', source: 'claude-proposed',
-    body: '<p>Foam needs 2-4 days to expand after it lands. Order cubes sized to your pit, and an 8" landing mat the same size as the pit. Get freight in writing.</p>' },
-  { id: 'o2', section: 'order', component: 'pads', title: 'Order pads', source: 'johnny',
-    body: '<p>Corner pad for the platform edge that faces the pit, and deck pads for the platform top. Ask for loop tape sewn to the underside. You cannot add it later.</p>' },
+  { id: 'o1', section: 'order', component: 'foampit', title: 'Order foam cubes', source: 'claude-proposed',
+    body: '<p>Order the cube set for your pit size from the Michigan Playrooms foam page. Foam needs 2-4 days to expand after it arrives, so it should land before build day.</p>' },
+  { id: 'o2', section: 'order', component: 'pads', title: 'Order pads and the landing mat', source: 'johnny',
+    body: '<p>Pads and mats are made to your sizes and take 4-5 weeks. Use the "Get a quote" button in your shopping list to text me your plan. Pick your vinyl color.</p>' },
   { id: 'o3', section: 'order', component: 'all', title: 'Order holds, t-nuts, net and bars', source: 'johnny',
     body: '<p>Holds with 3/8"-16 bolts to match the t-nuts. Net with its anchors. Purife monkey bars, the higher weight-rated sets only. The screws in the box go into the ledgers.</p>' },
   { id: 'o4', section: 'order', component: 'all', title: 'Buy lumber', source: 'johnny',

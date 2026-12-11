@@ -237,7 +237,7 @@ function checkAccess() {
         ((s.note || s.alt) ? '<p class="sup-note">' + esc(s.note || ('Or ' + s.alt.replace(/^or\s+/i, '') + '.')) + '</p>' : '');
       var rows = g.items.map(function (m) {
         var qty = m.qty === null ? '?' : (+m.qty.toFixed(2));
-        var linkLbl = ours ? 'Shop foam cubes' : /google\.com\/search/.test(m.href || '') ? 'Find ' + s.name : /\/s[\/?]|search/.test(m.href || '') ? 'Search ' + s.name : 'View';
+        var linkLbl = ours ? '' : /google\.com\/search/.test(m.href || '') ? 'Find ' + s.name : /\/s[\/?]|search/.test(m.href || '') ? 'Search ' + s.name : 'View';
         return '<li class="item' + (m.needsJohnny ? ' nj' : '') + '">' +
           '<span class="pbox" aria-hidden="true"></span>' +
           '<span class="it-q">' + esc(qty) + '<small>' + esc(m.unit || '') + '</small></span>' +
@@ -247,8 +247,20 @@ function checkAccess() {
           '</span>' +
           (m.line ? '<span class="it-c">' + esc(moneyRange(m.line[0], m.line[1])) + '</span>' : '<span class="it-c none">—</span>') + '</li>';
       }).join('');
-      return '<div class="sup' + (ours ? ' sup-ours' : '') + '">' + head + '<ul class="items">' + rows + '</ul>' +
-        (ours ? '<a class="btn sup-btn no-print" href="/foam.html">Shop foam cubes</a>' : '') + '</div>';
+      var btns = '';
+      if (ours) {
+        var hasFoam = g.items.some(function (m) { return /foam/i.test(m.id || '') || /cube/i.test(m.name || ''); });
+        var custom = g.items.filter(function (m) { return !(/foam/i.test(m.id || '') || /cube/i.test(m.name || '')); });
+        if (hasFoam) btns += '<a class="btn sup-btn no-print" href="/foam.html">Shop foam cubes</a>';
+        if (custom.length) {
+          var lay = (plan.layout && plan.layout.name) || '';
+          var pit = (plan.pit && plan.pit.name) || '';
+          var body = 'Hi Johnny, I have the DIY guide. Please quote my pads and mats. Layout: ' + lay + '. Pit: ' + pit + '. Items: ' +
+            custom.map(function (m) { return m.name.replace(/\s*\(.*$/, ''); }).join('; ') + '.';
+          btns += '<a class="btn sup-btn sup-btn2 no-print" href="sms:+17342498126?&body=' + encodeURIComponent(body) + '">Get a quote for pads and mats</a>';
+        }
+      }
+      return '<div class="sup' + (ours ? ' sup-ours' : '') + '">' + head + '<ul class="items">' + rows + '</ul>' + (btns ? '<div class="sup-btns no-print">' + btns + '</div>' : '') + '</div>';
     }).join('') || '<p class="empty">No materials in the guide data yet.</p>';
 
     $('toolsBox').innerHTML = plan.tools.length ? '<h3>Tools you’ll need</h3><ul class="tool-list">' +

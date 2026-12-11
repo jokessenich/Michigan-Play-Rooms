@@ -148,21 +148,20 @@ window.GUIDE_SPEC = {
       note: '4x8 set = 256 cubes. 5x10 set = 384 cubes. Refills are 64 cubes for $175.' },
     { id: 'landing-mat', component: 'foampit', name: 'Landing mat for the pit floor, 8" thick, non-folding',
       unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 950, '5x10': 1400 } },
-      supplier: 'AK Athletics', link: 'https://www.google.com/search?q=AK+Athletics+landing+mat+8+inch', source: 'sheet',
-      note: 'Sheet: 4x8 $750 + $200 shipping, 5x10 $1,200 + $200 shipping. Size matches the pit.' },
+      supplier: 'Michigan Playrooms', link: null, source: 'sheet', needsJohnny: true,
+      note: 'Made to your pit size, 18 oz vinyl, your color. Ordered through Michigan Playrooms. Price shown is an estimate including shipping.' },
     // PADS
     { id: 'pads-set', component: 'pads', name: 'Corner pad for the platform pit edge + deck pads',
       unit: 'set', qty: { fixed: 1 },
       costEach: { byPitFamily: { single: { '4x8': 600, '5x10': 900 }, l: { '4x8': 1900, '5x10': 1900 }, twin: { '4x8': null, '5x10': null } } },
-      supplier: 'AK Athletics (or another pad maker)', link: 'https://www.google.com/search?q=AK+Athletics+custom+wall+pads',
+      supplier: 'Michigan Playrooms', link: null,
       source: 'sheet', needsJohnny: true,
-      note: 'Sheet: Single Run = 0.5 or 0.75 of a $1,000 + $200 shipping set; L-Shape = Dana\'s AK order, $1,700 + $200. No Twin Platform number. Corner pad: 3" lap on the deck, 21" drop down the pit face (Dana). Deck pads 24" stock width, heavy-duty velcro.' },
-    { id: 'velcro', component: 'pads', name: 'Heavy-duty velcro (hook side stapled to the plywood)',
-      unit: 'roll', qty: { fixed: null }, costEach: null, supplier: 'Amazon',
-      link: 'https://www.amazon.com/s?k=heavy+duty+industrial+velcro+roll', source: 'johnny', needsJohnny: true,
-      note: 'Johnny chose heavy-duty velcro for the deck pads. Ask the pad maker to sew loop tape to the pad underside.' },
+      note: 'Made to your platform sizes, 18 oz vinyl, your color. Corner pads: 3" on top of the deck, 21" down the pit face, angle-cut where two meet. Deck pads: 2" foam, 24" wide to match the walkway, velcro on the long sides. Ordered through Michigan Playrooms. Price shown is an estimate including shipping.' },
+    { id: 'velcro', component: 'pads', name: 'Velcro strips for the pads',
+      unit: 'set', qty: { fixed: 1 }, costEach: null, supplier: 'Michigan Playrooms', link: null, source: 'johnny',
+      note: 'Comes with the pad order: velcro strips for the wall and deck side, loop side sewn to the pads.' },
     { id: 'floor-mats', component: 'floormats', name: 'Floor mats', unit: 'set', qty: { fixed: 1 }, costEach: null,
-      supplier: 'AK Athletics', link: 'https://www.google.com/search?q=AK+Athletics+floor+mats', source: 'johnny', needsJohnny: true,
+      supplier: 'Michigan Playrooms', link: null, source: 'johnny', needsJohnny: true,
       note: 'Johnny prices floor mats at $500 installed. Mat size and cost not set.' },
     // CLIMBING WALL
     { id: 'climb-ply', component: 'climbingwall', name: '3/4" plywood, climbing panel (4\' x 8\' sheets)',
@@ -417,6 +416,6 @@ window.GUIDE_SPEC = {
   /* ---------- ordering lead times ---------- */
   leadTimes: [
     { id: 'lt-foam', source: 'claude-proposed', body: 'Order foam first. It needs 2-4 days to expand after it arrives.' },
-    { id: 'lt-pads', source: 'claude-proposed', body: 'Order custom pads and the landing mat early and get freight in writing. Ask for loop tape sewn to the pad underside; it cannot be added later.' }
+    { id: 'lt-pads', source: 'johnny', body: 'Pads and the landing mat are made to order and take 4-5 weeks. Text me your plan the day you decide to build, before you buy lumber.' }
   ]
 };

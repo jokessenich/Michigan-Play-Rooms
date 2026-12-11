@@ -235,7 +235,8 @@ button{font:inherit;color:inherit}
 .sup-ours{column-span:all;background:#FFF6E2;box-shadow:inset 0 0 0 2px var(--glow),0 24px 60px -32px rgba(0,0,0,.8);
   display:grid;grid-template-columns:1fr auto;gap:0 24px;align-items:center}
 .sup-ours .sup-hd,.sup-ours .sup-note,.sup-ours .items{grid-column:1}
-.sup-ours .sup-btn{grid-column:2;grid-row:1/span 3}
+.sup-ours .sup-btns{grid-column:2;grid-row:1/span 3;display:flex;flex-direction:column;gap:10px}
+.sup-btn2{background:transparent!important;color:#2A1E08!important;box-shadow:inset 0 0 0 2px #2A1E08!important}
 .sup-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1.5px solid #1B2A20}
 .sup-hd h3{font-size:20px;color:#1B2A20}
 .ours{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#1B2A20;color:var(--glow-hi);padding:3px 9px;border-radius:100px}
@@ -357,7 +358,7 @@ button{font:inherit;color:inherit}
   .room .pick-field{grid-column:auto}
   .opts{grid-template-columns:1fr}
   .sup-ours{display:block}
-  .sup-ours .sup-btn{display:block;margin-top:12px}
+  .sup-ours .sup-btns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
   .cut-t thead{display:none}
   .cut-t,.cut-t tbody,.cut-t tr,.cut-t td{display:block}
   .cut-t tr{padding:12px 0;border-bottom:1px solid var(--prule)}
