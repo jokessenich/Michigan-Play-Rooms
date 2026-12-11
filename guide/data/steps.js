@@ -67,8 +67,9 @@ window.GUIDE_STEPS = [
     body: '<p>Plastic down, stairs protected, shop vac with a HEPA bag ready.</p>' },
   { id: 'l2', section: 'ledgers', component: 'platform', title: 'Platform ledgers on the wall (studs)', source: 'johnny', when: { wallType: 'studs' },
     body: '<p>2x6 ledgers on the wall where the platform meets it. GRK structural screws, two per stud, into at least two studs. Level end to end, twice. Everything after this references it.</p>' },
-  { id: 'l3', section: 'ledgers', component: 'platform', title: 'Platform ledgers on a block wall', source: 'claude-proposed', when: { wallType: 'furring' }, needsJohnny: true,
-    body: '<p>Use 3/8" wedge anchors through the drywall and furring into the block. Hit the webs, not the hollow cores. If the block is soft, build a freestanding 2x4 wall on the slab, tied to the joists, and fasten to that.</p>' },
+  { id: 'l3', section: 'ledgers', component: 'all', title: 'Block wall? Build a stud wall first', source: 'johnny', when: { wallType: 'furring' },
+    body: '<p>Build a new 2x4 wall in front of the block, studs 16" on center, as long as the climbing wall and ledgers need. Pressure-treated bottom plate, Tapcons into the slab every 16-24". Top plate screwed up into every ceiling joist with structural screws. If the joists run parallel to the wall, add blocking between them first so the top plate has wood to grab.</p><p>Then hang the ledgers and climbing panels on the new studs, exactly like a stud wall.</p>',
+    warn: 'Anchor it at the floor AND the ceiling. A stud wall held only at the bottom will rock.' },
   { id: 'l4', section: 'ledgers', component: 'all', title: 'Not sure about the wall? Stop and check', source: 'claude-proposed', when: { wallType: 'unknown' },
     body: '<p>Pull an outlet cover before you buy anything structural. The route for studs and the route for block are different.</p>' },
 
@@ -123,8 +124,8 @@ window.GUIDE_STEPS = [
   /* ---------- CLIMBING WALL & ROPE ---------- */
   { id: 'w1', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (studs)', source: 'johnny', when: { wallType: 'studs' },
     body: '<p>Mark studs and snap lines. #10 x 3" construction screws (GRK R4, SPAX or similar, not drywall screws), 12" on center into every stud, 6" at the edges. Keep screws clear of t-nut holes. Lower panel first if the wall runs down behind the pit.</p>' },
-  { id: 'w2', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (block wall)', source: 'claude-proposed', when: { wallType: 'furring' }, needsJohnny: true,
-    body: '<p>Wedge anchors into the block webs, or fasten to a freestanding 2x4 wall. Not into furring.</p>' },
+  { id: 'w2', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (block wall)', source: 'johnny', when: { wallType: 'furring' },
+    body: '<p>Hang them on the new stud wall you built, same screws and spacing as a stud wall. Never into furring.</p>' },
   { id: 'w3', section: 'climbing', component: 'ropenet', title: 'Mount the net channels', source: 'johnny',
     body: '<p>Jammar sells small mounting channels for the net. Each one takes a 1/4" lag bolt on either side, into a stud or a ceiling joist. Mark studs and joists first and lay the net out so the channels land on them. If they will not line up, fasten a 2x6 ledger across the studs or joists and lag the channels into that. 1/4" x 3" lags, pre-drilled.</p>' },
   { id: 'w4', section: 'climbing', component: 'ropenet', title: 'Hang and tension the net', source: 'claude-proposed',
