@@ -86,7 +86,7 @@ window.GUIDE_SPEC = {
       includes: ['platform', 'ramps', 'railing', 'climbingwall', 'ropenet', 'monkeybars', 'foampit', 'pads'],
       optional: ['tunnel', 'paint', 'floormats', 'stairs', 'swingrope'],
       photo: '/img/layouts-page/twin-platform.jpg', source: 'site',
-      needsJohnny: true, note: 'No pricing-sheet tab for Twin Platform. Material quantities below reuse the Single Run numbers x2 platforms where marked. Johnny to confirm.' }
+      note: 'Two platforms, each 24" wide and 4-5 ft long. Materials are double the Single Run platform (Johnny, Dec 11). Rail every edge that faces open floor.' }
   ],
 
   /* ---------- foam pit sizes ---------- */
@@ -221,12 +221,12 @@ window.GUIDE_SPEC = {
     // PLATFORM
     { id: 'platform-lumber', component: 'platform', name: 'Platform lumber and hardware (2x6 rims and ledgers, 2x4 joists and posts, 3/4" deck, 1/2" skins, hangers, screws)',
       unit: 'set', qty: { perPlatform: 1 }, costEach: { byFamily: { single: 500, l: 1000, twin: 500 } },
-      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x6', source: 'sheet', needsJohnny: true,
-      note: 'Sheet line "Platform + ladder + fence, lumber & hardware": $500 Single Run, $1,000 L-Shape. Twin uses $500 x 2 platforms (guess, confirm).' },
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x6', source: 'sheet',
+      note: 'Sheet line "Platform + ladder + fence, lumber & hardware": $500 Single Run, $1,000 L-Shape. Twin is $500 x 2 platforms (Johnny: just double).' },
     { id: 'deck-ply', component: 'platform', name: '3/4" plywood, deck', unit: 'sheet',
-      qty: { byFamily: { single: 1, l: 3, twin: 2 } }, costEach: null, supplier: 'Home Depot',
+      qty: { byFamily: { single: 1, l: 3, twin: 1 } }, costEach: null, supplier: 'Home Depot',
       link: 'https://www.homedepot.com/s/3%2F4%20plywood', source: 'claude-proposed', needsJohnny: true,
-      note: 'Deck is 24" wide: rip each 4x8 into two 24" strips (8 ft of walkway per strip). L: Dana used 3 sheets. Twin: assumed 1 per platform. Johnny: use cheaper plywood for platforms, not finished birch.' },
+      note: 'Deck is 24" wide: rip each 4x8 into two 24" strips (8 ft of walkway per strip). L: Dana used 3 sheets. Twin: one sheet ripped in two covers both 4-5 ft platforms. Johnny: use cheaper plywood for platforms, not finished birch.' },
     { id: 'hangers-lus24', component: 'platform', name: 'Simpson LUS24 joist hangers', unit: 'each',
       qty: { byFamily: { single: null, l: 24, twin: null } }, costEach: null, supplier: 'Home Depot',
       link: 'https://www.homedepot.com/s/simpson%20lus24', source: 'claude-proposed', needsJohnny: true,
@@ -270,7 +270,7 @@ window.GUIDE_SPEC = {
   ],
 
 
-  /* ---------- 7 deadly sins (Johnny, Dec 11) ---------- */
+  /* ---------- deadly sins (Johnny, Dec 11) ---------- */
   sins: [
     { id: 'sin-foam', title: 'Foam with formaldehyde or flame-retardant treatment', source: 'johnny',
       body: 'Kids bury their faces in it. Use CertiPUR-certified foam cubes.' },
@@ -284,6 +284,8 @@ window.GUIDE_SPEC = {
       body: 'No openings between 3 1/2" and 9" in railings, nets or tunnels. Check with a tape after the foam is in. It pushes things out.' },
     { id: 'sin-wall', title: 'A climbing wall on drywall or furring', source: 'johnny',
       body: 'Know what is behind the drywall before you buy anything. Furring on block holds drywall and nothing else.' },
+    { id: 'sin-fence', title: 'Open platform edges with no railing', source: 'johnny',
+      body: 'Every platform edge that faces open floor gets a railing. Only the edges over the foam pit stay open.' },
     { id: 'sin-voc', title: 'High-VOC paint in a closed basement', source: 'johnny',
       body: 'Kids breathe it for weeks. Use low- or zero-VOC primer, paint and clear coat.' }
   ],
@@ -297,7 +299,7 @@ window.GUIDE_SPEC = {
       source: 'claude-proposed', needsJohnny: true, note: 'Dana: one line of posts under each rim, about 30" apart, rim sits on the post end grain. Post length = rim bottom height above the floor (19 3/4" on Dana). Corner post = two 2x4s glued into an L.' },
     { id: 'c-ledger', component: 'platform', part: 'Wall ledger the rims rest on', stock: '2x6', lengthIn: 25, qty: { fixed: null },
       source: 'johnny', needsJohnny: true, note: 'Ledger matches the platform width so nothing sticks out (25" on Dana). Johnny extended one to 42" where the clubhouse hid it, to catch more studs. Catch at least two, ideally three, studs.' },
-    { id: 'c-deck', component: 'platform', part: 'Deck panels', stock: '3/4" ply', lengthIn: 96, qty: { byFamily: { single: 1, l: 3, twin: 2 } },
+    { id: 'c-deck', component: 'platform', part: 'Deck panels', stock: '3/4" ply', lengthIn: 96, qty: { byFamily: { single: 1, l: 3, twin: 1 } },
       source: 'claude-proposed', needsJohnny: true, note: 'Single: full sheet, no cut. Round every outside corner and rout a 1/4" roundover on every exposed edge before assembly.' },
     { id: 'c-skin', component: 'platform', part: 'Outer skin (room side) — this is the shear bracing', stock: '1/2" ply', lengthIn: null, qty: { fixed: null },
       source: 'claude-proposed', needsJohnny: true, note: 'Screws 6" on center into every post and both rims. Put sheet seams on a post.' },
