@@ -132,8 +132,8 @@ window.GUIDE_STEPS = [
     body: '<p>Pull the golf tees. Mostly big jugs for kids. Fill about two-thirds of the t-nuts so you can move holds as they grow. Tighten each one.</p>' },
 
   /* ---------- PIT & PADS ---------- */
-  { id: 'k1', section: 'pit', component: 'foampit', title: 'Plywood liner on the wall sides', source: 'johnny',
-    body: '<p>1/2" plywood on the wall faces of the pit, screws into every stud. No padding on the walls. Kids land in foam.</p>' },
+  { id: 'k1', section: 'pit', component: 'foampit', title: 'Walls around the pit', source: 'johnny',
+    body: '<p>No liner needed on the room walls. If your climbing wall sits beside the pit, you can run the bottom panel down to the floor behind the foam.</p>' },
   { id: 'k2', section: 'pit', component: 'foampit', title: 'Landing mat in', source: 'claude-proposed',
     body: '<p>8" mat on the floor, butted tight to all sides.</p>' },
   { id: 'k3', section: 'pit', component: 'pads', title: 'Corner pad on the platform edge', source: 'johnny',
