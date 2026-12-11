@@ -204,7 +204,7 @@ window.GUIDE_SPEC = {
     { id: 'bars', component: 'monkeybars', name: 'Monkey bar rungs, pre-painted, screw-mount',
       unit: 'set', qty: { fixed: 1 }, costEach: 300, supplier: 'Amazon',
       link: 'https://www.amazon.com/s?k=indoor+monkey+bars+handles+powder+coated', source: 'sheet',
-      note: 'Johnny buys them pre-painted on Amazon. 9 rungs at 11" for an 8\' run (Dana). Screws that come in the box are often too short: see bar fasteners.' },
+      note: 'Johnny buys them pre-painted on Amazon. Rungs 11" apart: 9 rungs for an 8 ft run (4x8 pit), 11 for a 10 ft run (5x10 pit). Screws that come in the box are often too short: see bar fasteners.' },
     { id: 'bar-ledgers', component: 'monkeybars', name: '2x6 bar ledgers (two, laid flat on the ceiling)',
       unit: 'board', qty: { fixed: 2 }, costEach: null, supplier: 'Home Depot',
       link: 'https://www.homedepot.com/s/2x6', source: 'johnny',
