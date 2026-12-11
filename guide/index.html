@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIY Playroom Build Guide — Michigan Playrooms</title>
+<meta name="description" content="Plan and build a Michigan Playrooms-style playroom yourself: shopping list, cut list and step-by-step build plan for your room.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guide/guide.css">
+
+<!-- Content (guide/data) and calculator. access.js only reads buyer info; middleware.js does the gating. -->
+<script src="/guide/access.js"></script>
+<script src="/guide/data/spec.js"></script>
+<script src="/guide/data/steps.js"></script>
+<script src="/guide/calc.js"></script>
+</head>
+<body>
+
+<nav class="nav no-print">
+  <div class="wrap nav-in">
+    <a class="mark" href="/index.html">
+      <img src="/img/mark.png" alt="" width="415" height="510">
+      <span>Michigan<i>&nbsp;·&nbsp;</i>Playrooms</span>
+    </a>
+    <div class="nav-links">
+      <a href="#calc">Plan</a>
+      <a href="#list">Shopping list</a>
+      <a href="#steps">Steps</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-glow js-print" type="button"><span class="nv-l">Download </span>my plan</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ Gate 1: access (shown only if checkAccess() says no) ============ -->
+<section class="gate" id="gateAccess" hidden>
+  <div class="gate-card">
+    <img src="/img/layouts-page/l-shape.jpg" alt="An L-shaped Michigan Playrooms build with a foam pit, climbing wall and rope net" width="1400" height="933">
+    <div class="gate-body">
+      <span class="eyebrow">DIY build guide</span>
+      <h1>This link isn't active.</h1>
+      <p>The guide opens from the private link in your purchase email. If you bought it and this page still shows, text me and I'll send a new link.</p>
+      <p class="gate-price">Guide price: <b>[PRICE TBD]</b></p>
+      <div class="gate-cta">
+        <a class="btn btn-lg" href="/guide/buy.html">Buy the guide</a>
+        <a class="btn btn-line" href="sms:+17342498126">Text (734) 249-8126</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Gate 2: disclaimer ============ -->
+<section class="gate" id="gateLegal" hidden>
+  <div class="gate-card gate-legal">
+    <div class="gate-body">
+      <span class="eyebrow">Before you start</span>
+      <h1>Read this first.</h1>
+      <p class="draft-flag">DRAFT — lawyer review needed</p>
+      <div class="legal-text">
+        <p>[DRAFT DISCLAIMER PLACEHOLDER] This guide shows how I build playrooms. Your house, your skills and your tools are different from mine. You are responsible for your own build, for checking your house can carry it, and for following local codes and permits.</p>
+        <p>[DRAFT] Climbing structures can cause serious injury if they are built or used wrong. Kids should be supervised. Check every part before use and on a regular schedule.</p>
+        <p>[DRAFT] Michigan Playrooms / Kessenich Contracting LLC is not liable for work you do from this guide. Final wording to come from a lawyer.</p>
+      </div>
+      <label class="agree"><input type="checkbox" id="agreeBox"> <span>I've read and agree</span></label>
+      <button class="btn btn-lg" type="button" id="agreeBtn" disabled>Open the guide</button>
+    </div>
+  </div>
+</section>
+
+<main id="app" hidden>
+
+  <!-- ============ Hero + live summary ============ -->
+  <header class="g-hero no-print" id="top">
+    <div class="wrap g-hero-in">
+      <div>
+        <span class="eyebrow">DIY build guide</span>
+        <h1>Build it yourself. <em>Plan it here.</em></h1>
+        <p class="lede">Pick a layout and enter your room. You get a shopping list, a cut list and only the steps for the parts you're building.</p>
+        <p class="g-by">Written by Johnny Kessenich, a licensed Michigan builder who builds these for a living.</p>
+        <div class="hero-cta">
+          <a class="btn btn-lg" href="#calc">Start planning</a>
+          <button class="btn btn-line js-print" type="button">Download my plan</button>
+        </div>
+      </div>
+      <aside class="summary" aria-live="polite">
+        <figure class="sum-img"><img id="sumImg" src="/img/layouts-page/l-shape.jpg" alt="" width="1400" height="933"></figure>
+        <div class="sum-body">
+          <span class="sum-k">What you're building</span>
+          <h2 id="sumTitle">—</h2>
+          <ul class="chips" id="sumChips"></ul>
+          <dl class="sum-stats">
+            <div><dt>Materials</dt><dd id="sumCost">—</dd></div>
+            <div><dt>Build time</dt><dd id="sumTime">—</dd></div>
+          </dl>
+          <p class="sum-fine" id="sumFine"></p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ============ Calculator ============ -->
+  <section class="sec calc no-print" id="calc">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">Your plan</span>
+        <h2>Tell me about your room.</h2>
+        <p>Everything below updates as you go. Your answers stay saved on this device.</p>
+      </div>
+
+      <div class="q">
+        <div class="q-hd"><span class="q-n">1</span><h3>Pick a layout</h3></div>
+        <div class="lay-cards" id="layoutCards" role="radiogroup" aria-label="Layout"></div>
+      </div>
+
+      <div class="q q-split">
+        <div>
+          <div class="q-hd"><span class="q-n">2</span><h3>Foam pit size</h3></div>
+          <div class="seg" id="pitSeg" role="radiogroup" aria-label="Foam pit size"></div>
+          <p class="help">5′ × 10′ needs more floor space. Tape both out on the floor before you pick.</p>
+        </div>
+        <div>
+          <div class="q-hd"><span class="q-n">3</span><h3>Clubhouse</h3></div>
+          <label class="switch" id="clubWrap">
+            <input type="checkbox" id="clubToggle">
+            <span class="sw-track" aria-hidden="true"></span>
+            <span class="sw-text" id="clubText">Add a clubhouse</span>
+          </label>
+          <p class="help" id="clubHelp">A clubhouse sits on the platform.</p>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-hd"><span class="q-n">4</span><h3>What goes in it</h3></div>
+        <div class="comp-grid" id="compGrid"></div>
+      </div>
+
+      <div class="q">
+        <div class="q-hd"><span class="q-n">5</span><h3>Your room</h3></div>
+        <div class="room">
+          <div class="len-field" data-key="ceilingIn">
+            <label>Ceiling height</label>
+            <div class="len-in"><input type="number" inputmode="decimal" min="0" step="1" data-part="ft" aria-label="Ceiling height feet"><span>ft</span><input type="number" inputmode="decimal" min="0" step="0.25" data-part="in" aria-label="Ceiling height inches"><span>in</span></div>
+            <p class="help" id="ceilHelp">Floor to the underside of the drywall. Check a few spots and use the lowest.</p>
+            <p class="len-out"></p>
+          </div>
+          <div class="len-field" data-key="wallAIn">
+            <label>Main wall length</label>
+            <div class="len-in"><input type="number" inputmode="decimal" min="0" step="1" data-part="ft" aria-label="Main wall feet"><span>ft</span><input type="number" inputmode="decimal" min="0" step="0.25" data-part="in" aria-label="Main wall inches"><span>in</span></div>
+            <p class="help">The wall the platform and pit run along. Corner to corner at the floor. Goes on your plan cover.</p>
+            <p class="len-out"></p>
+          </div>
+          <div class="len-field" data-key="wallBIn" id="wallBField">
+            <label>Side wall length</label>
+            <div class="len-in"><input type="number" inputmode="decimal" min="0" step="1" data-part="ft" aria-label="Side wall feet"><span>ft</span><input type="number" inputmode="decimal" min="0" step="0.25" data-part="in" aria-label="Side wall inches"><span>in</span></div>
+            <p class="help">The wall that meets it at the corner (L layouts). You can type a whole length in the inches box, like 98.</p>
+            <p class="len-out"></p>
+          </div>
+          <div class="pick-field" data-key="joists"></div>
+          <div class="pick-field" data-key="wallType"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Print cover (print only) ============ -->
+  <section class="print-cover print-only">
+    <div class="pc-brand"><img src="/img/mark.png" alt="" width="415" height="510"><span>Michigan<i>&nbsp;·&nbsp;</i>Playrooms</span></div>
+    <h1>My playroom build plan</h1>
+    <p class="pc-sub" id="pcSub"></p>
+    <img class="pc-photo" id="pcPhoto" src="/img/layouts-page/l-shape.jpg" alt="" width="1400" height="933">
+    <table class="pc-inputs" id="pcInputs"></table>
+    <p class="pc-foot">Made with the Michigan Playrooms DIY guide · michiganplayrooms.com · Questions: text (734) 249-8126<br>
+    Kessenich Carpentry · Licensed Residential Builder #242601393</p>
+  </section>
+
+  <!-- ============ Outputs ============ -->
+  <section class="sec dark out" id="list">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">Shopping list</span>
+        <h2>What to buy.</h2>
+        <p class="no-print">Grouped by where to get it. Links open a search at that store, so you can pick the exact product in stock near you.</p>
+      </div>
+      <div class="cost-band" id="costBand"></div>
+      <div class="sup-grid" id="shopList"></div>
+      <div class="tools" id="toolsBox"></div>
+    </div>
+  </section>
+
+  <section class="sec out" id="cuts">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">Cut list</span>
+        <h2>What to cut.</h2>
+        <p class="no-print">Measure your own pieces before cutting. Walls and floors are never perfectly square.</p>
+      </div>
+      <div class="sheet" id="cutList"></div>
+    </div>
+  </section>
+
+  <section class="sec dark out" id="safety">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">Safety</span>
+        <h2>Read before you build.</h2>
+      </div>
+      <div class="safety" id="safetyList"></div>
+      <div class="before" id="beforeBox"></div>
+    </div>
+  </section>
+
+  <section class="sec out" id="steps">
+    <div class="wrap">
+      <div class="steps-hd">
+        <div class="sec-hd">
+          <span class="eyebrow">Build steps</span>
+          <h2>Step by step.</h2>
+          <p class="no-print">Only the steps for what you picked. Check them off as you go.</p>
+        </div>
+        <div class="progress no-print" id="progress">
+          <div class="pg-num"><b id="pgDone">0</b> of <span id="pgTotal">0</span> done</div>
+          <div class="pg-bar"><span id="pgBar"></span></div>
+          <div class="pg-act"><button type="button" class="linkbtn" id="expandAll">Open all</button> · <button type="button" class="linkbtn" id="collapseAll">Close all</button></div>
+        </div>
+      </div>
+      <div id="stepList"></div>
+    </div>
+  </section>
+
+  <section class="cta-band no-print">
+    <div class="wrap cta-in">
+      <div>
+        <h2>Stuck? I can help.</h2>
+        <p>Book a plan review and I'll look over your room and your plan before you buy lumber. Or hire me to build it.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-lg" href="/services.html">Hire us / book a plan review</a>
+        <a class="btn btn-line" href="sms:+17342498126">Text (734) 249-8126</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="dl-band no-print">
+    <div class="wrap dl-in">
+      <p>Want it on paper? You get a cover with your room, the shopping list, cut list and every step with a checkbox.</p>
+      <button class="btn btn-lg js-print" type="button">Download my plan (PDF)</button>
+    </div>
+  </div>
+</main>
+
+<footer class="foot no-print">
+  <div class="wrap foot-in">
+    <div>
+      <a href="/index.html" style="display:inline-block">
+        <img src="/img/logo-lockup.png" alt="Michigan Playrooms" width="932" height="382" style="height:52px;width:auto">
+      </a>
+      <p style="margin-top:14px;max-width:34ch">Play structures built into homes across Washtenaw, Livingston and Oakland counties.</p>
+      <p style="margin-top:12px"><a href="tel:+17342498126">(734) 249-8126</a> &nbsp;·&nbsp; <a href="sms:+17342498126">Text me</a></p>
+      <p style="margin-top:6px"><a href="/services.html">Services &amp; pricing</a></p>
+      <p style="margin-top:6px"><a href="/terms.html">Terms &amp; Privacy</a></p>
+    </div>
+    <div class="stamp">Kessenich Carpentry<br>Licensed Residential Builder #242601393<br>Insured &middot; Ann Arbor, Michigan</div>
+  </div>
+</footer>
+
+<script src="/guide/app.js"></script>
+</body>
+</html>

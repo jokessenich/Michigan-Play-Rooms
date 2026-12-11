@@ -1,0 +1,389 @@
+/* Michigan Playrooms DIY build guide — spec data.
+ * window.GUIDE_SPEC is read by guide/calc.js. No build step.
+ *
+ * Every number carries a `source`:
+ *   'johnny'          Johnny decided or corrected it (past chats).
+ *   'sheet'           Pricing sheet 1GgvEwuNl2fZNNjXJrmhcbVcncrwu4jsQyuBtYD7S8BM (Single Run / L-Shape tabs).
+ *   'site'            michiganplayrooms.com (layouts.html, foam.html).
+ *   'claude-proposed' Proposed by Claude in Johnny's chats and used on the Dana build, but not
+ *                     explicitly confirmed by Johnny. Johnny should review these.
+ * Unknown values are null with needsJohnny:true. Show those with the amber "Johnny to confirm" tag.
+ *
+ * Quantity rules (materials[].qty and cuts[].qty) — exactly one key:
+ *   {fixed:n}                          same for every build
+ *   {byPit:{'4x8':n,'5x10':n}}         by foam pit size
+ *   {byFamily:{single:n,l:n,twin:n}}   by layout family (layouts[].family)
+ *   {byPitFamily:{single:{'4x8':n,'5x10':n}, l:{...}, twin:{...}}}
+ *   {expr:'...'}                       JS expression; variables listed in GUIDE_SPEC.formulaVars
+ *   {perPlatform:n}                    n x layouts[].platforms
+ * A null anywhere inside means "Johnny to confirm".
+ * A material/cut only counts when its `component` is on (components[].id) and, if set,
+ * its `when` condition matches (e.g. {wallType:'furring'}).
+ */
+window.GUIDE_SPEC = {
+  version: '0.1-draft',
+  updated: '2026-12-11',
+
+  /* ---------- buyer inputs for the calculator ---------- */
+  inputs: [
+    { id: 'layout', label: 'Layout', type: 'select', default: 'single-run', optionsFrom: 'layouts' },
+    { id: 'pit', label: 'Foam pit size', type: 'select', default: '4x8', optionsFrom: 'pitSizes' },
+    { id: 'clubhouse', label: 'Clubhouse', type: 'bool', default: false,
+      note: 'Double Decker and L Clubhouse include it. Locked on for those.' },
+    { id: 'components', label: 'What you want in the room', type: 'toggles', optionsFrom: 'components' },
+    { id: 'ceilingIn', label: 'Ceiling height (inches, floor to the underside of the drywall)', type: 'number', default: 96, min: 72, max: 120 },
+    { id: 'wallType', label: 'What is behind the wall where the climbing wall and ledgers go?', type: 'select', default: 'studs',
+      options: [
+        { id: 'studs', label: 'Wood studs (hollow behind the drywall)' },
+        { id: 'furring', label: 'Furring strips on block or poured wall (about 3/4" then concrete)' },
+        { id: 'unknown', label: 'Not sure yet' }
+      ],
+      help: 'Pull an outlet cover and look. About 3 1/2" of hollow is studs. About 3/4" then concrete is furring.' },
+    { id: 'joists', label: 'Which way do the ceiling joists run, compared to the monkey bar run?', type: 'select', default: 'perpendicular',
+      options: [
+        { id: 'perpendicular', label: 'Across the bar run (the ledgers will cross several joists)' },
+        { id: 'parallel', label: 'Same direction as the bar run' },
+        { id: 'unknown', label: 'Not sure yet' }
+      ],
+      help: 'Look up in an unfinished part of the basement, or pull one recessed light and look through the hole.' }
+  ],
+
+  formulaVars: {
+    pitW: 'pit width, inches (48 or 60)',
+    pitL: 'pit length, inches (96 or 120)',
+    ceilingIn: 'ceiling height input, inches',
+    platforms: 'number of platforms for the layout',
+    clubhouse: '1 if clubhouse on, else 0',
+    barRunIn: 'monkey bar run, inches (= pit length, see components.monkeybars)'
+  },
+
+  /* ---------- layouts (from layouts.html; five layouts Johnny offers) ---------- */
+  layouts: [
+    { id: 'single-run', name: 'The Single Run', family: 'single', platforms: 1, clubhouse: 'optional',
+      desc: 'Platform, foam pit and climbing wall in one line along a single wall.',
+      includes: ['platform', 'ladder', 'railing', 'climbingwall', 'ropenet', 'monkeybars', 'foampit', 'pads'],
+      optional: ['stairs', 'tunnel', 'paint', 'swingrope', 'clubhouse'],
+      photo: '/img/layouts-page/single-run.jpg', source: 'site',
+      note: 'layouts.html does not list monkey bars under the Single Run "included" list, but Johnny said monkey bars are included in every build (Dec 2026) and the Single Run pricing tab has them.' },
+    { id: 'double-decker', name: 'The Double Decker', family: 'single', platforms: 1, clubhouse: 'required',
+      desc: 'The Single Run with a clubhouse. Shown as a two-story double decker.',
+      includes: ['platform', 'ladder', 'railing', 'clubhouse', 'climbingwall', 'ropenet', 'monkeybars', 'foampit', 'pads'],
+      optional: ['stairs', 'paint', 'floormats', 'swingrope', 'secondlevel'],
+      photo: '/img/layouts-page/double-decker.jpg', source: 'site' },
+    { id: 'l-shape', name: 'The L-Shape', family: 'l', platforms: 1, clubhouse: 'optional',
+      desc: 'A railed platform that wraps two walls around a big foam pit.',
+      includes: ['platform', 'ladder', 'railing', 'climbingwall', 'ropenet', 'monkeybars', 'foampit', 'pads'],
+      optional: ['stairs', 'tunnel', 'paint', 'swingrope', 'floormats', 'clubhouse'],
+      photo: '/img/layouts-page/l-shape.jpg', source: 'site',
+      note: 'This is the layout of Johnny\'s first client build (Dana). Most structural numbers in this guide come from that build.' },
+    { id: 'l-clubhouse', name: 'The L Clubhouse', family: 'l', platforms: 1, clubhouse: 'required',
+      desc: 'The L-shaped platform with a clubhouse built on top.',
+      includes: ['platform', 'ladder', 'railing', 'clubhouse', 'climbingwall', 'ropenet', 'monkeybars', 'foampit', 'pads'],
+      optional: ['tunnel', 'paint', 'stairs', 'swingrope', 'floormats'],
+      photo: '/img/layouts-page/l-clubhouse.jpg', source: 'site' },
+    { id: 'twin-platform', name: 'The Twin Platform', family: 'twin', platforms: 2, clubhouse: 'optional',
+      desc: 'A platform on each side of the foam pit, with the climbing wall in the middle.',
+      includes: ['platform', 'ramps', 'railing', 'climbingwall', 'ropenet', 'monkeybars', 'foampit', 'pads'],
+      optional: ['tunnel', 'paint', 'floormats', 'stairs', 'swingrope'],
+      photo: '/img/layouts-page/twin-platform.jpg', source: 'site',
+      needsJohnny: true, note: 'No pricing-sheet tab for Twin Platform. Material quantities below reuse the Single Run numbers x2 platforms where marked. Johnny to confirm.' }
+  ],
+
+  /* ---------- foam pit sizes ---------- */
+  pitSizes: [
+    { id: '4x8', name: "4' x 8' foam pit", widthIn: 48, lengthIn: 96,
+      foamCubes: 256, foamProduct: 'p48', foamPrice: 649, crashPad: "4' x 8' x 8\" landing mat",
+      source: 'site', sourceNote: 'Cube count and price from foam.html (6" cubes).' },
+    { id: '5x10', name: "5' x 10' foam pit", widthIn: 60, lengthIn: 120,
+      foamCubes: 384, foamProduct: 'p510', foamPrice: 949, crashPad: "5' x 10' x 8\" landing mat",
+      source: 'site', sourceNote: 'Cube count and price from foam.html (6" cubes).' }
+  ],
+
+  /* ---------- components ---------- */
+  components: [
+    { id: 'platform', name: 'Raised platform', requires: [], defaultOn: true, locked: true, section: 'platform',
+      desc: '2x6 rim beams, 2x4 joists in hangers, 3/4" plywood deck, posts under the rims, ends resting on wall ledgers.',
+      deckHeightIn: { value: 28, source: 'johnny', note: '26" to the top of the plywood + 2" deck pad = 28" finished (Dana build).' },
+      framingWidthIn: { value: 25, source: 'johnny', note: '25" framing, rim to rim, with 21" joists (Dana L build). Width a Single Run platform should be: see platform cuts.' } },
+    { id: 'ladder', name: 'Ladder', requires: ['platform'], defaultOn: true, section: 'platform',
+      desc: '2x6 sides and 2x6 treads. No top rung: the platform is the top step.' },
+    { id: 'ramps', name: 'Climbing ramps', requires: ['platform'], defaultOn: true, section: 'platform', needsJohnny: true,
+      desc: 'Twin Platform uses climbing ramps instead of ladders. Johnny says ramps cost no more than ladders.',
+      question: 'How do you build the climbing ramp (angle, width, ply thickness, holds or cleats)?' },
+    { id: 'stairs', name: 'Stairs instead of the ladder', requires: ['platform'], defaultOn: false, section: 'platform',
+      desc: 'Short run of stairs up to the platform.' },
+    { id: 'railing', name: 'Railing', requires: ['platform'], defaultOn: true, section: 'platform',
+      desc: 'Rails on every platform edge that faces open floor. Edges that face the foam pit stay open as jump-off points.' },
+    { id: 'tunnel', name: 'Tunnel under the platform', requires: ['platform'], defaultOn: false, section: 'platform',
+      desc: 'Crawl space under the platform with openings cut in the outer skin.' },
+    { id: 'monkeybars', name: 'Monkey bars', requires: [], defaultOn: true, section: 'monkeybars',
+      desc: 'Pre-painted bars on two 2x6 ledgers fastened into the ceiling joists. The bar run is over the foam pit.',
+      barRunRule: { value: 'pit length', source: 'claude-proposed', note: '"The 8\' bar run matters: it\'s the pit\'s length." Johnny on Dana: bars do not run past the pit onto open floor.' } },
+    { id: 'clubhouse', name: 'Clubhouse', requires: ['platform'], defaultOn: false, section: 'clubhouse',
+      desc: 'A small house built on the platform.' },
+    { id: 'secondlevel', name: 'Second level (double decker)', requires: ['clubhouse'], defaultOn: false, section: 'clubhouse', needsJohnny: true,
+      desc: 'Two-story clubhouse.', question: 'What is your standard for the second level (floor height, joists, interior ladder)?' },
+    { id: 'climbingwall', name: 'Climbing wall', requires: [], defaultOn: true, section: 'climbing',
+      desc: '3/4" plywood panel with a t-nut grid, holds bolted on.' },
+    { id: 'ropenet', name: 'Rope net', requires: [], defaultOn: true, section: 'climbing',
+      desc: 'Knotted net hung from a 2x6 ledger screwed into the wall studs, anchored top and bottom.' },
+    { id: 'swingrope', name: 'Swinging rope', requires: [], defaultOn: false, section: 'climbing', needsJohnny: true,
+      desc: 'Single swinging rope. Needs clear air all round and foam where it lands.',
+      question: 'How do you hang the swinging rope (hardware, which joists, height above the foam)?' },
+    { id: 'foampit', name: 'Foam pit', requires: [], defaultOn: true, locked: true, section: 'pit',
+      desc: '8" landing mat on the floor, plywood liner on the wall sides, foam cubes on top.' },
+    { id: 'pads', name: 'Safety pads', requires: [], defaultOn: true, locked: true, section: 'pit',
+      desc: 'Corner pad on the platform edge that faces the pit, deck pads on the platform top.' },
+    { id: 'floormats', name: 'Floor mats', requires: [], defaultOn: false, section: 'pit',
+      desc: 'Mats on the open floor under the climbing wall or the bars where there is no pit.' },
+    { id: 'paint', name: 'Paint and mural', requires: [], defaultOn: false, section: 'finish',
+      desc: 'Low-VOC primer and paint. The climbing wall can be the mural.' }
+  ],
+
+  /* ---------- materials / shopping list ---------- */
+  materials: [
+    // FOAM PIT
+    { id: 'foam-cubes', component: 'foampit', name: 'Foam pit cubes, 6" (EnviroLite, CertiPUR-US, no flame retardants)',
+      unit: 'pit set', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 649, '5x10': 949 } },
+      supplier: 'Michigan Playrooms', link: '/foam.html', source: 'site',
+      note: '4x8 set = 256 cubes. 5x10 set = 384 cubes. Refills are 64 cubes for $175.' },
+    { id: 'landing-mat', component: 'foampit', name: 'Landing mat for the pit floor, 8" thick, non-folding',
+      unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 950, '5x10': 1400 } },
+      supplier: 'AK Athletics', link: 'https://www.google.com/search?q=AK+Athletics+landing+mat+8+inch', source: 'sheet',
+      note: 'Sheet: 4x8 $750 + $200 shipping, 5x10 $1,200 + $200 shipping. Size matches the pit.' },
+    { id: 'pit-liner-ply', component: 'foampit', name: '1/2" plywood, pit wall liner (behind the cubes, on the wall sides only)',
+      unit: 'sheet', qty: { byPitFamily: { single: { '4x8': null, '5x10': null }, l: { '4x8': null, '5x10': 2 }, twin: { '4x8': null, '5x10': null } } },
+      costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/1%2F2%20plywood%20sanded',
+      source: 'johnny', needsJohnny: true,
+      note: 'Johnny: the wall sides get no padding, just plywood behind the blocks. Plain sanded is fine. Dana (5x10 L) used 2 pieces. Sheet count for other layouts and the liner height not set.' },
+    // PADS
+    { id: 'pads-set', component: 'pads', name: 'Corner pad for the platform pit edge + deck pads',
+      unit: 'set', qty: { fixed: 1 },
+      costEach: { byPitFamily: { single: { '4x8': 600, '5x10': 900 }, l: { '4x8': 1900, '5x10': 1900 }, twin: { '4x8': null, '5x10': null } } },
+      supplier: 'AK Athletics (or another pad maker)', link: 'https://www.google.com/search?q=AK+Athletics+custom+wall+pads',
+      source: 'sheet', needsJohnny: true,
+      note: 'Sheet: Single Run = 0.5 or 0.75 of a $1,000 + $200 shipping set; L-Shape = Dana\'s AK order, $1,700 + $200. No Twin Platform number. Corner pad: 3" lap on the deck, 21" drop down the pit face (Dana). Deck pads 24" stock width, heavy-duty velcro.' },
+    { id: 'velcro', component: 'pads', name: 'Heavy-duty velcro (hook side stapled to the plywood)',
+      unit: 'roll', qty: { fixed: null }, costEach: null, supplier: 'Amazon',
+      link: 'https://www.amazon.com/s?k=heavy+duty+industrial+velcro+roll', source: 'johnny', needsJohnny: true,
+      note: 'Johnny chose heavy-duty velcro for the deck pads. Ask the pad maker to sew loop tape to the pad underside.' },
+    { id: 'floor-mats', component: 'floormats', name: 'Floor mats', unit: 'set', qty: { fixed: 1 }, costEach: null,
+      supplier: 'AK Athletics', link: 'https://www.google.com/search?q=AK+Athletics+floor+mats', source: 'johnny', needsJohnny: true,
+      note: 'Johnny prices floor mats at $500 installed. Mat size and cost not set.' },
+    // CLIMBING WALL
+    { id: 'climb-ply', component: 'climbingwall', name: '3/4" plywood, climbing panel (4\' x 8\' sheets)',
+      unit: 'sheet', qty: { byPit: { '4x8': 2, '5x10': 3 } }, costEach: 90,
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/3%2F4%20plywood%20sanded', source: 'sheet',
+      note: 'Never thinner than 3/4". Cheaper plywood is fine if you will paint it.' },
+    { id: 'holds', component: 'climbingwall', name: 'Climbing holds with bolts (mostly big jugs for kids)',
+      unit: 'hold', qty: { byPit: { '4x8': 40, '5x10': 60 } }, costEach: 4,
+      supplier: 'Amazon', link: 'https://www.amazon.com/s?k=kids+climbing+holds+bulk+3%2F8+bolts', source: 'sheet',
+      note: 'Pick 3/8"-16 bolts to match the t-nuts. M10 bolts will not thread into 3/8" t-nuts.' },
+    { id: 'tnuts', component: 'climbingwall', name: 'Climbing t-nuts, 3/8"-16, pronged, zinc (pack of 100)',
+      unit: 'pack', qty: { byPit: { '4x8': 1, '5x10': 2 } }, costEach: 25,
+      supplier: 'Amazon', link: 'https://www.amazon.com/s?k=3%2F8-16+climbing+wall+t-nuts+100', source: 'sheet' },
+    { id: 'climb-screws', component: 'climbingwall', name: '3" structural screws (hang the panel into studs)',
+      unit: 'box', qty: { fixed: 1 }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/3%20inch%20structural%20screws', source: 'claude-proposed', needsJohnny: true },
+    { id: 'satin-clear', component: 'climbingwall', name: 'Water-based clear satin (2 coats on the climbing face)',
+      unit: 'quart', qty: { fixed: 1 }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/water%20based%20satin%20polyurethane', source: 'claude-proposed', needsJohnny: true },
+    { id: 'wedge-anchors', component: 'climbingwall', when: { wallType: 'furring' },
+      name: '3/8" wedge anchors into the block (furring walls only)', unit: 'box', qty: { fixed: null }, costEach: null,
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/3%2F8%20wedge%20anchor', source: 'claude-proposed', needsJohnny: true,
+      note: 'Route B for block walls. Claude priced it at about $60 and 3 hours on Dana. Count depends on the wall.' },
+    // ROPE NET
+    { id: 'rope-net', component: 'ropenet', name: 'Knotted climbing net with flush-mount anchors',
+      unit: 'each', qty: { fixed: 1 }, costEach: { byFamily: { single: 600, l: 400, twin: null } },
+      supplier: 'Jammar Nets', link: 'https://www.google.com/search?q=Jammar+Nets+climbing+cargo+net', source: 'sheet', needsJohnny: true,
+      note: 'Sheet has $600 on the Single Run tab and $400 on the L-Shape tab. Which is right? Mesh opening must not be 17"-28" around (perimeter).' },
+    { id: 'net-ledger', component: 'ropenet', name: '2x6 ledger for the net (top, and bottom where the net is anchored)',
+      unit: 'board', qty: { fixed: 2 }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/2x6', source: 'johnny', needsJohnny: true,
+      note: 'Johnny: 2x6 on the wall, screwed into studs. Board length depends on net width.' },
+    // MONKEY BARS
+    { id: 'bars', component: 'monkeybars', name: 'Monkey bar rungs, pre-painted, screw-mount',
+      unit: 'set', qty: { fixed: 1 }, costEach: 300, supplier: 'Amazon',
+      link: 'https://www.amazon.com/s?k=indoor+monkey+bars+handles+powder+coated', source: 'sheet',
+      note: 'Johnny buys them pre-painted on Amazon. 9 rungs at 11" for an 8\' run (Dana). Screws that come in the box are often too short: see bar fasteners.' },
+    { id: 'bar-ledgers', component: 'monkeybars', name: '2x6 bar ledgers (two, laid flat on the ceiling)',
+      unit: 'board', qty: { fixed: 2 }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/2x6', source: 'johnny',
+      note: 'Pick the straightest boards. Run them the full room length if you can; it looks like a beam, not an add-on.' },
+    { id: 'cross-ledgers', component: 'monkeybars', when: { joists: 'parallel' },
+      name: '2x6 cross-ledgers (joists parallel to the bar run)', unit: 'board', qty: { fixed: null }, costEach: null,
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x6', source: 'claude-proposed', needsJohnny: true,
+      note: 'Two or three 2x6s laid flat across the joists first, bar ledgers on top. Costs about 1 1/2" of headroom.' },
+    { id: 'bar-screws', component: 'monkeybars', name: '5" structural screws/lags into each joist the ledger crosses',
+      unit: 'box', qty: { fixed: 1 }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/5%20inch%20structural%20screws', source: 'claude-proposed', needsJohnny: true,
+      note: 'Two per joist, staggered. 5" through 1/2" drywall keeps about 3" in the joist. Longer if there are purlins or a dropped ceiling.' },
+    // PLATFORM
+    { id: 'platform-lumber', component: 'platform', name: 'Platform lumber and hardware (2x6 rims and ledgers, 2x4 joists and posts, 3/4" deck, 1/2" skins, hangers, screws)',
+      unit: 'set', qty: { perPlatform: 1 }, costEach: { byFamily: { single: 500, l: 1000, twin: 500 } },
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x6', source: 'sheet', needsJohnny: true,
+      note: 'Sheet line "Platform + ladder + fence, lumber & hardware": $500 Single Run, $1,000 L-Shape. Twin uses $500 x 2 platforms (guess, confirm).' },
+    { id: 'deck-ply', component: 'platform', name: '3/4" plywood, deck', unit: 'sheet',
+      qty: { byFamily: { single: 1, l: 3, twin: 2 } }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/3%2F4%20plywood', source: 'claude-proposed', needsJohnny: true,
+      note: 'Single: one 4x8 sheet, no cuts (Single Wall walk-through). L: 3 sheets ripped 25" + 23" (Dana). Twin: assumed 1 per platform. Johnny: use cheaper plywood for platforms, not finished birch.' },
+    { id: 'hangers-lus24', component: 'platform', name: 'Simpson LUS24 joist hangers', unit: 'each',
+      qty: { byFamily: { single: null, l: 24, twin: null } }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/simpson%20lus24', source: 'claude-proposed', needsJohnny: true,
+      note: 'Two per joist. 24 on Dana\'s L. Fill every hole with Simpson SD screws or hanger nails, not deck or drywall screws.' },
+    { id: 'a34', component: 'platform', name: 'Simpson A34 angles (rim to post, rim to ledger, leg to leg)', unit: 'each',
+      qty: { fixed: null }, costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/simpson%20a34',
+      source: 'johnny', needsJohnny: true, note: 'Johnny locked in A34 brackets on Dana. No cleats.' },
+    { id: 'sd-screws', component: 'platform', name: 'Simpson SD9112 hanger screws', unit: 'box', qty: { fixed: 2 },
+      costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/simpson%20sd9112', source: 'claude-proposed' },
+    { id: 'grk-3', component: 'platform', name: 'GRK 3" structural screws (ledgers into studs)', unit: 'box', qty: { fixed: 1 },
+      costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/grk%203%20inch', source: 'claude-proposed' },
+    { id: 'adhesive', component: 'platform', name: 'Construction adhesive', unit: 'tube', qty: { fixed: 3 },
+      costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/construction%20adhesive', source: 'claude-proposed' },
+    { id: 'tapcons', component: 'platform', name: 'Tapcons (posts to a bare slab)', unit: 'box', qty: { fixed: null },
+      costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/tapcon', source: 'claude-proposed', needsJohnny: true,
+      note: 'Only if posts land on concrete. On a plywood subfloor, adhesive plus screws.' },
+    // RAILING / LADDER / STAIRS / TUNNEL
+    { id: 'rail-stock', component: 'railing', name: 'Railing posts, rails and 1x2 balusters', unit: 'set', qty: { fixed: 1 },
+      costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/1x2%20pine', source: 'johnny', needsJohnny: true,
+      note: 'Included in the sheet\'s platform set. Linear feet depend on how many edges face open floor.' },
+    { id: 'ladder-2x6', component: 'ladder', name: '2x6 for ladder sides and treads (select pine)', unit: 'board', qty: { fixed: null },
+      costEach: null, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x6%20select%20pine', source: 'johnny', needsJohnny: true },
+    { id: 'stairs-stock', component: 'stairs', name: 'Stair stock', unit: 'set', qty: { fixed: null }, costEach: null,
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/2x12', source: 'johnny', needsJohnny: true,
+      note: 'Dana: two runs, 4 risers at 6 1/2", 3 treads each. Stringer and tread stock not recorded.' },
+    { id: 'tunnel-skin', component: 'tunnel', name: '1/4" plywood, tunnel inner skin (optional, looks only)', unit: 'sheet',
+      qty: { byFamily: { single: null, l: 3, twin: null } }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/1%2F4%20plywood', source: 'claude-proposed', needsJohnny: true },
+    // CLUBHOUSE
+    { id: 'clubhouse-lumber', component: 'clubhouse', name: 'Clubhouse lumber and hardware (framing, 1/2" ply walls, trim)',
+      unit: 'set', qty: { byPitFamily: { single: { '4x8': 1, '5x10': 1.5 }, l: { '4x8': 1, '5x10': 1 }, twin: { '4x8': null, '5x10': null } } },
+      costEach: 1000, supplier: 'Home Depot', link: 'https://www.homedepot.com/s/1%2F2%20plywood', source: 'sheet' },
+    { id: 'clubhouse-ply', component: 'clubhouse', name: '1/2" plywood, clubhouse walls (48" tall walls, two per sheet)',
+      unit: 'sheet', qty: { fixed: 2 }, costEach: null, supplier: 'Home Depot',
+      link: 'https://www.homedepot.com/s/1%2F2%20plywood', source: 'claude-proposed', needsJohnny: true,
+      note: 'Single Wall walk-through: four 48" x 48" walls = two sheets, one rip each. Part of the clubhouse set above.' },
+    // PAINT
+    { id: 'paint', component: 'paint', name: 'Low-VOC primer and paint', unit: 'gallon', qty: { fixed: null }, costEach: null,
+      supplier: 'Home Depot', link: 'https://www.homedepot.com/s/zero%20voc%20paint', source: 'johnny', needsJohnny: true,
+      note: 'Johnny builds with VOC-free / low-VOC paint.' }
+  ],
+
+  /* ---------- cut list ---------- */
+  cuts: [
+    { id: 'c-joist', component: 'platform', part: 'Platform joists', stock: '2x4', lengthIn: 21, qty: { byFamily: { single: null, l: 14, twin: null } },
+      source: 'johnny', note: 'Johnny: "Yea 21" joists" (25" framing minus two 1 1/2" rims, minus hanger fit). Cut ONE, test it in a hanger, then run the rest off a stop block. 16" on center, laid out from the corner.' },
+    { id: 'c-rim', component: 'platform', part: 'Rim beams', stock: '2x6', lengthIn: null, qty: { perPlatform: 2 },
+      source: 'claude-proposed', needsJohnny: true, note: 'Length = platform length. On an L the outside rims are longer than the inside rims by the framing width. Measure the room.' },
+    { id: 'c-post', component: 'platform', part: 'Posts under each rim', stock: '2x4', lengthIn: null, qty: { fixed: null },
+      source: 'claude-proposed', needsJohnny: true, note: 'Dana: one line of posts under each rim, about 30" apart, rim sits on the post end grain. Post length = rim bottom height above the floor (19 3/4" on Dana). Corner post = two 2x4s glued into an L.' },
+    { id: 'c-ledger', component: 'platform', part: 'Wall ledger the rims rest on', stock: '2x6', lengthIn: 25, qty: { fixed: null },
+      source: 'johnny', needsJohnny: true, note: 'Ledger matches the platform width so nothing sticks out (25" on Dana). Johnny extended one to 42" where the clubhouse hid it, to catch more studs. Catch at least two, ideally three, studs.' },
+    { id: 'c-deck', component: 'platform', part: 'Deck panels', stock: '3/4" ply', lengthIn: 96, qty: { byFamily: { single: 1, l: 3, twin: 2 } },
+      source: 'claude-proposed', needsJohnny: true, note: 'Single: full sheet, no cut. Round every outside corner and rout a 1/4" roundover on every exposed edge before assembly.' },
+    { id: 'c-skin', component: 'platform', part: 'Outer skin (room side) — this is the shear bracing', stock: '1/2" ply', lengthIn: null, qty: { fixed: null },
+      source: 'claude-proposed', needsJohnny: true, note: 'Screws 6" on center into every post and both rims. Put sheet seams on a post.' },
+    { id: 'c-pitskin', component: 'pads', part: 'Pit-side skin (behind the corner pad)', stock: '1/2" ply', lengthIn: null, qty: { fixed: null },
+      source: 'johnny', needsJohnny: true, note: 'Johnny: the corner pad velcro needs plywood behind it, so the pit side gets 1/2" ply. Plain sanded, it is hidden.' },
+    { id: 'c-tunnel-open', component: 'tunnel', part: 'Tunnel openings (cut in the outer skin after it is on)', stock: '—', lengthIn: null, qty: { perPlatform: 1 },
+      source: 'claude-proposed', needsJohnny: true, note: 'Dana: 22" x 24" openings, one per leg. Ease every cut edge. Tunnel clear height ~21 3/4".' },
+    { id: 'c-baluster', component: 'railing', part: 'Balusters', stock: '1x2', lengthIn: 26.5, qty: { fixed: null },
+      source: 'johnny', note: 'Johnny wanted the render look: bottom rail is a band on the outside of the rim, top level with the pad; top rail top at 58" off the floor (28" deck + 30"). Gap 3" to 3 3/16". Count = opening / spacing; cut 10% extra.' },
+    { id: 'c-rail', component: 'railing', part: 'Top and bottom rails', stock: '3 1/2" rail stock', lengthIn: null, qty: { fixed: null },
+      source: 'johnny', needsJohnny: true, note: 'Build panels flat to the exact opening. Set one post, fasten the panel, set the second post tight to it.' },
+    { id: 'c-rail-post', component: 'railing', part: 'Railing posts', stock: '4x4', lengthIn: null, qty: { fixed: null },
+      source: 'claude-proposed', needsJohnny: true, note: 'From the rim bottom up to 58" (about 3 ft on Dana). Notched and bolted to the rim with blocking behind.' },
+    { id: 'c-ladder-side', component: 'ladder', part: 'Ladder sides (60°, both ends cut parallel)', stock: '2x6', lengthIn: 32.375, qty: { fixed: 2 },
+      source: 'claude-proposed', note: 'For a 28" rise. Cut at 34" and trim the bottom in place. Mark 60° on a 5 1/2" board: square a line, go 3 3/16" along the edge, connect.' },
+    { id: 'c-ladder-tread', component: 'ladder', part: 'Ladder treads', stock: '2x6', lengthIn: null, qty: { fixed: 3 },
+      source: 'johnny', needsJohnny: true, note: '3 treads, tops at 7", 14", 21". The platform at 28" is the 4th step. Ladder 21" outside on Dana; tread length depends on side thickness.' },
+    { id: 'c-bar-ledger', component: 'monkeybars', part: 'Monkey bar ledgers', stock: '2x6', lengthIn: null, qty: { fixed: 2 },
+      source: 'claude-proposed', needsJohnny: true, note: 'At least the bar run. Dana: 126". Full room length looks best.' },
+    { id: 'c-climb', component: 'climbingwall', part: 'Climbing panels', stock: '3/4" ply', lengthIn: 96, qty: { byPit: { '4x8': 2, '5x10': 3 } },
+      source: 'sheet', note: 'Use full sheets where you can. Put seams on a stud.' },
+    { id: 'c-net-ledger', component: 'ropenet', part: 'Net ledger(s)', stock: '2x6', lengthIn: null, qty: { fixed: 2 },
+      source: 'johnny', needsJohnny: true, note: 'Lay out the net loops first (about 9" apart on Dana) so anchors do not land on a screw.' },
+    { id: 'c-club-wall', component: 'clubhouse', part: 'Clubhouse walls', stock: '1/2" ply', lengthIn: 48, qty: { fixed: 4 },
+      source: 'claude-proposed', needsJohnny: true, note: '48" x 48" panels, two per sheet. Door and window sizes not set.' }
+  ],
+
+  /* ---------- tools ---------- */
+  tools: [
+    { id: 't-saw', name: 'Circular saw (or table saw)', component: 'all' },
+    { id: 't-miter', name: 'Miter saw', component: 'all', note: 'Not required. Johnny cut ladder angles with a circular saw and a template.' },
+    { id: 't-drill', name: 'Drill and impact driver', component: 'all' },
+    { id: 't-level', name: '4\' level', component: 'all' },
+    { id: 't-square', name: 'Speed square and tape', component: 'all' },
+    { id: 't-stud', name: 'Deep-scan stud finder + small test bit (1/16")', component: 'all', note: 'Confirm every joist and stud with a pilot hole. Shavings on the bit = wood.' },
+    { id: 't-router', name: 'Router with 1/4" roundover bit', component: 'platform' },
+    { id: 't-brad', name: 'Brad nailer', component: 'platform' },
+    { id: 't-bradpoint', name: '7/16" brad-point bit', component: 'climbingwall', source: 'claude-proposed', note: 'Standard hole for 3/8" climbing t-nuts. Test-fit one t-nut in scrap first.' },
+    { id: 't-jig', name: '2x4 drilling block with a square 7/16" hole + sacrificial sheet under the panel', component: 'climbingwall', source: 'claude-proposed' },
+    { id: 't-hammer', name: 'Hammer and a wood block (set t-nuts by hand, not with a drill)', component: 'climbingwall', source: 'claude-proposed' },
+    { id: 't-golftees', name: 'Golf tees (plug every t-nut while painting/moving)', component: 'climbingwall', source: 'claude-proposed' },
+    { id: 't-rotary', name: 'Rotary hammer (block walls only)', component: 'climbingwall', when: { wallType: 'furring' }, source: 'claude-proposed' },
+    { id: 't-stapler', name: 'Staple gun (velcro to plywood)', component: 'pads' },
+    { id: 't-hepa', name: 'Shop vac with HEPA bags, plastic sheeting', component: 'all' }
+  ],
+
+  /* ---------- safety rules ---------- */
+  safety: [
+    { id: 's-joists', title: 'Hang from joists only', source: 'claude-proposed',
+      body: 'Monkey bars and anything you hang from go into ceiling joists through a 2x6 ledger. Never into drywall alone. Never flanges or plates bearing on drywall with nothing behind.' },
+    { id: 's-joist-routes', title: 'Joists across the bar run vs. along it', source: 'claude-proposed',
+      body: 'Across (perpendicular): the two bar ledgers cross five or six joists. Two structural screws into every joist crossed. No blocking. Along (parallel): put two or three 2x6 cross-ledgers flat across the joists first, screwed into every joist, then the bar ledgers on top. Costs about 1 1/2" of headroom. Check direction by pulling a recessed light. Do not guess.' },
+    { id: 's-dropped-ceiling', title: 'Ceiling with a gap or purlins', source: 'claude-proposed',
+      body: 'If the drywall hangs below the joists (purlins or a dropped ceiling), do not bridge the gap with long screws. Fill it with solid blocking or use screws long enough to get 2 1/2" into the joist itself. Ask if unsure.' },
+    { id: 's-walls', title: 'Find out what is behind the wall', source: 'claude-proposed',
+      body: 'Studs: structural screws into studs. Furring on block: furring holds drywall and nothing else. Use 3/8" wedge anchors into the block webs, or build a freestanding 2x4 wall on the slab tied to the joists. Pull an outlet cover to check. A stud finder reads furring the same as studs.' },
+    { id: 's-rack', title: 'Rack test before the skins go on', source: 'claude-proposed',
+      body: 'After the frame is landed and the corner is gusseted, get on it and shove hard both ways. Fix any movement now. Once the plywood skin is on you cannot reach those joints again.' },
+    { id: 's-hangers', title: 'Fill every hanger hole', source: 'claude-proposed',
+      body: 'Simpson SD screws or hanger nails only. Deck and drywall screws are hardened and can snap.' },
+    { id: 's-pads-drops', title: 'Pads under every drop', source: 'johnny',
+      body: 'Rated matting or foam under everything a kid can climb or hang from. The platform edge facing the pit gets the corner pad. Nowhere a kid can land on bare wood.' },
+    { id: 's-pits-drops', title: 'Pits go only where the drops are', source: 'johnny',
+      body: 'The foam pit sits under the bars and next to the jump-off edge. Not everywhere. Every climbing element should empty into the pit.' },
+    { id: 's-bars-start', title: 'First bar just past the platform', source: 'claude-proposed',
+      body: 'First rung not directly over the platform, and no more than 10" out from it. Rungs 9" to 12" apart (11" on Dana). The bars do not run past the pit onto open floor.' },
+    { id: 's-gaps', title: 'No head traps', source: 'claude-proposed',
+      body: 'No rigid opening between 3 1/2" and 9" anywhere: balusters, ladder sides, gaps between deck and wall. Keep baluster gaps 3" to 3 3/16". Check again after the foam is in, it presses outward.' },
+    { id: 's-net', title: 'Rope net openings', source: 'claude-proposed',
+      body: 'Net openings must measure under 17" or over 28" around. Tension the net as you hang it. A slack net sags into the danger size under load.' },
+    { id: 's-rails', title: 'Rails on open edges', source: 'claude-proposed',
+      body: 'Edges facing open floor get a railing. Edges facing the pit stay open as jump-off points. Say that out loud in your house rules. For kids 2-5, platforms over 20" need a rail; for 5-12, over 30".' },
+    { id: 's-supervision', title: 'Supervision', source: 'johnny',
+      body: 'Write down weight limits, age range and supervision rules and keep them by the room. The bars are sized for the older kid; spot younger ones.', needsJohnny: true,
+      question: 'What weight limit and age range do you hand over?' },
+    { id: 's-inspect', title: 'Monthly inspection', source: null, needsJohnny: true,
+      body: 'Check holds, rungs, ledger screws, net knots and pad velcro on a schedule.',
+      question: 'Is monthly right? What is your checklist? (Dana handover: re-torque holds, hang on every rung, check gaps and net openings.)' },
+    { id: 's-utilities', title: 'Keep clear of utilities', source: 'claude-proposed',
+      body: 'Working smoke detector in the basement. Keep the pit clear of the furnace, water heater and electrical panel. Check for wiring before driving long screws near ceiling lights.' }
+  ],
+
+  /* ---------- prime / finish-first plan ---------- */
+  finishPlan: [
+    { id: 'f-flat', source: 'claude-proposed', body: 'Prefinish framing and panels flat on horses in the shop before assembly. Sand, one coat, both faces. It is the biggest time saver on the job and beats painting inside a tunnel on your back.' },
+    { id: 'f-climb', source: 'johnny', body: 'Climbing wall order: cut, drill the t-nut holes, finish (2 coats satin clear, or prime and paint), set t-nuts from the back, hang, holds last. Plug t-nuts with golf tees if anything goes on after they are set.' },
+    { id: 'f-tg', source: 'johnny', body: 'Tongue-and-groove: prime three sides (face, tongue, groove) before install, so seams that open in winter do not show raw wood.' },
+    { id: 'f-cheap-ply', source: 'johnny', body: 'Use cheaper plywood for platform decks. The pad covers them. Save finished birch for faces people see.' },
+    { id: 'f-dust', source: 'claude-proposed', body: 'Finish all dusty work before pads and foam go in. Foam and vinyl hold sawdust.' },
+    { id: 'f-paint-order', source: 'claude-proposed', body: 'Clubhouse interior paint goes on before carpet and trim.' },
+    { id: 'f-lowvoc', source: 'johnny', body: 'Low-VOC or zero-VOC primer and paint throughout.' }
+  ],
+
+  /* ---------- permits (Michigan) ---------- */
+  permits: {
+    source: 'claude-proposed',
+    body: 'Michigan\'s list of work that needs no permit is narrow: painting, flooring, cabinets and similar finish work. Framing a new wall is an alteration and needs a permit. Play structures can be read either way. Call your local building department before you start and ask: "Interior play structures and a climbing wall, no electrical or plumbing changes. Does this need a permit?" A basement playroom is not a sleeping room, so one egress window anywhere in the basement usually covers it. Keep the path to it clear.',
+    note: 'From the "Playroom design permits" chat (Oct 2026). Johnny to confirm the wording for a DIY homeowner.',
+    needsJohnny: true
+  },
+
+  /* ---------- ordering lead times ---------- */
+  leadTimes: [
+    { id: 'lt-foam', source: 'claude-proposed', body: 'Order foam first. It needs 2-4 days to expand after it arrives.' },
+    { id: 'lt-pads', source: 'claude-proposed', body: 'Order custom pads and the landing mat early and get freight in writing. Ask for loop tape sewn to the pad underside; it cannot be added later.' }
+  ]
+};

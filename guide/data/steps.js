@@ -1,0 +1,158 @@
+/* Michigan Playrooms DIY build guide — build steps.
+ * window.GUIDE_STEPS: one entry per step, in build order.
+ * component: a components[].id from spec.js, or 'all'.
+ * source: 'johnny' | 'sheet' | 'site' | 'claude-proposed' (see spec.js header).
+ * needsJohnny:true = show the amber "Johnny to confirm" tag.
+ * Optional `when` limits a step to an input value, e.g. {joists:'parallel'}.
+ */
+window.GUIDE_SECTIONS = [
+  { id: 'prep', name: 'Prep and layout' },
+  { id: 'order', name: 'Order materials' },
+  { id: 'shop', name: 'Shop: build the parts flat' },
+  { id: 'ledgers', name: 'Ledgers' },
+  { id: 'platform', name: 'Platform' },
+  { id: 'monkeybars', name: 'Monkey bars' },
+  { id: 'clubhouse', name: 'Clubhouse' },
+  { id: 'climbing', name: 'Climbing wall and rope' },
+  { id: 'pit', name: 'Foam pit and pads' },
+  { id: 'finish', name: 'Finish and check' }
+];
+
+window.GUIDE_STEPS = [
+  /* ---------- PREP ---------- */
+  { id: 'p1', section: 'prep', component: 'all', title: 'Check what is behind the walls', source: 'claude-proposed',
+    body: '<p>Pull an outlet cover and measure. About 3 1/2" of hollow is studs. About 3/4" then concrete is furring on block.</p><p>Do not trust a stud finder for this. Furring reads the same.</p>',
+    warn: 'Furring holds drywall and nothing else. A climbing wall or ledger on furring alone will pull off.' },
+  { id: 'p2', section: 'prep', component: 'monkeybars', title: 'Find the joist direction', source: 'claude-proposed',
+    body: '<p>Look up in an unfinished part of the basement, or pull one recessed light and look through the hole. You will also see where the wiring runs.</p><p>Mark joist centers with tape. Confirm each one with a 1/16" pilot hole.</p>' },
+  { id: 'p3', section: 'prep', component: 'all', title: 'Measure the room and the stairwell', source: 'claude-proposed',
+    body: '<p>Wall to wall, ceiling height in a few spots, outlets, registers and the door. Measure the stairwell width and turns so long boards and the landing mat fit down.</p>' },
+  { id: 'p4', photo: '/img/build-layout.jpg', section: 'prep', component: 'all', title: 'Lay out the pit where the drops are', source: 'johnny',
+    body: '<p>Put the pit under the monkey bars and next to the platform edge kids jump from. Every climbing element should empty into it. Tape the pit, platform and climbing wall on the floor.</p>' },
+  { id: 'p5', section: 'prep', component: 'all', title: 'Call your building department', source: 'claude-proposed', needsJohnny: true,
+    body: '<p>Ask: "Interior play structures and a climbing wall, no electrical or plumbing changes. Does this need a permit?" Framing a new wall usually does in Michigan.</p>' },
+
+  /* ---------- ORDER ---------- */
+  { id: 'o1', section: 'order', component: 'foampit', title: 'Order foam and the landing mat first', source: 'claude-proposed',
+    body: '<p>Foam needs 2-4 days to expand after it lands. Order cubes sized to your pit, and an 8" landing mat the same size as the pit. Get freight in writing.</p>' },
+  { id: 'o2', section: 'order', component: 'pads', title: 'Order pads', source: 'johnny',
+    body: '<p>Corner pad for the platform edge that faces the pit, and deck pads for the platform top. Ask for loop tape sewn to the underside. You cannot add it later.</p>' },
+  { id: 'o3', section: 'order', component: 'all', title: 'Order holds, t-nuts, net and bars', source: 'johnny',
+    body: '<p>Holds with 3/8"-16 bolts to match the t-nuts. Net with its anchors. Pre-painted monkey bar rungs. Check the screws in the bar box: they are often too short.</p>' },
+  { id: 'o4', section: 'order', component: 'all', title: 'Buy lumber', source: 'johnny',
+    body: '<p>Pick the straightest 2x6s in the stack. Put a tape on long boards before loading them. Ask the store to rip deck sheets if your layout needs it.</p>' },
+
+  /* ---------- SHOP ---------- */
+  { id: 's1', section: 'shop', component: 'platform', title: 'Cut and prefinish the framing flat', source: 'claude-proposed',
+    body: '<p>Cut rims, posts and joists. Sand and give everything one coat while it is flat on horses.</p>' },
+  { id: 's2', photo: '/img/build-joists.jpg', section: 'shop', component: 'platform', title: 'Hangers on the rims, then joists', source: 'claude-proposed',
+    body: '<p>Mark 16" on center from the corner end, not each board\'s own end. Nail the hangers on with the rims laid flat. Cut one joist, test it in a hanger, then cut the rest off a stop block.</p>',
+    warn: 'Fill every hanger hole with Simpson SD screws or hanger nails. Not deck or drywall screws.' },
+  { id: 's3', section: 'shop', component: 'platform', title: 'Assemble each platform frame and check square', source: 'claude-proposed',
+    body: '<p>Glue and screw. Measure both diagonals. They should match.</p>' },
+  { id: 's4', section: 'shop', component: 'platform', title: 'Cut deck panels and round the edges', source: 'claude-proposed',
+    body: '<p>Round every outside corner. Rout a 1/4" roundover on every exposed edge now, while you can get a router on it.</p>' },
+  { id: 's5', section: 'shop', component: 'climbingwall', title: 'Climbing panel: cut, drill, finish, t-nuts', source: 'johnny',
+    body: '<p>Snap a line for every row. Drill the t-nut grid on an 8" staggered pattern with a 7/16" brad-point bit, climbing face up, scrap sheet under. Keep the first and last rows about 6" from the edge.</p><p>Finish the face: 2 coats satin clear, or prime and paint. Then hammer the t-nuts in from the back by hand, flange on the back face.</p>',
+    warn: 'T-nuts must go in before the panel is hung. You cannot reach behind it later.' },
+  { id: 's6', section: 'shop', component: 'ladder', title: 'Build the ladder', source: 'johnny',
+    body: '<p>2x6 sides and treads. 60°. For a 28" platform: 3 treads with tops at 7", 14", 21". The platform is the top step. Ease the front edge of each tread.</p>' },
+  { id: 's7', section: 'shop', component: 'railing', title: 'Build railing panels', source: 'johnny',
+    body: '<p>Cut and finish balusters flat. Assemble each panel on the bench to the exact opening. Gaps 3" to 3 3/16". Pocket screws from the rail into the baluster.</p>' },
+  { id: 's8', section: 'shop', component: 'clubhouse', title: 'Cut and prefinish clubhouse panels', source: 'claude-proposed', needsJohnny: true,
+    body: '<p>Walls from 1/2" plywood. 48" tall walls get two per sheet. Prime tongue-and-groove on three sides before install.</p>' },
+
+  /* ---------- LEDGERS ---------- */
+  { id: 'l1', section: 'ledgers', component: 'all', title: 'Protect the room', source: 'claude-proposed',
+    body: '<p>Plastic down, stairs protected, shop vac with a HEPA bag ready.</p>' },
+  { id: 'l2', section: 'ledgers', component: 'platform', title: 'Platform ledgers on the wall (studs)', source: 'johnny', when: { wallType: 'studs' },
+    body: '<p>2x6 ledgers on the wall where the platform meets it. Structural screws into studs, catching at least two studs, three if you can. Level end to end, twice. Everything after this references it.</p>', needsJohnny: true },
+  { id: 'l3', section: 'ledgers', component: 'platform', title: 'Platform ledgers on a block wall', source: 'claude-proposed', when: { wallType: 'furring' }, needsJohnny: true,
+    body: '<p>Use 3/8" wedge anchors through the drywall and furring into the block. Hit the webs, not the hollow cores. If the block is soft, build a freestanding 2x4 wall on the slab, tied to the joists, and fasten to that.</p>' },
+  { id: 'l4', section: 'ledgers', component: 'all', title: 'Not sure about the wall? Stop and check', source: 'claude-proposed', when: { wallType: 'unknown' },
+    body: '<p>Pull an outlet cover before you buy anything structural. The route for studs and the route for block are different.</p>' },
+
+  /* ---------- PLATFORM ---------- */
+  { id: 'pl1', section: 'platform', component: 'platform', title: 'Set posts', source: 'claude-proposed', needsJohnny: true,
+    body: '<p>One line of posts under each rim, about 30" apart, lined up across from each other. On carpet over slab, cut a small square of carpet at each post. Hand tight for now.</p>' },
+  { id: 'pl2', section: 'platform', component: 'platform', title: 'Land the frame', source: 'johnny',
+    body: '<p>Rims rest on the ledgers and on the post tops. Screws through the rim into the ledger, A34 angle on the inside face. No cleats. On an L, set the leg that carries the corner first, then butt the other leg into it and gusset the corner.</p>' },
+  { id: 'pl3', section: 'platform', component: 'platform', title: 'Rack test', source: 'claude-proposed',
+    body: '<p>Get on it and shove hard both ways. Fix any movement now.</p>',
+    warn: 'This is the only time you can reach these joints.' },
+  { id: 'pl4', section: 'platform', component: 'platform', title: 'Skins and deck', source: 'claude-proposed',
+    body: '<p>Outer skin, 1/2" plywood, screws 6" on center into every post and rim. This is the bracing. 1/2" plywood on the pit side too, for the pad velcro. Deck down, screws every 8".</p>' },
+  { id: 'pl5', section: 'platform', component: 'tunnel', title: 'Cut tunnel openings', source: 'claude-proposed', needsJohnny: true,
+    body: '<p>Cut openings in the outer skin after it is on. Ease every cut edge.</p>' },
+  { id: 'pl6', section: 'platform', component: 'ladder', title: 'Hang the ladder', source: 'claude-proposed',
+    body: '<p>Ladder stands on the floor. At the top, a plumb cut lands flat on the rim. Two 4" structural screws per side through it into the rim.</p>' },
+  { id: 'pl7', section: 'platform', component: 'stairs', title: 'Build the stairs', source: 'johnny', needsJohnny: true,
+    body: '<p>Short stair run up to the platform. Dana\'s stairs: 4 risers at 6 1/2", 3 treads.</p>' },
+  { id: 'pl8', section: 'platform', component: 'ramps', title: 'Build the climbing ramps', source: null, needsJohnny: true,
+    body: '<p>Johnny to add ramp build steps.</p>' },
+  { id: 'pl9', section: 'platform', component: 'railing', title: 'Install the railing', source: 'johnny',
+    body: '<p>Rails on edges that face open floor. Leave pit edges open. Set one post, fasten the panel to it, then set the second post tight to the other end.</p>' },
+
+  /* ---------- MONKEY BARS ---------- */
+  { id: 'm1', section: 'monkeybars', component: 'monkeybars', title: 'Cross-ledgers first (joists run with the bars)', source: 'claude-proposed', when: { joists: 'parallel' },
+    body: '<p>Two or three 2x6s flat on the ceiling, across the joists. Two structural screws into every joist. The bar ledgers go on top of these.</p>' },
+  { id: 'm2', section: 'monkeybars', component: 'monkeybars', title: 'Lay out the bars', source: 'johnny',
+    body: '<p>Bars run over the pit. Rungs 11" apart. First rung just past the platform edge, not over it, and no more than 10" out.</p>' },
+  { id: 'm3', section: 'monkeybars', component: 'monkeybars', title: 'Assemble ledgers and rungs on the floor', source: 'claude-proposed',
+    body: '<p>Fasten the rungs to both 2x6 ledgers on the floor so it is one ladder. Lift it as a unit.</p>' },
+  { id: 'm4', section: 'monkeybars', component: 'monkeybars', title: 'Fasten into every joist', source: 'claude-proposed', needsJohnny: true,
+    body: '<p>Two 5" structural screws into every joist the ledger crosses, staggered. More length if there is a gap or purlins above the drywall.</p>',
+    warn: 'Never hang bars from drywall. Never let a screw cross an air gap.' },
+  { id: 'm5', section: 'monkeybars', component: 'monkeybars', title: 'Hang on every rung', source: 'claude-proposed',
+    body: '<p>An adult hangs on each rung before kids use it.</p>' },
+
+  /* ---------- CLUBHOUSE ---------- */
+  { id: 'c1', section: 'clubhouse', component: 'clubhouse', title: 'Frame the clubhouse', source: null, needsJohnny: true,
+    body: '<p>Johnny to confirm clubhouse framing (studs, door and window sizes, roof).</p>' },
+  { id: 'c2', section: 'clubhouse', component: 'clubhouse', title: 'Skin and trim', source: 'johnny',
+    body: '<p>Plywood walls. Tongue-and-groove needs backing at every corner and an expansion gap top and bottom. Paint the inside before carpet and trim.</p>' },
+  { id: 'c3', section: 'clubhouse', component: 'secondlevel', title: 'Second level', source: null, needsJohnny: true,
+    body: '<p>Johnny to add second-level steps.</p>' },
+
+  /* ---------- CLIMBING WALL & ROPE ---------- */
+  { id: 'w1', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (studs)', source: 'claude-proposed', when: { wallType: 'studs' }, needsJohnny: true,
+    body: '<p>Mark studs and snap lines. 3" structural screws, 12" on center into every stud, 6" at the edges. Lower panel first if the wall runs down behind the pit.</p>' },
+  { id: 'w2', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (block wall)', source: 'claude-proposed', when: { wallType: 'furring' }, needsJohnny: true,
+    body: '<p>Wedge anchors into the block webs, or fasten to a freestanding 2x4 wall. Not into furring.</p>' },
+  { id: 'w3', section: 'climbing', component: 'ropenet', title: 'Net ledgers on the wall', source: 'johnny',
+    body: '<p>2x6 ledger on the wall, screwed into studs. Screws in two staggered rows, not one line. Lay out the net loops first so anchors miss the screws. Bottom ledger too.</p>' },
+  { id: 'w4', section: 'climbing', component: 'ropenet', title: 'Hang and tension the net', source: 'claude-proposed',
+    body: '<p>Use the anchors that ship with the net. Anchor top and bottom. Tension as you go, then check openings under load: under 17" or over 28" around.</p>' },
+  { id: 'w5', section: 'climbing', component: 'swingrope', title: 'Hang the swinging rope', source: null, needsJohnny: true,
+    body: '<p>Needs clear air all round and foam where it lands. Johnny to add hardware and height.</p>' },
+  { id: 'w6', section: 'climbing', component: 'climbingwall', title: 'Holds last', source: 'claude-proposed',
+    body: '<p>Pull the golf tees. Mostly big jugs for kids. Fill about two-thirds of the t-nuts so you can move holds as they grow. Tighten each one.</p>' },
+
+  /* ---------- PIT & PADS ---------- */
+  { id: 'k1', section: 'pit', component: 'foampit', title: 'Plywood liner on the wall sides', source: 'johnny',
+    body: '<p>1/2" plywood on the wall faces of the pit, screws into every stud. No padding on the walls. Kids land in foam.</p>' },
+  { id: 'k2', section: 'pit', component: 'foampit', title: 'Landing mat in', source: 'claude-proposed',
+    body: '<p>8" mat on the floor, butted tight to all sides.</p>' },
+  { id: 'k3', section: 'pit', component: 'pads', title: 'Corner pad on the platform edge', source: 'johnny',
+    body: '<p>Laps onto the deck and drops down the pit face. Velcro to the pit-side plywood.</p>' },
+  { id: 'k4', photo: '/img/build-pads.jpg', section: 'pit', component: 'pads', title: 'Deck pads', source: 'johnny',
+    body: '<p>Heavy-duty velcro, hook side stapled to the plywood. Pads butt into the corner pad lip. No bare wood a kid can land on.</p>' },
+  { id: 'k5', section: 'pit', component: 'foampit', title: 'Fill with foam', source: 'claude-proposed',
+    body: '<p>Fill an inch or two above the rim. It settles.</p>' },
+  { id: 'k6', section: 'pit', component: 'floormats', title: 'Floor mats', source: 'johnny', needsJohnny: true,
+    body: '<p>Mats on open floor under anything kids climb that is not over the pit.</p>' },
+
+  /* ---------- FINISH ---------- */
+  { id: 'f1', section: 'finish', component: 'paint', title: 'Paint and touch up', source: 'johnny',
+    body: '<p>Low-VOC paint. Touch up travel scuffs on the climbing panels.</p>' },
+  { id: 'f2', section: 'finish', component: 'all', title: 'Walk every edge by hand', source: 'claude-proposed',
+    body: '<p>Ease anything sharp.</p>' },
+  { id: 'f3', section: 'finish', component: 'all', title: 'Check every gap with a tape', source: 'claude-proposed',
+    body: '<p>Nothing between 3 1/2" and 9", now that the foam is pressing out.</p>' },
+  { id: 'f4', section: 'finish', component: 'climbingwall', title: 'Re-tighten every hold', source: 'claude-proposed',
+    body: '<p>Then again after the first week.</p>', needsJohnny: true },
+  { id: 'f5', section: 'finish', component: 'all', title: 'Write the house rules', source: 'johnny', needsJohnny: true,
+    body: '<p>Weight limits, age range, supervision. Post them by the room.</p>' },
+  { id: 'f6', photo: '/img/build-finished.jpg', section: 'finish', component: 'all', title: 'Clean up', source: 'claude-proposed',
+    body: '<p>Vacuum with the HEPA bag. Pull the plastic.</p>' }
+];

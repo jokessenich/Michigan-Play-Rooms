@@ -1,0 +1,59 @@
+// GET /api/guide-access?session_id=cs_...  -> checks with Stripe that the guide was paid for,
+//                                             returns {ok, token, tier, email}
+// GET /api/guide-access?token=...           -> checks the signature, returns {ok, tier, email}
+// Needs: STRIPE_SECRET_KEY, GUIDE_TOKEN_SECRET (long random string).
+// Optional: GUIDE_REVOKED = comma-separated Checkout Session ids whose links should stop working
+// (refunds, shared links). No database.
+
+const { PRODUCT_TAG, TIERS, signToken, verifyToken, revokedList, stripe, today } = require('./_guide-token');
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'GET') { res.status(405).json({ ok: false, error: 'Use GET.' }); return; }
+
+  const secret = process.env.GUIDE_TOKEN_SECRET;
+  if (!secret) { res.status(503).json({ ok: false, error: 'Guide access isn’t switched on yet.' }); return; }
+
+  const q = req.query || Object.fromEntries(new URL(req.url, 'http://x').searchParams);
+
+  // Token from ?token= or from the guide_token cookie (set by middleware.js / welcome page).
+  const cm = String((req.headers && req.headers.cookie) || '').match(/(?:^|;\s*)guide_token=([^;]*)/);
+  const tokenIn = q.token || (!q.session_id && cm ? decodeURIComponent(cm[1]) : '');
+  if (tokenIn) {
+    const v = verifyToken(String(tokenIn), secret);
+    if (!v.ok) {
+      res.status(v.reason === 'revoked' ? 403 : 401).json({ ok: false, error: v.reason === 'revoked'
+        ? 'This link has been turned off. Text (734) 249-8126 if you think that’s a mistake.'
+        : 'That link isn’t valid. Use the link from your welcome page or receipt.' });
+      return;
+    }
+    res.status(200).json({ ok: true, tier: v.payload.tier, email: v.payload.email || null });
+    return;
+  }
+
+  const sid = String(q.session_id || '');
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) { res.status(400).json({ ok: false, error: 'Missing or bad session id.' }); return; }
+  if (revokedList(process.env).includes(sid)) { res.status(403).json({ ok: false, error: 'This purchase has been turned off. Text (734) 249-8126.' }); return; }
+
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) { res.status(503).json({ ok: false, error: 'Guide access isn’t switched on yet.' }); return; }
+
+  try {
+    const out = await stripe('GET', '/checkout/sessions/' + encodeURIComponent(sid), key);
+    if (!out.ok || !out.j) { res.status(404).json({ ok: false, error: 'We couldn’t find that purchase.' }); return; }
+    const s = out.j;
+    const md = s.metadata || {};
+    if (md.product !== PRODUCT_TAG || !TIERS.includes(md.tier)) {
+      res.status(403).json({ ok: false, error: 'That purchase isn’t for the build guide.' }); return;
+    }
+    if (s.payment_status !== 'paid') {
+      res.status(402).json({ ok: false, error: 'Payment hasn’t gone through yet. Refresh in a minute.' }); return;
+    }
+    const email = (s.customer_details && s.customer_details.email) || s.customer_email || '';
+    const token = signToken({ sid, email, tier: md.tier, iat: today() }, secret);
+    res.status(200).json({ ok: true, token, tier: md.tier, email });
+  } catch (e) {
+    console.error('guide-access failed', e && e.message);
+    res.status(502).json({ ok: false, error: 'Couldn’t check your purchase. Try again in a minute.' });
+  }
+};
