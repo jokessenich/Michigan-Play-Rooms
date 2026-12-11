@@ -87,6 +87,8 @@ export async function gate(request, env) {
   const url = new URL(request.url);
   const p = url.pathname;
 
+  // Health check: proves the middleware is running on a deployment.
+  if (p === '/guide/__gate') return new Response('gate ok', { headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } });
   if (FREE.some(r => r.test(p))) return; // continue to the static file
   // Preview deployments (non-main branches) stay open so Johnny can review without buying.
   // Production never matches: VERCEL_ENV is 'production' there.
