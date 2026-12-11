@@ -320,7 +320,7 @@
     function len(v) { return isNum(v) && v > 0 ? v : null; }
     var ctx = {
       layout: n.layout.id, pit: n.pit.id, clubhouse: n.clubhouse, on: n.on,
-      joists: inp.joists || 'unknown', wallType: inp.wallType || 'unknown',
+      joists: inp.joists || 'unknown', wallType: inp.wallType || 'unknown', matIn: String(inp.matIn || '8'),
       ceilingIn: len(inp.ceilingIn), wallAIn: len(inp.wallAIn), wallBIn: len(inp.wallBIn),
       pitWIn: isNum(pw) ? pw : null, pitLIn: isNum(pl) ? pl : null,
       family: n.layout.family || n.layout.id, platforms: isNum(n.layout.platforms) ? n.layout.platforms : 1

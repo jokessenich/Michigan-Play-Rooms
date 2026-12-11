@@ -46,7 +46,7 @@ function checkAccess() {
   var state = Object.assign({
     layout: inputDefault('layout', null), pit: inputDefault('pit', null), clubhouse: false, components: {},
     ceilingIn: null, wallAIn: null, wallBIn: null,
-    joists: inputDefault('joists', 'unknown'), wallType: inputDefault('wallType', 'unknown')
+    joists: inputDefault('joists', 'unknown'), wallType: inputDefault('wallType', 'unknown'), matIn: inputDefault('matIn', '8')
   }, load(KEY, {}));
   // components are remembered per layout, so switching layouts gives that layout's defaults
   if (!state.compsByLayout) state.compsByLayout = {};
@@ -374,11 +374,11 @@ function checkAccess() {
       new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     $('pcPhoto').src = l.photo || '/img/build-finished.jpg';
     var lbl = { unknown: 'Not sure yet' };
-    ['joists', 'wallType'].forEach(function (k) {
+    ['joists', 'wallType', 'matIn'].forEach(function (k) {
       var d = inputDef(k); (d && d.options || []).forEach(function (o) { lbl[o.id] = String(o.label).replace(/\s*\(.*\)\s*$/, ''); });
     });
     var rows = [
-      ['Layout', l.name], ['Foam pit', plan.pit.name], ['Clubhouse', plan.clubhouse ? 'Yes' : 'No'],
+      ['Layout', l.name], ['Foam pit', plan.pit.name], ['Landing mat', (lbl[ctx.matIn] || ctx.matIn + '"')], ['Clubhouse', plan.clubhouse ? 'Yes' : 'No'],
       ['Parts', plan.activeComponents.map(function (c) { return c.name; }).join(', ')],
       ['Ceiling height', ctx.ceilingIn ? C.fmtIn(ctx.ceilingIn) : 'Not entered'],
       ['Main wall', ctx.wallAIn ? C.fmtIn(ctx.wallAIn) : 'Not entered'],

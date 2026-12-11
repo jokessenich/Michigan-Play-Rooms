@@ -28,6 +28,12 @@ window.GUIDE_SPEC = {
   inputs: [
     { id: 'layout', label: 'Layout', type: 'select', default: 'single-run', optionsFrom: 'layouts' },
     { id: 'pit', label: 'Foam pit size', type: 'select', default: '4x8', optionsFrom: 'pitSizes' },
+    { id: 'matIn', label: 'Landing mat under the cubes', type: 'select', default: '8',
+      options: [
+        { id: '8', label: '8" landing mat (what I put in my builds)' },
+        { id: '4', label: '4" landing mat (lower cost)' }
+      ],
+      help: 'The mat sits on the floor under the foam. A thinner mat means more foam for the same pit depth.' },
     { id: 'clubhouse', label: 'Clubhouse', type: 'bool', default: false,
       note: 'Double Decker and L Clubhouse include it. Locked on for those.' },
     { id: 'components', label: 'What you want in the room', type: 'toggles', optionsFrom: 'components' },
@@ -146,10 +152,14 @@ window.GUIDE_SPEC = {
       unit: 'pit set', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 649, '5x10': 949 } },
       supplier: 'Michigan Playrooms', link: '/foam.html', source: 'site',
       note: '4x8 set = 256 cubes. 5x10 set = 384 cubes. Refills are 64 cubes for $175.' },
-    { id: 'landing-mat', component: 'foampit', name: 'Landing mat for the pit floor, 8" thick, non-folding',
+    { id: 'landing-mat', component: 'foampit', when: { matIn: '8' }, name: 'Landing mat for the pit floor, 8" thick, non-folding',
       unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 1600, '5x10': 2000 } },
       supplier: 'Michigan Playrooms', link: null, source: 'johnny',
       note: 'Made to your pit size, 18 oz vinyl, your color. Ordered through Michigan Playrooms. Includes shipping.' },
+    { id: 'landing-mat-4', component: 'foampit', when: { matIn: '4' }, name: 'Landing mat for the pit floor, 4" thick, non-folding',
+      unit: 'each', qty: { fixed: 1 }, costEach: { byPit: { '4x8': 1000, '5x10': 1500 } },
+      supplier: 'Michigan Playrooms', link: null, source: 'johnny',
+      note: 'Lower-cost option. Made to your pit size, 18 oz vinyl, your color. Ordered through Michigan Playrooms. Includes shipping.' },
     // PADS
     { id: 'pads-set', component: 'pads', name: 'Corner pad for the platform pit edge + deck pads',
       unit: 'set', qty: { fixed: 1 },
