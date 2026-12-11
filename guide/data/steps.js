@@ -88,8 +88,9 @@ window.GUIDE_STEPS = [
     body: '<p>Ladder stands on the floor. At the top, a plumb cut lands flat on the rim. Two 4" structural screws per side through it into the rim.</p>' },
   { id: 'pl7', section: 'platform', component: 'stairs', title: 'Build the stairs', source: 'johnny', needsJohnny: true,
     body: '<p>Short stair run up to the platform. Dana\'s stairs: 4 risers at 6 1/2", 3 treads.</p>' },
-  { id: 'pl8', section: 'platform', component: 'ramps', title: 'Build the climbing ramps', source: null, needsJohnny: true,
-    body: '<p>Johnny to add ramp build steps.</p>' },
+  { id: 'pl8', section: 'platform', component: 'ramps', title: 'Build the climbing ramps', source: 'claude-proposed',
+    body: '<p>30 degrees. For a 26" deck the ramp runs about 45" out and is about 52" long. Measure your deck height and adjust.</p><p>Cut two 2x4 stringers: plumb cut at the top so it sits flat on the rim, level cut at the bottom. Glue and screw the 3/4" plywood face on top. Cleats every 8", glued and screwed from underneath so no screw heads show. Fasten each stringer to the rim with two 4" structural screws.</p>',
+    warn: 'Mat at the foot of the ramp. Kids slide down them.' },
   { id: 'pl9', section: 'platform', component: 'railing', title: 'Install the railing', source: 'johnny',
     body: '<p>Rails on edges that face open floor. Leave pit edges open. Set one post, fasten the panel to it, then set the second post tight to the other end.</p>' },
 
