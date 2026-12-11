@@ -332,7 +332,7 @@ window.GUIDE_SPEC = {
     { id: 'c-ladder-tread', component: 'ladder', part: 'Ladder treads', stock: '2x6', lengthIn: null, qty: { fixed: 3 },
       source: 'johnny', needsJohnny: true, note: '3 treads, tops at 7", 14", 21". The platform at 28" is the 4th step. Ladder 21" outside on Dana; tread length depends on side thickness.' },
     { id: 'c-bar-ledger', component: 'monkeybars', part: 'Monkey bar ledgers', stock: '2x6', lengthIn: null, qty: { fixed: 2 },
-      source: 'claude-proposed', needsJohnny: true, note: 'At least the bar run. Dana: 126". Full room length looks best.' },
+      source: 'johnny', note: 'Bar run plus one more joist past each end bar. With joists 16" apart, plan on the bar run + about 32" and trim so each end lands on a joist. A 10 ft bar run usually means 12 ft boards. Full room length looks best.' },
     { id: 'c-climb', component: 'climbingwall', part: 'Climbing panels', stock: '3/4" ply', lengthIn: 96, qty: { byPit: { '4x8': 2, '5x10': 3 } },
       source: 'sheet', note: 'Use full sheets where you can. Put seams on a stud.' },
     { id: 'c-net-ledger', component: 'ropenet', part: 'Net ledger(s)', stock: '2x6', lengthIn: null, qty: { fixed: 2 },
