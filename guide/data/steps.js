@@ -73,7 +73,7 @@ window.GUIDE_STEPS = [
     body: '<p>Pull an outlet cover before you buy anything structural. The route for studs and the route for block are different.</p>' },
 
   /* ---------- PLATFORM ---------- */
-  { id: 'pl1', section: 'platform', component: 'platform', title: 'Set posts', source: 'claude-proposed', needsJohnny: true,
+  { id: 'pl1', section: 'platform', component: 'platform', title: 'Set posts', source: 'johnny',
     body: '<p>One line of posts under each rim, about 30" apart, lined up across from each other. On carpet over slab, cut a small square of carpet at each post. Hand tight for now.</p>' },
   { id: 'pl2', section: 'platform', component: 'platform', title: 'Land the frame', source: 'johnny',
     body: '<p>Rims rest on the ledgers and on the post tops. Screws through the rim into the ledger, A34 angle on the inside face. No cleats. On an L, set the leg that carries the corner first, then butt the other leg into it and gusset the corner.</p>' },
