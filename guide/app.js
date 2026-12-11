@@ -237,7 +237,7 @@ function checkAccess() {
         '<span class="sup-cost">' + (g.cost[1] > 0 ? esc(moneyRange(g.cost[0], g.cost[1])) + (g.unpriced ? '+' : '') : '') + '</span></div>' +
         ((s.note || s.alt) ? '<p class="sup-note">' + esc(s.note || ('Or ' + s.alt.replace(/^or\s+/i, '') + '.')) + '</p>' : '');
       var rows = g.items.map(function (m) {
-        var qty = m.qty === null ? '?' : (+m.qty.toFixed(2));
+        var qty = m.qty === null ? (m.measure ? '—' : '?') : (+m.qty.toFixed(2));
         var linkLbl = ours ? '' : /google\.com\/search/.test(m.href || '') ? 'Find ' + s.name : /\/s[\/?]|search/.test(m.href || '') ? 'Search ' + s.name : 'View';
         return '<li class="item' + (m.needsJohnny ? ' nj' : '') + '">' +
           '<span class="pbox" aria-hidden="true"></span>' +
@@ -275,8 +275,8 @@ function checkAccess() {
     $('cutList').innerHTML = '<table class="cut-t"><thead><tr><th>Part</th><th>Qty</th><th>Length</th><th>Cut from</th><th>Notes</th></tr></thead><tbody>' +
       plan.cuts.map(function (c) {
         return '<tr' + (c.needsJohnny ? ' class="nj"' : '') + '><td data-l="Part"><b>' + esc(c.part || c.name) + '</b></td>' +
-          '<td data-l="Qty">' + (c.qty === null ? '?' : esc(c.qty)) + '</td>' +
-          '<td data-l="Length" class="mono">' + (c.lengthIn === null ? '?' : esc(C.fmtInches(c.lengthIn)) + (c.lengthIn >= 36 ? ' <small>(' + esc(C.fmtIn(c.lengthIn)) + ')</small>' : '')) + '</td>' +
+          '<td data-l="Qty">' + (c.qty === null ? (c.measure ? 'Measure' : '?') : esc(c.qty)) + '</td>' +
+          '<td data-l="Length" class="mono">' + (c.lengthIn === null ? (c.measure ? 'On site' : '?') : esc(C.fmtInches(c.lengthIn)) + (c.lengthIn >= 36 ? ' <small>(' + esc(C.fmtIn(c.lengthIn)) + ')</small>' : '')) + '</td>' +
           '<td data-l="Cut from">' + esc(c.stockName) + '</td>' +
           '<td data-l="Notes">' + esc(c.note || '') + (marks(c) ? '<span class="mk">' + marks(c) + '</span>' : '') + '</td></tr>';
       }).join('') + '</tbody></table>';

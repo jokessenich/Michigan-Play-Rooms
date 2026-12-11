@@ -407,7 +407,7 @@
       mats.push(Object.assign({}, m, {
         qty: qty, each: each, line: line, detail: detail || '', supplierObj: sup, href: linkFor(m, sup),
         route: routeLabel(m, ctx),
-        needsJohnny: !!m.needsJohnny || qty === null
+        needsJohnny: !!m.needsJohnny || (qty === null && !m.measure), measure: !!m.measure
       }));
     });
     var groups = [];
@@ -435,7 +435,7 @@
       cuts.push(Object.assign({}, c, {
         qty: qty, lengthIn: L.set ? L.value : null,
         stockName: stock ? stock.name : (c.stock || c.material || ''), route: routeLabel(c, ctx),
-        needsJohnny: !!c.needsJohnny || qty === null || !L.set || L.value === null
+        needsJohnny: !!c.needsJohnny || (!c.measure && (qty === null || !L.set || L.value === null)), measure: !!c.measure
       }));
     });
 

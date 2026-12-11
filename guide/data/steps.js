@@ -158,7 +158,7 @@ window.GUIDE_STEPS = [
   { id: 'f3', section: 'finish', component: 'all', title: 'Check every gap with a tape', source: 'claude-proposed',
     body: '<p>Nothing between 3 1/2" and 9", now that the foam is pressing out.</p>' },
   { id: 'f4', section: 'finish', component: 'climbingwall', title: 'Re-tighten every hold', source: 'claude-proposed',
-    body: '<p>Then again after the first week.</p>', needsJohnny: true },
+    body: '<p>Then again after the first week.</p>' },
   { id: 'f5', section: 'finish', component: 'all', title: 'Write the house rules', source: 'johnny',
     body: '<p>Post them by the room. Start with: 150 lb or less per person, and under the lowest product weight rating. One kid per rung, one on the rope. Jump only into the pit. Adult nearby. Add your own.</p>' },
   { id: 'f6', photo: '/img/build-finished.jpg', section: 'finish', component: 'all', title: 'Clean up', source: 'claude-proposed',
