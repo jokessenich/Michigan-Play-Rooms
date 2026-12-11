@@ -118,8 +118,8 @@ window.GUIDE_STEPS = [
     body: '<p>Johnny to add second-level steps.</p>' },
 
   /* ---------- CLIMBING WALL & ROPE ---------- */
-  { id: 'w1', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (studs)', source: 'claude-proposed', when: { wallType: 'studs' }, needsJohnny: true,
-    body: '<p>Mark studs and snap lines. 3" structural screws, 12" on center into every stud, 6" at the edges. Lower panel first if the wall runs down behind the pit.</p>' },
+  { id: 'w1', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (studs)', source: 'johnny', when: { wallType: 'studs' },
+    body: '<p>Mark studs and snap lines. #10 x 3" construction screws (GRK R4, SPAX or similar, not drywall screws), 12" on center into every stud, 6" at the edges. Keep screws clear of t-nut holes. Lower panel first if the wall runs down behind the pit.</p>' },
   { id: 'w2', section: 'climbing', component: 'climbingwall', title: 'Hang the climbing panels (block wall)', source: 'claude-proposed', when: { wallType: 'furring' }, needsJohnny: true,
     body: '<p>Wedge anchors into the block webs, or fasten to a freestanding 2x4 wall. Not into furring.</p>' },
   { id: 'w3', section: 'climbing', component: 'ropenet', title: 'Mount the net channels', source: 'johnny',
