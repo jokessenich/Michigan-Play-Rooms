@@ -489,3 +489,9 @@ button{font:inherit;color:inherit}
   .step.is-done h4{text-decoration:none;color:#1B2A20}
   .step.is-done .st-body,.step.is-done .st-photo{opacity:1}
 }
+
+/* 7 deadly sins */
+.sins{margin-bottom:28px}
+.sins-h{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(20px,2.4vw,26px);margin:8px 0 14px;color:var(--glow)}
+.sin .saf-n{background:var(--glow);color:var(--night)}
+@media print{.sins{break-after:page}}

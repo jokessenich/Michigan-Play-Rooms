@@ -104,7 +104,7 @@ window.GUIDE_SPEC = {
     { id: 'platform', name: 'Raised platform', requires: [], defaultOn: true, locked: true, section: 'platform',
       desc: '2x6 rim beams, 2x4 joists in hangers, 3/4" plywood deck, posts under the rims, ends resting on wall ledgers.',
       deckHeightIn: { value: 28, source: 'johnny', note: '26" to the top of the plywood + 2" deck pad = 28" finished (Dana build).' },
-      framingWidthIn: { value: 25, source: 'johnny', note: '25" framing, rim to rim, with 21" joists (Dana L build). Width a Single Run platform should be: see platform cuts.' } },
+      framingWidthIn: { value: 24, source: 'johnny', note: 'Standard walkway: 24" top with 20" joists (Johnny, Dec 11). Narrower than Dana\'s 25" L build.' } },
     { id: 'ladder', name: 'Ladder', requires: ['platform'], defaultOn: true, section: 'platform',
       desc: '2x6 sides and 2x6 treads. No top rung: the platform is the top step.' },
     { id: 'ramps', name: 'Climbing ramps', requires: ['platform'], defaultOn: true, section: 'platform', needsJohnny: true,
@@ -226,7 +226,7 @@ window.GUIDE_SPEC = {
     { id: 'deck-ply', component: 'platform', name: '3/4" plywood, deck', unit: 'sheet',
       qty: { byFamily: { single: 1, l: 3, twin: 2 } }, costEach: null, supplier: 'Home Depot',
       link: 'https://www.homedepot.com/s/3%2F4%20plywood', source: 'claude-proposed', needsJohnny: true,
-      note: 'Single: one 4x8 sheet, no cuts (Single Wall walk-through). L: 3 sheets ripped 25" + 23" (Dana). Twin: assumed 1 per platform. Johnny: use cheaper plywood for platforms, not finished birch.' },
+      note: 'Deck is 24" wide: rip each 4x8 into two 24" strips (8 ft of walkway per strip). L: Dana used 3 sheets. Twin: assumed 1 per platform. Johnny: use cheaper plywood for platforms, not finished birch.' },
     { id: 'hangers-lus24', component: 'platform', name: 'Simpson LUS24 joist hangers', unit: 'each',
       qty: { byFamily: { single: null, l: 24, twin: null } }, costEach: null, supplier: 'Home Depot',
       link: 'https://www.homedepot.com/s/simpson%20lus24', source: 'claude-proposed', needsJohnny: true,
@@ -269,10 +269,28 @@ window.GUIDE_SPEC = {
       note: 'Johnny builds with VOC-free / low-VOC paint.' }
   ],
 
+
+  /* ---------- 7 deadly sins (Johnny, Dec 11) ---------- */
+  sins: [
+    { id: 'sin-foam', title: 'Foam with formaldehyde or flame-retardant treatment', source: 'johnny',
+      body: 'Kids bury their faces in it. Use CertiPUR-certified foam cubes.' },
+    { id: 'sin-bars', title: 'Monkey bars not fastened into structure', source: 'johnny',
+      body: 'Drywall, anchors or a screw crossing an air gap will fail. Ledgers into the ceiling joists only.' },
+    { id: 'sin-edges', title: 'Sharp edges and corners', source: 'johnny',
+      body: 'Round every corner and ease every edge a kid can touch. Run your hand over all of them before anyone plays.' },
+    { id: 'sin-drops', title: 'Drops onto a hard floor', source: 'johnny',
+      body: 'Every place a kid can fall from lands in foam or on a mat. And put pits where the drops are, not everywhere.' },
+    { id: 'sin-gaps', title: 'Gaps that trap heads', source: 'johnny',
+      body: 'No openings between 3 1/2" and 9" in railings, nets or tunnels. Check with a tape after the foam is in. It pushes things out.' },
+    { id: 'sin-wall', title: 'A climbing wall on drywall or furring', source: 'johnny',
+      body: 'Know what is behind the drywall before you buy anything. Furring on block holds drywall and nothing else.' },
+    { id: 'sin-voc', title: 'High-VOC paint in a closed basement', source: 'johnny',
+      body: 'Kids breathe it for weeks. Use low- or zero-VOC primer, paint and clear coat.' }
+  ],
   /* ---------- cut list ---------- */
   cuts: [
-    { id: 'c-joist', component: 'platform', part: 'Platform joists', stock: '2x4', lengthIn: 21, qty: { byFamily: { single: null, l: 14, twin: null } },
-      source: 'johnny', note: 'Johnny: "Yea 21" joists" (25" framing minus two 1 1/2" rims, minus hanger fit). Cut ONE, test it in a hanger, then run the rest off a stop block. 16" on center, laid out from the corner.' },
+    { id: 'c-joist', component: 'platform', part: 'Platform joists', stock: '2x4', lengthIn: 20, qty: { byFamily: { single: null, l: 14, twin: null } },
+      source: 'johnny', note: 'Standard 24" walkway top, 20" joists (Johnny, Dec 11). Cut ONE, test it in a hanger, then run the rest off a stop block. 16" on center, laid out from the corner.' },
     { id: 'c-rim', component: 'platform', part: 'Rim beams', stock: '2x6', lengthIn: null, qty: { perPlatform: 2 },
       source: 'claude-proposed', needsJohnny: true, note: 'Length = platform length. On an L the outside rims are longer than the inside rims by the framing width. Measure the room.' },
     { id: 'c-post', component: 'platform', part: 'Posts under each rim', stock: '2x4', lengthIn: null, qty: { fixed: null },

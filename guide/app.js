@@ -270,6 +270,12 @@ function checkAccess() {
   }
 
   function renderSafety() {
+    var sins = SPEC.sins || [];
+    $('sinsList').innerHTML = sins.length ? '<h3 class="sins-h">The 7 deadly sins of playroom building</h3>' +
+      sins.map(function (s, i) {
+        return '<div class="saf sin"><span class="saf-n">' + (i + 1) + '</span><div><h3>' + esc(s.title) +
+          '</h3><div class="saf-b">' + esc(s.body) + '</div></div></div>';
+      }).join('') + '<h3 class="sins-h">Everything else</h3>' : '';
     $('safetyList').innerHTML = plan.safety.map(function (s, i) {
       return '<div class="saf"><span class="saf-n">' + (i + 1) + '</span><div>' +
         (s.title ? '<h3>' + esc(s.title) + '</h3>' : '') + '<div class="saf-b">' + (s.body || '') + '</div>' +
