@@ -306,7 +306,7 @@ window.GUIDE_SPEC = {
     { id: 'c-post', component: 'platform', part: 'Posts under each rim', stock: '2x4', lengthIn: 19.75, qty: { fixed: null },
       source: 'johnny', note: 'About 30" apart, lined up across from each other. 19 3/4" post + 5 1/2" rim + 3/4" deck = 26" to the plywood, + 2" pad = 28" finished. Measure your floor: if it is out of level, cut each post to the line, not to the number. Corner post = two 2x4s glued into an L.' },
     { id: 'c-ledger', component: 'platform', part: 'Wall ledger the rims rest on', stock: '2x6', lengthIn: 25, qty: { fixed: null },
-      source: 'johnny', needsJohnny: true, note: 'Must catch at least two studs (Johnny). Find the studs first and size the ledger to reach two. Where something hides it (a clubhouse, the pit liner), run it longer to catch three.' },
+      source: 'johnny', needsJohnny: true, note: 'Must catch at least two studs (Johnny). Find the studs first and size the ledger to reach two. Where something hides it (a clubhouse, the pit liner), run it longer to catch three. On a 24" walkway the ledger may need to run past the platform to reach two studs: paint it, hide it behind the railing or trim it out, whatever works for your room. Round the exposed end so no kid catches a corner.' },
     { id: 'c-deck', component: 'platform', part: 'Deck panels', stock: '3/4" ply', lengthIn: 96, qty: { byFamily: { single: 1, l: 3, twin: 1 } },
       source: 'claude-proposed', needsJohnny: true, note: 'Single: full sheet, no cut. Round every outside corner and rout a 1/4" roundover on every exposed edge before assembly.' },
     { id: 'c-ramp', component: 'ramps', part: 'Ramp face', stock: '3/4" ply', lengthIn: 52, qty: { byFamily: { single: 1, l: 1, twin: 2 } },
