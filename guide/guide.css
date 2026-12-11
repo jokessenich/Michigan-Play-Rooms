@@ -332,6 +332,29 @@ button{font:inherit;color:inherit}
 .step.is-done h4{color:#7D7262;text-decoration:line-through;text-decoration-color:rgba(59,96,69,.6);text-decoration-thickness:2px}
 .step.is-done .st-body,.step.is-done .st-photo{opacity:.55}
 
+/* to-scale drawings (guide/diagrams.js) */
+.st-fig{margin:14px 0 4px;max-width:720px}
+.fig-zoom{display:block;width:100%;padding:0;margin:0;border:1px solid var(--prule);border-radius:10px;overflow:hidden;background:#fbf7ee;cursor:zoom-in;font:inherit;color:inherit}
+.fig-zoom:hover{border-color:#C9B48C}
+.st-fig svg{display:block;width:100%;height:auto}
+.st-fig figcaption{font-size:12.5px;color:var(--pmuted);margin-top:5px}
+.st-figref{font-size:14px;color:var(--pmuted);margin-top:8px}
+.step.is-done .st-fig{opacity:.55}
+.fig-box{position:fixed;inset:0;z-index:1000;background:rgba(19,30,23,.94);overflow:auto;padding:58px 14px 24px;-webkit-overflow-scrolling:touch}
+.fig-box[hidden]{display:none}
+.fb-in{margin:0 auto;width:max(900px,min(1500px,100%));background:#fbf7ee;border-radius:10px;overflow:hidden}
+.fb-in svg{display:block;width:100%;height:auto}
+.fb-close{position:fixed;top:12px;right:14px;z-index:1;background:#fbf7ee;color:#1f2d24;border:0;border-radius:999px;padding:8px 14px;font:700 14px/1 Karla,Arial,sans-serif;cursor:pointer}
+html.fig-open{overflow:hidden}
+@media print{
+  .step.has-fig{break-inside:auto}
+  .st-fig{max-width:100%;margin:6pt 0 2pt;break-inside:avoid;page-break-inside:avoid}
+  .fig-zoom{border:.75pt solid #D9CCB2;border-radius:4pt}
+  .st-fig svg{max-height:7.6in}
+  .step.is-done .st-fig{opacity:1}
+  .fig-box{display:none!important}
+}
+
 .dl-band{background:var(--night);padding:28px 0;border-top:1px solid var(--rule)}
 .dl-in{display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap}
 .dl-in p{color:var(--muted);font-size:15.5px;max-width:58ch}

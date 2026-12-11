@@ -318,14 +318,15 @@ function checkAccess() {
     $('stepList').innerHTML = plan.sections.map(function (sec) {
       var isOpen = openSecs.indexOf(sec.id) >= 0;
       var nDone = sec.steps.filter(function (s) { return done[s.id]; }).length;
+      var seen = {};               // diagram key -> step number, so a section shows each drawing once
       var body = sec.steps.map(function (s) {
         n++;
-        var d = !!done[s.id];
-        return '<li class="step' + (d ? ' is-done' : '') + '" id="step-' + esc(s.id) + '">' +
+        var d = !!done[s.id], figs = diagramsFor(s, n, seen);
+        return '<li class="step' + (d ? ' is-done' : '') + (figs.indexOf('st-fig"') >= 0 ? ' has-fig' : '') + '" id="step-' + esc(s.id) + '">' +
           '<label class="st-check"><input type="checkbox" data-step="' + esc(s.id) + '"' + (d ? ' checked' : '') + '><span class="cb" aria-hidden="true"></span><span class="sr">Done</span></label>' +
           '<div class="st-main"><div class="st-hd"><span class="st-n">Step ' + n + '</span>' + marks(s) + '</div>' +
           '<h4>' + esc(s.title) + '</h4><div class="st-body">' + (s.body || '') + '</div>' +
-          (s.warn ? '<p class="st-warn"><b>Careful:</b> ' + s.warn + '</p>' : '') + question(s) +
+          (s.warn ? '<p class="st-warn"><b>Careful:</b> ' + s.warn + '</p>' : '') + question(s) + figs +
           (s.photo ? '<img class="st-photo" src="' + esc(s.photo) + '" alt="" loading="lazy">' : '') +
           '</div></li>';
       }).join('');
@@ -337,6 +338,40 @@ function checkAccess() {
     }).join('') || '<p class="empty">No steps loaded yet.</p>';
     updateProgress();
   }
+
+  /* ---------------- diagrams (guide/diagrams.js) ---------------- */
+  // Drawn from the current plan on every render, so they follow the inputs.
+  function diagramsFor(s, n, seen) {
+    var D = window.GuideDiagrams;
+    if (!s.diagram || !D || !D.forStep) return '';
+    var refs = [], html = '';
+    D.forStep(s, plan).forEach(function (f) {
+      if (seen[f.key]) { if (refs.indexOf(seen[f.key]) < 0) refs.push(seen[f.key]); return; }
+      seen[f.key] = n;
+      html += '<figure class="st-fig" data-key="' + esc(f.key) + '"><button type="button" class="fig-zoom" aria-label="Enlarge drawing">' + f.svg +
+        '</button><figcaption class="no-print">Tap the drawing to enlarge it.</figcaption></figure>';
+    });
+    if (refs.length) html += '<p class="st-figref">Drawing: see Step ' + refs.join(' and ') + ' above.</p>';
+    return html;
+  }
+  function openFig(fig) {
+    var box = $('figBox');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'figBox'; box.className = 'fig-box no-print';
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Drawing');
+      box.innerHTML = '<button type="button" class="fb-close" aria-label="Close">Close ✕</button><div class="fb-in"></div>';
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.fb-close')) closeFig(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) closeFig(); });
+    }
+    box.querySelector('.fb-in').innerHTML = fig.querySelector('svg').outerHTML;
+    box.hidden = false; document.documentElement.classList.add('fig-open');
+    box.querySelector('.fb-close').focus();
+  }
+  function closeFig() { var box = $('figBox'); if (box) box.hidden = true; document.documentElement.classList.remove('fig-open'); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.fig-zoom'); if (b) openFig(b.closest('.st-fig'));
+  });
 
   function updateProgress() {
     var total = plan.steps.length, d = plan.steps.filter(function (s) { return done[s.id]; }).length;
