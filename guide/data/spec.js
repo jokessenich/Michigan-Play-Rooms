@@ -153,10 +153,10 @@ window.GUIDE_SPEC = {
     // PADS
     { id: 'pads-set', component: 'pads', name: 'Corner pad for the platform pit edge + deck pads',
       unit: 'set', qty: { fixed: 1 },
-      costEach: { byPitFamily: { single: { '4x8': 600, '5x10': 900 }, l: { '4x8': 1900, '5x10': 1900 }, twin: { '4x8': null, '5x10': null } } },
+      costEach: { byFamily: { single: 750, l: 2250, twin: 1500 } },
       supplier: 'Michigan Playrooms', link: null,
-      source: 'sheet', needsJohnny: true,
-      note: 'Made to your platform sizes, 18 oz vinyl, your color. Corner pads: 3" on top of the deck, 21" down the pit face, angle-cut where two meet. Deck pads: 2" foam, 24" wide to match the walkway, velcro on the long sides. Ordered through Michigan Playrooms. Price shown is an estimate including shipping.' },
+      source: 'johnny',
+      note: 'Made to your platform sizes, 18 oz vinyl, your color. Corner pads: 3" on top of the deck, 21" down the pit face, angle-cut where two meet. Deck pads: 2" foam, 24" wide to match the walkway, velcro on the long sides. Ordered through Michigan Playrooms. Includes velcro. Single Run $750, L-Shape $2,250, Twin $1,500.' },
     { id: 'velcro', component: 'pads', name: 'Velcro strips for the pads',
       unit: 'set', qty: { fixed: 1 }, costEach: null, supplier: 'Michigan Playrooms', link: null, source: 'johnny',
       note: 'Comes with the pad order: velcro strips for the wall and deck side, loop side sewn to the pads.' },
