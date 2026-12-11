@@ -93,7 +93,7 @@ window.GUIDE_STEPS = [
     body: '<p>30 degrees. For a 26" deck the ramp runs about 45" out and is about 52" long. Measure your deck height and adjust.</p><p>Cut two 2x4 stringers: plumb cut at the top so it sits flat on the rim, level cut at the bottom. Glue and screw the 3/4" plywood face on top. Cleats every 8", glued and screwed from underneath so no screw heads show. Fasten each stringer to the rim with two 4" structural screws.</p>',
     warn: 'Mat at the foot of the ramp. Kids slide down them.' },
   { id: 'pl9', section: 'platform', component: 'railing', title: 'Install the railing', source: 'johnny',
-    body: '<p>Rails on edges that face open floor. Leave pit edges open. Set one post, fasten the panel to it, then set the second post tight to the other end.</p>' },
+    body: '<p>Rails on edges that face open floor. Leave pit edges open. 2x4 posts run from the floor to the top of the rail and are screwed into a stud, either a platform post or a wall stud. Set one post, fasten the panel to it, then set the second post tight to the other end.</p>' },
 
   /* ---------- MONKEY BARS ---------- */
   { id: 'm1', section: 'monkeybars', component: 'monkeybars', title: 'Cross-ledgers first (joists run with the bars)', source: 'claude-proposed', when: { joists: 'parallel' },
