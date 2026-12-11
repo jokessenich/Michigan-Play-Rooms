@@ -128,8 +128,9 @@ window.GUIDE_STEPS = [
     body: '<p>Jammar sells small mounting channels for the net. Each one takes a 1/4" lag bolt on either side, into a stud or a ceiling joist. Mark studs and joists first and lay the net out so the channels land on them. If they will not line up, fasten a 2x6 ledger across the studs or joists and lag the channels into that. 1/4" x 3" lags, pre-drilled.</p>' },
   { id: 'w4', section: 'climbing', component: 'ropenet', title: 'Hang and tension the net', source: 'claude-proposed',
     body: '<p>Anchor top and bottom. Tension as you go, then check openings under load: under 17" or over 28" around.</p>' },
-  { id: 'w5', section: 'climbing', component: 'swingrope', title: 'Hang the swinging rope', source: null, needsJohnny: true,
-    body: '<p>Needs clear air all round and foam where it lands. Johnny to add hardware and height.</p>' },
+  { id: 'w5', section: 'climbing', component: 'swingrope', title: 'Hang the swinging rope', source: 'johnny',
+    body: '<p>Find the center of one ceiling joist over the pit, where the rope can swing without reaching a wall, post or the monkey bars. Pre-drill and lag the swivel hanger into that joist. Clip the rope on.</p><p>How high the bottom of the rope hangs is your call. I keep the end about a foot above the foam so it never drags or tangles. Swing it hard by hand and check it clears everything all the way round.</p>',
+    warn: 'No loops anywhere on the rope. Into the joist only, never between joists. If the drywall is not tight to the joist, block it first.' },
   { id: 'w6', section: 'climbing', component: 'climbingwall', title: 'Holds last', source: 'claude-proposed',
     body: '<p>Pull the golf tees. Mostly big jugs for kids. Fill about two-thirds of the t-nuts so you can move holds as they grow. Tighten each one.</p>' },
 
