@@ -34,9 +34,9 @@ module.exports = async (req, res) => {
     cancel_url: base + '/guide/buy.html?canceled=1',
     'metadata[product]': PRODUCT_TAG,
     'metadata[tier]': tier,
-    'payment_intent_data[metadata][product]': PRODUCT_TAG,
-    'payment_intent_data[metadata][tier]': tier,
-    'payment_intent_data[description]': 'Michigan Playrooms DIY Build Guide (' + tier + ')',
+    // Promo codes let Johnny give the guide free (100% off code) with a $500+ order.
+    // No payment_intent_data here: a $0 checkout has no payment intent.
+    allow_promotion_codes: 'true',
     'custom_text[submit][message]': 'After you pay, the next page gives you your private link to the guide. Bookmark it.'
   };
 

@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
     if (md.product !== PRODUCT_TAG || !TIERS.includes(md.tier)) {
       res.status(403).json({ ok: false, error: 'That purchase isn’t for the build guide.' }); return;
     }
-    if (s.payment_status !== 'paid') {
+    if (s.payment_status !== 'paid' && s.payment_status !== 'no_payment_required') {
       res.status(402).json({ ok: false, error: 'Payment hasn’t gone through yet. Refresh in a minute.' }); return;
     }
     const email = (s.customer_details && s.customer_details.email) || s.customer_email || '';

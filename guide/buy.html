@@ -38,6 +38,8 @@ main{padding:clamp(36px,6vw,72px) 0}
 .price{font-family:var(--display);font-weight:800;font-size:28px;color:var(--glow);margin:4px 0 12px}
 .tier ul{margin:0 0 20px;padding-left:20px} .tier li{margin:4px 0}
 .tier .btn{margin-top:auto}
+.tiers.one{grid-template-columns:minmax(280px,520px)}
+.note.free{max-width:520px}
 .btn{display:inline-block;text-align:center;background:var(--glow);color:#2A1E08;text-decoration:none;font-family:var(--body);font-weight:700;font-size:16px;padding:14px 28px;border:none;border-radius:100px;cursor:pointer;box-shadow:0 4px 0 rgba(43,35,24,.18)}
 .btn:hover{background:var(--glow-hi)} .btn[disabled]{opacity:.6;cursor:wait}
 .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--glow)}
@@ -55,30 +57,22 @@ main{padding:clamp(36px,6vw,72px) 0}
 
   <p class="note" id="msg" hidden></p>
 
-  <div class="tiers">
+  <div class="tiers one">
     <div class="tier main">
-      <h2>Web guide</h2>
-      <div class="price">[PRICE TBD]</div>
+      <h2>The DIY Build Guide</h2>
+      <div class="price">$49</div>
       <ul>
-        <li>Enter your room size and pick your parts</li>
+        <li>Pick your layout, pit size and parts</li>
         <li>Cut list and shopping list for your build</li>
         <li>Only the steps for the parts you picked</li>
+        <li>Safety page, inspection schedule and house rules</li>
         <li>Check off steps as you go</li>
         <li>Download your plan as a PDF</li>
       </ul>
-      <button class="btn" type="button" data-tier="full">Buy the web guide</button>
-    </div>
-    <div class="tier">
-      <h2>PDF guide</h2>
-      <div class="price">[PRICE TBD]</div>
-      <ul>
-        <li>Standard sizes</li>
-        <li>Cut list, shopping list and steps</li>
-        <li>Print it and take it to the garage</li>
-      </ul>
-      <button class="btn btn-line" type="button" data-tier="pdf">Buy the PDF</button>
+      <button class="btn" type="button" data-tier="full">Buy the guide</button>
     </div>
   </div>
+  <p class="note free"><b>Free with a $500+ order.</b> Buying foam, pads or mats from Michigan Playrooms? Orders of $500 or more get the guide free. Text (734) 249-8126 for your code, then enter it at checkout.</p>
 
   <p class="err" id="err" role="alert"></p>
   <p class="muted">Payment is through Stripe. You get a private link right after you pay, and a receipt by email.</p>
