@@ -447,10 +447,8 @@ window.GUIDE_SPEC = {
 
   /* ---------- permits (Michigan) ---------- */
   permits: {
-    source: 'claude-proposed',
-    body: 'Michigan\'s list of work that needs no permit is narrow: painting, flooring, cabinets and similar finish work. Framing a new wall is an alteration and needs a permit. Play structures can be read either way. Call your local building department before you start and ask: "Interior play structures and a climbing wall, no electrical or plumbing changes. Does this need a permit?" A basement playroom is not a sleeping room, so one egress window anywhere in the basement usually covers it. Keep the path to it clear.',
-    note: 'From the "Playroom design permits" chat (Oct 2026). Johnny to confirm the wording for a DIY homeowner.',
-    needsJohnny: true
+    source: 'johnny',
+    body: 'Permit rules vary by city and state. In Michigan, for example, the list of work that needs no permit is narrow: painting, flooring, cabinets and similar finish work. Framing a new wall is an alteration and needs a permit. Play structures can be read either way. Call your local building department before you start and ask: "Interior play structures and a climbing wall, no electrical or plumbing changes. Does this need a permit?" A basement playroom is not a sleeping room, so one egress window anywhere in the basement usually covers it. Keep the path to it clear.'
   },
 
   /* ---------- ordering lead times ---------- */

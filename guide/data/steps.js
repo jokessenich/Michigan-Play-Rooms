@@ -29,8 +29,8 @@ window.GUIDE_STEPS = [
     body: '<p>Wall to wall, ceiling height in a few spots, outlets, registers and the door. Measure the stairwell width and turns so long boards and the landing mat fit down.</p>' },
   { id: 'p4', photo: '/img/build-layout.jpg', section: 'prep', component: 'all', title: 'Lay out the pit where the drops are', source: 'johnny',
     body: '<p>Put the pit under the monkey bars and next to the platform edge kids jump from. Every climbing element should empty into it. Tape the pit, platform and climbing wall on the floor.</p>' },
-  { id: 'p5', section: 'prep', component: 'all', title: 'Call your building department', source: 'claude-proposed', needsJohnny: true,
-    body: '<p>Ask: "Interior play structures and a climbing wall, no electrical or plumbing changes. Does this need a permit?" Framing a new wall usually does in Michigan.</p>' },
+  { id: 'p5', section: 'prep', component: 'all', title: 'Call your building department', source: 'johnny',
+    body: '<p>Rules vary by city and state. Ask: "Interior play structures and a climbing wall, no electrical or plumbing changes. Does this need a permit?" In Michigan, framing a new wall usually does.</p>' },
 
   /* ---------- ORDER ---------- */
   { id: 'o1', section: 'order', component: 'foampit', title: 'Order foam cubes', source: 'claude-proposed',
