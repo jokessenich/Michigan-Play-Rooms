@@ -126,7 +126,7 @@ window.GUIDE_SPEC = {
     { id: 'railing', name: 'Railing', requires: ['platform'], defaultOn: true, section: 'platform',
       desc: 'Rails on every platform edge that faces open floor. Edges that face the foam pit stay open as jump-off points.' },
     { id: 'tunnel', name: 'Tunnel under the platform', requires: ['platform'], defaultOn: false, section: 'platform',
-      desc: 'Crawl space under the platform with openings cut in the outer skin.' },
+      desc: 'Crawl space under the platform with openings cut in the outer skin. On the standard 24" walkway it is about 19 1/2" wide x 21 3/4" tall: a small-kid tunnel. See the roomier tunnel option in the steps.' },
     { id: 'monkeybars', name: 'Monkey bars', requires: [], defaultOn: true, section: 'monkeybars',
       desc: 'Pre-painted bars on two 2x6 ledgers fastened into the ceiling joists. The bar run is over the foam pit.',
       barRunRule: { value: 'pit length', source: 'claude-proposed', note: '"The 8\' bar run matters: it\'s the pit\'s length." Johnny on Dana: bars do not run past the pit onto open floor.' } },
