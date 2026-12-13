@@ -16,7 +16,7 @@
 export const config = { matcher: ['/guide', '/guide/:path*'] };
 
 const COOKIE = 'guide_token';
-const TIERS = ['full', 'pdf'];
+const TIERS = ['full', 'pdf', 'video1', 'video3', 'visit1', 'visit3'];
 const FREE = [
   /^\/guide\/buy(\.html)?\/?$/,
   /^\/guide\/welcome(\.html)?\/?$/,

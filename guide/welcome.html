@@ -63,6 +63,12 @@ main{padding:clamp(36px,6vw,72px) 0}
         <button class="btn btn-line" id="copy" type="button">Copy link</button>
       </div>
     </div>
+    <div class="card" id="book" hidden>
+      <p><strong id="bookTitle">Book your call</strong></p>
+      <p id="bookText"></p>
+      <div class="row"><a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Pick a time</a></div>
+      <p class="muted" id="bookAlt" hidden>Booking calendar coming online shortly. Text (734) 249-8126 with your order email and I&rsquo;ll set up your time.</p>
+    </div>
     <p class="muted" id="who"></p>
     <p class="muted">Stuck on your build? Text (734) 249-8126. We can review your plan or build it for you.</p>
   </div>
@@ -78,6 +84,8 @@ main{padding:clamp(36px,6vw,72px) 0}
 <script>
 (function () {
   var KEY = 'mp_guide_token';
+  // Cal.com booking pages. Paste Johnny's links here once his Cal.com account is set up.
+  var BOOKING = { video: '', visit: '' };
   var sid = new URLSearchParams(location.search).get('session_id');
   var $ = function (id) { return document.getElementById(id); };
 
@@ -85,7 +93,21 @@ main{padding:clamp(36px,6vw,72px) 0}
     $('wait').hidden = true; $('fail').hidden = false;
     $('why').textContent = msg || 'Something went wrong.';
   }
-  function show(token, email) {
+  function book(tier) {
+    if (!/^(video|visit)/.test(tier || '')) return;
+    var kind = tier.indexOf('visit') === 0 ? 'visit' : 'video';
+    var n = /3$/.test(tier) ? 3 : 1;
+    $('book').hidden = false;
+    $('bookTitle').textContent = kind === 'visit' ? (n === 3 ? 'Book your 3 visits' : 'Book your visit') : (n === 3 ? 'Book your 3 video calls' : 'Book your video call');
+    $('bookText').textContent = (n === 3
+      ? 'Book them one at a time as you go: a plan review before you buy lumber, a framing check before the deck goes on, and a final walkthrough. '
+      : 'Pick a time that works. Before the call, read the guide and fill in the calculator so we can spend the hour on your room. ') +
+      (kind === 'visit' ? 'I come to you (within about 45 minutes of Ann Arbor).' : 'Have your phone ready to show me the room.');
+    if (BOOKING[kind]) { $('bookBtn').href = BOOKING[kind]; }
+    else { $('bookBtn').hidden = true; $('bookAlt').hidden = false; }
+  }
+  function show(token, email, tier) {
+    book(tier);
     try { localStorage.setItem(KEY, token); } catch (_) {}
     // Same cookie the server gate (middleware.js) checks. Opening the private link also sets it.
     document.cookie = 'guide_token=' + encodeURIComponent(token) + '; Path=/; Max-Age=31536000; SameSite=Lax' +
@@ -110,7 +132,7 @@ main{padding:clamp(36px,6vw,72px) 0}
     fetch('/api/guide-access?session_id=' + encodeURIComponent(sid))
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: {} }; }); })
       .then(function (o) {
-        if (o.j && o.j.ok && o.j.token) { show(o.j.token, o.j.email); return; }
+        if (o.j && o.j.ok && o.j.token) { show(o.j.token, o.j.email, o.j.tier); return; }
         // 402 = payment still processing. Retry a few times.
         if (o.status === 402 && tries++ < 5) { setTimeout(check, 3000); return; }
         fail(o.j && o.j.error);

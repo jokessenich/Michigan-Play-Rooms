@@ -7,7 +7,7 @@
 
 const crypto = require('crypto');
 
-const TIERS = ['full', 'pdf'];
+const TIERS = ['full', 'pdf', 'video1', 'video3', 'visit1', 'visit3'];
 const PRODUCT_TAG = 'diy-guide'; // set on every guide Checkout Session, checked before granting access
 
 const ALLOWED_HOSTS = ['michiganplayrooms.com', 'www.michiganplayrooms.com', 'localhost', '127.0.0.1'];

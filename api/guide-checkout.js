@@ -20,9 +20,17 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ error: 'Use POST.' }); return; }
 
   const key = process.env.STRIPE_SECRET_KEY;
-  const prices = { full: process.env.GUIDE_PRICE_FULL, pdf: process.env.GUIDE_PRICE_PDF };
+  // Guide-plus-help prices (live Stripe price IDs; not secret). Env vars can override.
+  const prices = {
+    full: process.env.GUIDE_PRICE_FULL,
+    pdf: process.env.GUIDE_PRICE_PDF,
+    video1: process.env.GUIDE_PRICE_VIDEO1 || 'price_1Um4acDTEXS8jEItB5aP5f0E',
+    video3: process.env.GUIDE_PRICE_VIDEO3 || 'price_1Um4adDTEXS8jEItOVbv6hUW',
+    visit1: process.env.GUIDE_PRICE_VISIT1 || 'price_1Um4adDTEXS8jEItp2mkQvQ2',
+    visit3: process.env.GUIDE_PRICE_VISIT3 || 'price_1Um4aeDTEXS8jEItCI3N4SZa'
+  };
   const tier = readBody(req).tier;
-  if (!TIERS.includes(tier)) { res.status(400).json({ error: 'Pick the web guide or the PDF.' }); return; }
+  if (!TIERS.includes(tier)) { res.status(400).json({ error: 'Pick one of the options.' }); return; }
   if (!key || !prices[tier]) { res.status(503).json({ error: 'Checkout isn’t switched on yet. Text (734) 249-8126.' }); return; }
 
   const base = siteBase(req);
@@ -39,6 +47,17 @@ module.exports = async (req, res) => {
     allow_promotion_codes: 'true',
     'custom_text[submit][message]': 'After you pay, the next page gives you your private link to the guide. Bookmark it.'
   };
+  if (/^(video|visit)/.test(tier)) {
+    params['phone_number_collection[enabled]'] = 'true';
+    params['custom_text[submit][message]'] = 'After you pay, the next page gives you your guide link and a button to book your ' +
+      (tier.startsWith('visit') ? 'visit' : 'call') + '.';
+  }
+  if (tier.startsWith('visit')) {
+    params['custom_fields[0][key]'] = 'address';
+    params['custom_fields[0][label][type]'] = 'custom';
+    params['custom_fields[0][label][custom]'] = 'Playroom address (within ~45 min of Ann Arbor)';
+    params['custom_fields[0][type]'] = 'text';
+  }
 
   try {
     const out = await stripe('POST', '/checkout/sessions', key, params);

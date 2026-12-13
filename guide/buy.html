@@ -40,6 +40,11 @@ main{padding:clamp(36px,6vw,72px) 0}
 .tier .btn{margin-top:auto}
 .tiers.one{grid-template-columns:minmax(280px,520px)}
 .note.free{max-width:520px}
+.help-h{font-size:26px;margin:40px 0 8px}
+.tiers.help{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tier .opt{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px;border-top:1px solid var(--rule);padding-top:12px}
+.tier .opt b{font-family:var(--display);color:var(--glow);font-size:20px}
+.tiers.help .btn{margin-top:0}
 .btn{display:inline-block;text-align:center;background:var(--glow);color:#2A1E08;text-decoration:none;font-family:var(--body);font-weight:700;font-size:16px;padding:14px 28px;border:none;border-radius:100px;cursor:pointer;box-shadow:0 4px 0 rgba(43,35,24,.18)}
 .btn:hover{background:var(--glow-hi)} .btn[disabled]{opacity:.6;cursor:wait}
 .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--glow)}
@@ -72,6 +77,28 @@ main{padding:clamp(36px,6vw,72px) 0}
       <button class="btn" type="button" data-tier="full">Buy the guide</button>
     </div>
   </div>
+  <h2 class="help-h">Want help from me while you build?</h2>
+  <p class="lede">Every option includes the guide. Calls are a plan review before you buy lumber, a framing check before the deck goes on, and a final walkthrough.</p>
+  <div class="tiers help">
+    <div class="tier">
+      <h2>Video call</h2>
+      <p class="muted">Anywhere. You show me the room on your phone.</p>
+      <div class="opt"><span>1 call, 1 hour</span><b>$175</b></div>
+      <button class="btn" type="button" data-tier="video1">Guide + 1 call</button>
+      <div class="opt"><span>3 calls</span><b>$400</b></div>
+      <button class="btn btn-line" type="button" data-tier="video3">Guide + 3 calls</button>
+    </div>
+    <div class="tier">
+      <h2>In-person visit</h2>
+      <p class="muted">I come to you, within about 45 minutes of Ann Arbor.</p>
+      <div class="opt"><span>1 visit, 1 hour</span><b>$250</b></div>
+      <button class="btn" type="button" data-tier="visit1">Guide + 1 visit</button>
+      <div class="opt"><span>3 visits</span><b>$650</b></div>
+      <button class="btn btn-line" type="button" data-tier="visit3">Guide + 3 visits</button>
+    </div>
+  </div>
+  <p class="muted">Calls and visits are guidance from a builder, not an inspection, engineering review or sign-off. You're still responsible for your build. Want me to build it instead? The first visit for a build is free.</p>
+
   <p class="note free"><b>Free with a $500+ order.</b> Buy foam, pads or mats from Michigan Playrooms totaling $500 or more within 30 days (separate orders count) and the guide is included. Your free link shows up right after checkout. Nothing to ask for.</p>
 
   <p class="err" id="err" role="alert"></p>
