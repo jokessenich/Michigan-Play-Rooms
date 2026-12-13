@@ -1,6 +1,7 @@
 /* Michigan Playrooms "Playroom Visualizer" quiz.
    Any link or button with data-quiz opens it as a popup. A page whose <body> has data-quiz-open opens it on load.
-   Steps: favorite room -> shapes -> setup -> inspiration (optional) -> room photo (optional) -> contact -> render.
+   Steps: favorite room -> setup -> room photo (optional) -> contact -> render.
+   Step 1 also offers a quick name-and-phone form for people who would rather just talk.
    Leads go to Formspree before the render is made; renders come from /api/render. */
 (function(){
   if (window.__mpQuiz) return; window.__mpQuiz = true;
@@ -10,7 +11,7 @@
   var LOOKS = [['coastal','Coastal blues'],['peaks','Mountain peaks'],['ribbons','Rainbow ribbons'],['forest','Forest'],['lake','Michigan lake'],['pony','Pastel rainbow']];
   var SHAPES = [['clean','Clean & simple'],['arches','Soft arches'],['flowing','Curvy & flowing'],['geometric','Playful geometric']];
   var SETUPS = [['single','Single Run',12000],['lshape','L-Shape',15000],['double','Clubhouse',17000],['twinclub','Twin Clubhouse',24000]];
-  var STEPS = ['look','lines','layout','inspo','room','contact'];
+  var STEPS = ['look','layout','room','contact'];
   // Opt-in for marketing calls and texts. Unchecked by default and never required: the render works either way.
   var CONSENT = 'Yes, Michigan Playrooms can call and text me at the number above with ideas, offers and updates, including by automated means. Not required to get a render or buy anything. Message and data rates may apply. Reply STOP to opt out.';
 
@@ -54,6 +55,8 @@
 .mpq-btn:disabled{opacity:.5;cursor:not-allowed}\
 .mpq-btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #C9B795;color:#1B2A20}\
 .mpq-btn.ghost:hover{background:#EFE6D3}\
+.mpq-quick{margin:18px 0 0;padding-top:14px;border-top:1px solid #E3D6BA;text-align:center;font-size:14.5px;color:#5E5244}\
+.mpq-quick a,.mpq-link{color:#1B2A20;font:inherit;font-weight:700;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}\
 .mpq-btn.dark{background:#1B2A20;color:#F2E9D7;box-shadow:none}\
 .mpq-btn.dark:hover{background:#243727}\
 .mpq-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\
@@ -80,7 +83,7 @@
 @media (max-width:600px){.mpq{padding:0}.mpq-card{max-width:none;max-height:none;height:100dvh;border-radius:0}.mpq-body{padding:18px 16px 26px}.mpq-grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.mpq-f{grid-template-columns:1fr}.mpq-pick{padding:5px 5px 9px}.mpq-pick b{font-size:15px}}\
 @media (prefers-reduced-motion:reduce){.mpq,.mpq-card,.mpq-pick,.mpq-bar i{transition:none!important}}';
 
-  var S = { step:0, look:'', lines:'', layout:'', inspo:null, room:null, leadSent:false, busy:false, name:'', phone:'', email:'', city:'', ok:false };
+  var S = { step:0, look:'', lines:'arches', layout:'', inspo:null, room:null, leadSent:false, busy:false, name:'', phone:'', email:'', city:'', ok:false };
   var el, body, lastFocus, timer, t0;
   // Umami events (see track.js). Funnel: quiz-step -> quiz-submit -> render-done / render-fail.
   function T(n, d){ try{ if(window.mpTrack) mpTrack(n, d || {}); else if(window.umami) umami.track(n, d || {}); }catch(_){} }
@@ -103,7 +106,7 @@
     document.body.appendChild(el);
     body = el.querySelector('.mpq-body');
     el.querySelector('.mpq-x').onclick = close;
-    el.querySelector('.mpq-back').onclick = function(){ if(S.step>0 && S.step<STEPS.length){ go(S.step-1); } else if(S.step>=STEPS.length && !S.busy){ go(0); } };
+    el.querySelector('.mpq-back').onclick = function(){ if(S.step === -1 && !S.busy){ go(0); return; } if(S.step>0 && S.step<STEPS.length){ go(S.step-1); } else if(S.step>=STEPS.length && !S.busy){ go(0); } };
     el.addEventListener('click', function(e){ if(e.target === el) close(); });
     document.addEventListener('keydown', function(e){
       if(el.hidden) return;
@@ -123,11 +126,11 @@
     lastFocus = document.activeElement;
     el.hidden = false; document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(function(){ el.classList.add('on'); });
-    if(!S.busy && S.step < STEPS.length) go(S.step);
+    if(S.step === -1){ if(!S.busy) quick(); } else if(!S.busy && S.step < STEPS.length) go(S.step);
   }
   function close(){
     if(!el) return;
-    if(!el.hidden) T('quiz-close', { at: S.busy ? 'waiting' : (STEPS[S.step] || 'result') });
+    if(!el.hidden) T('quiz-close', { at: S.step === -1 ? 'quick' : S.busy ? 'waiting' : (STEPS[S.step] || 'result') });
     el.classList.remove('on'); document.documentElement.style.overflow = '';
     setTimeout(function(){ el.hidden = true; }, 180);
     if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -158,17 +161,14 @@
     var k = STEPS[n], html = '';
     if(n < STEPS.length){ top(n, 'Step ' + (n+1) + ' of ' + STEPS.length); T('quiz-step', { step: (n+1) + '-' + STEPS[n] }); }
     if(k === 'look'){
-      html = '<h2>Which room do you love?</h2><p class="sub">Don’t overthink it. Tap the one your family would love most.</p>' + picks(LOOKS, 'look', 'looks', 3);
-    } else if(k === 'lines'){
-      html = '<h2>Which shapes do you like?</h2><p class="sub">Same room, same build. Just the doors, windows and lines change.</p>' + picks(SHAPES, 'lines', 'shapes', 2);
+      html = '<h2>Which room do you love?</h2><p class="sub">Don’t overthink it. Tap the one your family would love most.</p>' + picks(LOOKS, 'look', 'looks', 3) +
+        '<p class="mpq-quick">Rather just talk? <a href="sms:+17342498126">Text me</a> or <button type="button" class="mpq-link" data-quick>leave your name and number</button> and I’ll reach out.</p>';
     } else if(k === 'layout'){
       html = '<h2>Which setup?</h2><p class="sub">Same room, four ways to build it.</p>' + picks(SETUPS, 'layout', 'layouts', 2, true);
-    } else if(k === 'inspo'){
-      html = '<h2>Have an inspiration photo?</h2><p class="sub">A Pinterest save, a friend’s playroom, anything you love. Optional.</p>' + drop('inspo','Add an inspiration photo','Tap to choose one from your phone') +
-        '<div class="mpq-row"><button type="button" class="mpq-btn ghost" data-skip>Skip</button><button type="button" class="mpq-btn" data-next'+(S.inspo?'':' disabled')+'>Next</button></div>';
     } else if(k === 'room'){
-      html = '<h2>Want to see it in your room?</h2><p class="sub">Add a photo of your basement or bonus room and the playroom gets built right into it. Stand in a corner, turn your phone sideways and get as much wall and floor as you can. Optional.</p>' + drop('room','Add a photo of your room','Tap to take one or choose from your phone') +
-        '<div class="mpq-row"><button type="button" class="mpq-btn ghost" data-skip>Skip, use a sample basement</button><button type="button" class="mpq-btn" data-next'+(S.room?'':' disabled')+'>Next</button></div>';
+      html = '<h2>Want to see it in your room?</h2><p class="sub">Add a photo of your basement or bonus room and the playroom gets built right into it. Stand in a corner and turn your phone sideways. Not home right now? Skip it and you’ll see a sample basement.</p>' + drop('room','Add a photo of your room','Tap to take one or choose from your phone') +
+        (S.room ? '<div class="mpq-row"><button type="button" class="mpq-btn" data-next>Next</button></div>'
+                : '<div class="mpq-row"><button type="button" class="mpq-btn" data-skip>Skip, use a sample basement</button></div>');
     } else if(k === 'contact'){
       html = '<h2>Where should I send it?</h2><p class="sub">Your render shows up right here. I’ll also text you about your room. No spam, no list.</p>' +
         '<div class="mpq-f"><label data-f="name">Your name<input id="mpq-name" autocomplete="name" value="'+h(S.name)+'"></label>' +
@@ -211,6 +211,8 @@
     if(e.target.closest('[data-skip]')){ T('quiz-skip', { photo: STEPS[S.step] }); S[STEPS[S.step]] = null; go(S.step+1); return; }
     if(e.target.closest('[data-next]')){ go(S.step+1); return; }
     if(e.target.closest('[data-render]')){ submit(); return; }
+    if(e.target.closest('[data-quick]')){ T('quick-open'); quick(); return; }
+    if(e.target.closest('[data-quicksend]')){ quickSend(); return; }
     if(e.target.closest('[data-again]')){ T('render-again'); go(0); return; }
   }
 
@@ -221,6 +223,48 @@
       if(!out){ alert('That photo couldn’t be opened. Try a JPG or PNG.'); return; }
       S[key] = out; T('quiz-photo', { photo: key }); go(S.step);
     });
+  }
+
+  // Quick contact: name and phone only, for people who would rather talk than build a render.
+  function quick(){
+    S.step = -1; clearInterval(timer);
+    top(0, 'Quick contact');
+    body.innerHTML = '<h2>Leave your number</h2><p class="sub">I’ll text you to talk about your room. No spam, no list.</p>' +
+      '<div class="mpq-f"><label data-f="name">Your name<input id="mpq-name" autocomplete="name" value="'+h(S.name)+'"></label>' +
+      '<label data-f="phone">Phone<input id="mpq-phone" type="tel" autocomplete="tel" inputmode="tel" value="'+h(S.phone)+'"></label></div>' +
+      '<label class="mpq-ok"><input type="checkbox" id="mpq-ok"'+(S.ok?' checked':'')+'><span>' + CONSENT + ' <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Privacy</a></span></label>' +
+      '<div class="mpq-hp" aria-hidden="true"><label>Website<input id="mpq-web" tabindex="-1" autocomplete="off"></label></div>' +
+      '<p class="mpq-err" id="mpq-err" hidden></p>' +
+      '<div class="mpq-row"><button type="button" class="mpq-btn" data-quicksend>Send</button></div>';
+    el.querySelector('.mpq-back').hidden = false;
+    focusHead();
+  }
+  function quickSend(){
+    if(S.busy) return;
+    save();
+    var digits = S.phone.replace(/\D/g,''), okName = !!S.name, okPhone = digits.length >= 10 && digits.length <= 11;
+    body.querySelector('[data-f=name]').classList.toggle('bad', !okName);
+    body.querySelector('[data-f=phone]').classList.toggle('bad', !okPhone);
+    var er = document.getElementById('mpq-err');
+    if(!okName || !okPhone){ er.textContent = 'Add your name and phone so I can reach you.'; er.hidden = false; return; }
+    var web = document.getElementById('mpq-web');
+    if(web && web.value){ return; }
+    S.busy = true;
+    var btn = body.querySelector('[data-quicksend]'); if(btn){ btn.disabled = true; btn.textContent = 'Sending…'; }
+    fetch(ENDPOINT, {
+      method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify({ _subject:'Quick contact: ' + S.name, name:S.name, phone:S.phone, source:'Visualizer quick contact',
+        marketing_consent:S.ok ? 'YES' : 'no', consent_text:S.ok ? CONSENT : '', consent_time:new Date().toISOString(), consent_page:location.href })
+    }).then(function(r){
+      if(!r.ok) throw new Error('send');
+      T('quick-submit', { consent:S.ok?'yes':'no' }); store(DONE_KEY, '1');
+      body.innerHTML = '<h2>Got it, thanks!</h2><p class="sub">I’ll text you soon. If you want to talk sooner, text me at <a href="sms:+17342498126">(734) 249-8126</a>.</p>' +
+        '<div class="mpq-row"><button type="button" class="mpq-btn ghost" data-again>See the Playroom Visualizer</button></div>';
+      focusHead();
+    }).catch(function(){
+      er.textContent = 'That didn’t go through. Text me at (734) 249-8126.'; er.hidden = false;
+      if(btn){ btn.disabled = false; btn.textContent = 'Send'; }
+    }).then(function(){ S.busy = false; });
   }
 
   function save(){ ['name','phone','email','city'].forEach(function(f){ var i = document.getElementById('mpq-'+f); if(i) S[f] = i.value.trim(); }); var c = document.getElementById('mpq-ok'); if(c) S.ok = c.checked; }
@@ -238,7 +282,8 @@
     function fail(m){ er.textContent = m; er.hidden = false; }
     if(!okName || !okPhone || !S.email){ T('quiz-form-error', { missing: [!okName&&'name', !okPhone&&'phone', !S.email&&'email'].filter(Boolean).join(',') }); fail('Add your name, phone and email so I can reach you.'); return; }
     if(!okEmail){ T('quiz-form-error', { missing: 'bad-email' }); fail('That email doesn’t look right.'); return; }
-    if(!S.look || !S.lines || !S.layout){ go(!S.look ? 0 : !S.lines ? 1 : 2); return; }
+    if(!S.lines) S.lines = 'arches';
+    if(!S.look || !S.layout){ go(!S.look ? 0 : 1); return; }
     if(used() >= DAILY){ T('render-limit'); fail('That’s ' + DAILY + ' renders today. Text me at (734) 249-8126 and I’ll sketch more ideas for your room.'); return; }
 
     S.busy = true;
@@ -298,9 +343,9 @@
   }
 
   /* Popup card that invites visitors to try the Playroom Visualizer.
-     Shows after 10 seconds or once they scroll halfway, at most once a week, never on the visualizer page itself.
+     Shows once they scroll halfway down or move to leave the page on a computer. At most once a week, never on the visualizer page itself.
      Centered card over a dimmed page; compact on phones. */
-  var ctaWhy = 'timer';
+  var ctaWhy = 'scroll';
   var CTA_KEY = 'mp-cta', DONE_KEY = 'mp-viz-done', WEEK = 7*24*3600*1000, cta, ctaTimer, ctaFocus;
   // Saved in this browser once someone sends their info through the Visualizer: they never see the popup again.
   function vizDone(){ return store(DONE_KEY) === '1'; }
@@ -326,7 +371,7 @@
   function ctaRecent(){ var t = +store(CTA_KEY) || 0; return Date.now() - t < WEEK; }
   function ctaMark(){ store(CTA_KEY, String(Date.now())); }
   function ctaHide(){
-    clearTimeout(ctaTimer); window.removeEventListener('scroll', ctaScroll);
+    clearTimeout(ctaTimer); window.removeEventListener('scroll', ctaScroll); document.removeEventListener('mouseout', ctaLeave);
     if(!cta) return; var c = cta; cta = null;
     c.classList.remove('on'); document.documentElement.style.overflow = '';
     setTimeout(function(){ c.remove(); }, 300);
@@ -347,7 +392,7 @@
     cta.className = 'mpc-bg';
     cta.innerHTML = '<div class="mpc" role="dialog" aria-modal="true" aria-labelledby="mpc-h"><img class="mpc-img" src="/img/looks/lake.jpg" alt="" width="900" height="600">' +
       '<button type="button" class="mpc-x" aria-label="Close">&times;</button>' +
-      '<div class="mpc-in"><div class="mpc-eye">Free &middot; about 2 minutes</div>' +
+      '<div class="mpc-in"><div class="mpc-eye">Free &middot; about a minute</div>' +
       '<h2 id="mpc-h">See your playroom before it’s built</h2>' +
       '<p>Pick a style, add a photo of your room, and the Playroom Visualizer shows you a concept and a starting price.</p>' +
       '<button type="button" class="mpc-go">Try the Playroom Visualizer</button>' +
@@ -362,6 +407,7 @@
     T('popup-show', { trigger: ctaWhy });
   }
   window.addEventListener('scroll', function(){ if(cta && nearForm()) ctaHide(); }, { passive:true });
+  function ctaLeave(e){ if(!e.relatedTarget && e.clientY <= 0){ document.removeEventListener('mouseout', ctaLeave); ctaWhy = 'leaving'; ctaShow(); } }
   function ctaScroll(){
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
     if(max > 0 && window.scrollY / max >= 0.5){ ctaWhy = 'scroll'; ctaShow(); }
@@ -371,8 +417,8 @@
     if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz') return;
     if(CTA_TEST){ try{ localStorage.removeItem(CTA_KEY); }catch(_){} ctaTimer = setTimeout(ctaShow, 2000); return; }
     if(ctaRecent() || vizDone()) return;
-    ctaTimer = setTimeout(ctaShow, 10000);
     window.addEventListener('scroll', ctaScroll, { passive:true });
+    document.addEventListener('mouseout', ctaLeave);
   }
   document.addEventListener('keydown', function(e){
     if(!cta) return;
