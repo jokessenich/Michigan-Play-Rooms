@@ -61,7 +61,22 @@ footer{border-top:1px solid var(--rule);color:var(--muted);font-size:13.5px}
 footer div{max-width:1080px;margin:0 auto;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:820px){.cards{grid-template-columns:1fr 1fr}.opt,.two{grid-template-columns:1fr;gap:12px}}
 @media (max-width:520px){.figs{grid-template-columns:1fr}.top img{height:36px}}
-</style></head>
+</style><!--mp-track-->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ab1fa2-ea72-49f1-9d8f-01fe64be636c"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d2280686-703c-4cf8-81ed-0c8b13fa2381"></script>
+<script>
+(function(){var C="samantha";function T(n){try{if(window.umami)umami.track(n,{client:C});}catch(_){}}
+function ready(f){if(window.umami)f();else setTimeout(function(){ready(f)},400)}
+ready(function(){T("proposal-open");});
+document.addEventListener("DOMContentLoaded",function(){
+ var p=document.getElementById("pricing")||[].find.call(document.querySelectorAll("h2"),function(h){return /^Pricing/.test(h.textContent)}),seen=0;
+ if(p&&"IntersectionObserver"in window){new IntersectionObserver(function(e){if(!seen&&e[0].isIntersecting){seen=1;ready(function(){T("proposal-pricing-seen")})}}).observe(p)}
+ document.querySelectorAll('a[download]').forEach(function(a){a.addEventListener("click",function(){T("proposal-pdf")})});
+ document.querySelectorAll('a[href^="sms:"]').forEach(function(a){a.addEventListener("click",function(){T("proposal-text")})});
+});})();
+</script>
+<!--/mp-track-->
+</head>
 <body>
 <header><div class="top"><img src="/img/logo-lockup.png" alt="Michigan Playrooms"><div class="lbl">Playroom proposal<span>December 12, 2026</span></div></div></header>
 <main>

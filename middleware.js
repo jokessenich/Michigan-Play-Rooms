@@ -20,7 +20,8 @@ export const config = { matcher: ['/guide', '/guide/:path*', '/p', '/p/:path*'] 
 // /p/<name>/, then add its hash here. The cookie lasts 90 days and only covers that proposal's folder.
 const PROPOSALS = {
   samantha: 'f29d586eed0b7f6baed6c4565f86b0a924df46ac53a8208f3ed78452760fabf1',
-  farah: '3117ed2d1dfbb84102b38503dc11a347aa5970fd1cfd9073ee059495e0d68b48'
+  farah: '3117ed2d1dfbb84102b38503dc11a347aa5970fd1cfd9073ee059495e0d68b48',
+  vera: '1c6324272265efd5ad5fd9cd512a49bf9608c02d5a170e6a410e7b4ab98d4c8e'
 };
 async function sha256Hex(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
