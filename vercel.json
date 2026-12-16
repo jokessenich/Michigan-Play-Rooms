@@ -41,6 +41,21 @@
       "permanent": false
     },
     {
+      "source": "/go/winter",
+      "destination": "/?utm_source=instagram&utm_medium=reel&utm_campaign=winter#quiz",
+      "permanent": false
+    },
+    {
+      "source": "/go/snowday",
+      "destination": "/?utm_source=instagram&utm_medium=reel&utm_campaign=snowday#quiz",
+      "permanent": false
+    },
+    {
+      "source": "/go/crash",
+      "destination": "/guide/buy.html?utm_source=instagram&utm_medium=reel&utm_campaign=crash",
+      "permanent": false
+    },
+    {
       "source": "/go/:slug*",
       "destination": "/?utm_source=instagram&utm_medium=reel",
       "permanent": false
