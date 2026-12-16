@@ -2,6 +2,8 @@
 // Makes a concept render of a Michigan Playrooms build: in the customer's own room when they send a
 // photo of it, otherwise in a typical finished basement. An optional inspiration photo guides the feel.
 // Needs the OPENAI_API_KEY environment variable, set in the Vercel dashboard.
+// Saves the room photo, inspiration photo and render to Vercel Blob (BLOB_READ_WRITE_TOKEN) so Johnny can see them;
+// the links go back to the page, which emails them to him through Formspree. Saving never blocks a render.
 // Optional: OPENAI_IMAGE_MODEL (tried first), RENDER_QUALITY (low | medium | high, default medium).
 // OpenAI retires image models now and then, so if one is gone the next model in MODELS is tried.
 
@@ -25,6 +27,25 @@ const LOOKS = {
   lake: 'Mural and colors: a vintage Michigan lake scene, a calm slate-blue lake with a wooden dock, a sandy shoreline, rolling green hills and dark green pine trees, on a cream sky. Slate blue padding, foam cubes in slate blue and cream, climbing holds in blue, green and cream.',
   pony: 'Mural and colors: a soft pastel rainbow arch in pink, yellow, lavender and mint over gentle green hills with wildflowers and a few galloping horses, on a cream background. Lavender padding, pastel foam cubes in pink, yellow, mint and lavender, monkey bar rungs in pastel pink, yellow and lavender.'
 };
+
+let blobPut = null;
+try { blobPut = require('@vercel/blob').put; } catch (e) { console.error('blob package missing', e && e.message); }
+
+function slug(v) {
+  return String(v || 'visitor').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'visitor';
+}
+
+// Upload one JPEG; resolves to its public URL, or null if saving is off or fails.
+async function saveJpeg(path, buf) {
+  if (!buf || !blobPut || !process.env.BLOB_READ_WRITE_TOKEN) return null;
+  try {
+    const r = await Promise.race([
+      blobPut(path, buf, { access: 'public', addRandomSuffix: true, contentType: 'image/jpeg' }),
+      new Promise((_, no) => setTimeout(() => no(new Error('blob timeout')), 20000))
+    ]);
+    return (r && r.url) || null;
+  } catch (e) { console.error('blob save failed', path, e && e.message); return null; }
+}
 
 const ALLOWED_HOSTS = ['michiganplayrooms.com', 'www.michiganplayrooms.com', 'localhost', '127.0.0.1'];
 const hits = new Map(); // best-effort limit per server instance
@@ -126,6 +147,14 @@ module.exports = async (req, res) => {
   const room = readJpeg(b.photo), inspo = readJpeg(b.inspo);
   if (room === false || inspo === false) { res.status(400).json({ error: 'One of those photos is too small or too large. Try another one.' }); return; }
 
+  const folder = `visualizer/${new Date().toISOString().slice(0, 10)}/${slug(b.who)}`;
+  const photosSaved = Promise.all([saveJpeg(`${folder}/room.jpg`, room), saveJpeg(`${folder}/inspiration.jpg`, inspo)]);
+  const saved = async (renderBuf) => {
+    const [roomUrl, inspoUrl] = await photosSaved;
+    const renderUrl = renderBuf ? await saveJpeg(`${folder}/render.jpg`, renderBuf) : null;
+    return { room: roomUrl, inspo: inspoUrl, render: renderUrl };
+  };
+
   const prompt = buildPrompt(c, !!room, !!inspo);
   const images = [room, inspo].filter(Boolean);
   try {
@@ -139,12 +168,12 @@ module.exports = async (req, res) => {
     if (!b64) {
       console.error('render failed', out.status, JSON.stringify(out.j).slice(0, 500));
       const blocked = out.status === 400 && /safety|moderation/i.test(JSON.stringify(out.j));
-      res.status(502).json({ error: blocked ? 'That photo couldn’t be used. Try a photo of just the empty room.' : 'The render didn’t come through. Try again in a minute.' });
+      res.status(502).json({ error: blocked ? 'That photo couldn’t be used. Try a photo of just the empty room.' : 'The render didn’t come through. Try again in a minute.', saved: await saved(null) });
       return;
     }
-    res.status(200).json({ image: `data:image/jpeg;base64,${b64}` });
+    res.status(200).json({ image: `data:image/jpeg;base64,${b64}`, saved: await saved(Buffer.from(b64, 'base64')) });
   } catch (e) {
     console.error('render error', e && e.message);
-    res.status(502).json({ error: 'The render didn’t come through. Try again in a minute.' });
+    res.status(502).json({ error: 'The render didn’t come through. Try again in a minute.', saved: await saved(null).catch(() => null) });
   }
 };

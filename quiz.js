@@ -179,7 +179,7 @@
         '<div class="mpq-hp" aria-hidden="true"><label>Website<input id="mpq-web" tabindex="-1" autocomplete="off"></label></div>' +
         '<p class="mpq-err" id="mpq-err" hidden></p>' +
         '<div class="mpq-row"><button type="button" class="mpq-btn" data-render>See my playroom</button></div>' +
-        '<p class="mpq-fine">The render is an AI concept to get you dreaming, not a design. What fits your room, what’s behind the walls and your firm price come from a free visit. Photos you add are sent to our AI provider (OpenAI) only to make your render. By continuing you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Privacy</a>.</p>';
+        '<p class="mpq-fine">The render is an AI concept to get you dreaming, not a design. What fits your room, what’s behind the walls and your firm price come from a free visit. Photos you add are sent to our AI provider (OpenAI) to make your render, and your photos and render are saved so I can see your space before we talk. By continuing you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Privacy</a>.</p>';
     }
     body.innerHTML = html;
     focusHead();
@@ -221,6 +221,17 @@
       if(!out){ alert('That photo couldn’t be opened. Try a JPG or PNG.'); return; }
       S[key] = out; T('quiz-photo', { photo: key }); go(S.step);
     });
+  }
+
+  // Emails Johnny the saved photo and render links, as a second Formspree submission.
+  function sendPics(sv, c, ok){
+    if(!sv || !(sv.room || sv.inspo || sv.render)) return;
+    try{
+      fetch(ENDPOINT, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+        body: JSON.stringify({ _subject:'Visualizer photos: ' + S.name, name:S.name, phone:S.phone, email:S.email,
+          setup:name(SETUPS,c.layout), favorite_room:name(LOOKS,c.look), shapes:name(SHAPES,c.lines),
+          render: sv.render || (ok ? 'not saved' : 'render failed'), room_photo: sv.room || 'none', inspiration_photo: sv.inspo || 'none' }) }).catch(function(){});
+    }catch(_){}
   }
 
   function save(){ ['name','phone','email','city'].forEach(function(f){ var i = document.getElementById('mpq-'+f); if(i) S[f] = i.value.trim(); }); var c = document.getElementById('mpq-ok'); if(c) S.ok = c.checked; }
@@ -268,11 +279,12 @@
     var web = document.getElementById('mpq-web');
     var render = fetch('/api/render', {
       method:'POST', headers:{ 'Content-Type':'application/json' }, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({ look:c.look, lines:c.lines, layout:c.layout, photo:S.room || undefined, inspo:S.inspo || undefined, website: web ? web.value : '' })
+      body: JSON.stringify({ look:c.look, lines:c.lines, layout:c.layout, photo:S.room || undefined, inspo:S.inspo || undefined, who:S.name, website: web ? web.value : '' })
     }).then(function(r){ return r.json().catch(function(){ return {}; }); });
 
     Promise.all([lead, render]).then(function(res){
       var j = res[1] || {};
+      sendPics(j.saved, c, !!j.image);
       if(!j.image) throw new Error(j.error || 'The render didn’t come through. Try again in a minute.');
       addUse(); clearInterval(timer);
       var left = DAILY - used();
