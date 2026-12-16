@@ -1,5 +1,54 @@
 {
   "functions": {
-    "api/render.js": { "maxDuration": 120 }
-  }
+    "api/render.js": {
+      "maxDuration": 120
+    }
+  },
+  "redirects": [
+    {
+      "source": "/go/sins",
+      "destination": "/guide/buy.html?utm_source=instagram&utm_medium=reel&utm_campaign=sins",
+      "permanent": false
+    },
+    {
+      "source": "/go/bars",
+      "destination": "/guide/buy.html?utm_source=instagram&utm_medium=reel&utm_campaign=bars",
+      "permanent": false
+    },
+    {
+      "source": "/go/check",
+      "destination": "/guide/buy.html?utm_source=instagram&utm_medium=reel&utm_campaign=check",
+      "permanent": false
+    },
+    {
+      "source": "/go/guess",
+      "destination": "/?utm_source=instagram&utm_medium=reel&utm_campaign=guess#quiz",
+      "permanent": false
+    },
+    {
+      "source": "/go/3ways",
+      "destination": "/?utm_source=instagram&utm_medium=reel&utm_campaign=3ways#quiz",
+      "permanent": false
+    },
+    {
+      "source": "/go/walls",
+      "destination": "/guide/buy.html?utm_source=instagram&utm_medium=reel&utm_campaign=walls",
+      "permanent": false
+    },
+    {
+      "source": "/go/pit",
+      "destination": "/guide/buy.html?utm_source=instagram&utm_medium=reel&utm_campaign=pit",
+      "permanent": false
+    },
+    {
+      "source": "/go/:slug*",
+      "destination": "/?utm_source=instagram&utm_medium=reel",
+      "permanent": false
+    },
+    {
+      "source": "/go",
+      "destination": "/?utm_source=instagram&utm_medium=reel",
+      "permanent": false
+    }
+  ]
 }
