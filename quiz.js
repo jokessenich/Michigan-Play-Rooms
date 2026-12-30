@@ -370,9 +370,8 @@
   function ctaArm(){
     if(document.body.hasAttribute('data-quiz-open') || location.hash === '#quiz') return;
     if(CTA_TEST){ try{ localStorage.removeItem(CTA_KEY); }catch(_){} ctaTimer = setTimeout(ctaShow, 2000); return; }
-    if(ctaRecent() || vizDone()) return;
-    ctaTimer = setTimeout(ctaShow, 10000);
-    window.addEventListener('scroll', ctaScroll, { passive:true });
+    // Automatic popup turned off (Dec 2026). The Visualizer still opens from any data-quiz button,
+    // and ?popup on a page still shows the popup for testing.
   }
   document.addEventListener('keydown', function(e){
     if(!cta) return;
