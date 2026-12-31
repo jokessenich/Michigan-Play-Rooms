@@ -24,10 +24,10 @@ module.exports = async (req, res) => {
   const prices = {
     full: process.env.GUIDE_PRICE_FULL,
     pdf: process.env.GUIDE_PRICE_PDF,
-    video1: process.env.GUIDE_PRICE_VIDEO1 || 'price_1Um4acDTEXS8jEItB5aP5f0E',
-    video3: process.env.GUIDE_PRICE_VIDEO3 || 'price_1Um4adDTEXS8jEItOVbv6hUW',
-    visit1: process.env.GUIDE_PRICE_VISIT1 || 'price_1Um4adDTEXS8jEItp2mkQvQ2',
-    visit3: process.env.GUIDE_PRICE_VISIT3 || 'price_1Um4aeDTEXS8jEItCI3N4SZa'
+    video1: process.env.GUIDE_PRICE_VIDEO1 || 'price_1UscPzDTEXS8jEItIzsS5Vh2',
+    video3: process.env.GUIDE_PRICE_VIDEO3 || 'price_1UscQ0DTEXS8jEIty9DnGo35',
+    visit1: process.env.GUIDE_PRICE_VISIT1 || 'price_1UscQ2DTEXS8jEItZ05crxbD',
+    visit3: process.env.GUIDE_PRICE_VISIT3 || 'price_1UscQ3DTEXS8jEItEUG5koZP'
   };
   const tier = readBody(req).tier;
   if (!TIERS.includes(tier)) { res.status(400).json({ error: 'Pick one of the options.' }); return; }

@@ -335,6 +335,13 @@ h1 em{font-style:normal;color:var(--glow)}
 .faq summary::after{content:"+";color:var(--glow);font-size:24px;line-height:1}
 .faq details[open] summary::after{content:"\2013"}
 .faq p{color:var(--muted);margin:12px 0 0;max-width:62ch}
+.diy{display:flex;align-items:center;gap:18px;margin-top:28px;padding:18px 22px;border:1px solid var(--rule);border-radius:16px;text-decoration:none;color:inherit;background:rgba(255,255,255,.03)}
+.diy:hover{border-color:var(--glow)}
+.diy-k{font-family:var(--display);font-weight:800;font-size:18px;white-space:nowrap}
+.diy-t{color:var(--muted);flex:1}
+.diy-t b{color:var(--glow)}
+.diy-a{font-size:24px;color:var(--glow)}
+@media (max-width:700px){.diy{flex-direction:column;align-items:flex-start;gap:6px}.diy-a{display:none}}
 .nav-links a[aria-current]{color:var(--ink);border-bottom-color:var(--glow)}
 @media (max-width:960px){.plans{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.adds{grid-template-columns:1fr}}
@@ -410,6 +417,11 @@ h1 em{font-style:normal;color:var(--glow)}
     </div>
     <p class="note rise">Final build price depends on the size of the room and how much you
     want in it. You&rsquo;ll have it in writing, from your design, before any work starts.</p>
+    <a class="diy rise" href="guide/buy.html" data-track="services-diy">
+      <span class="diy-k">Building it yourself?</span>
+      <span class="diy-t">Get my DIY build guide for <b>$49</b>, or add help from me: video check-ins from <b>$140</b>, in-person visits from <b>$200</b>.</span>
+      <span class="diy-a" aria-hidden="true">&rarr;</span>
+    </a>
   </div>
 </section>
 

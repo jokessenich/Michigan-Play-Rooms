@@ -51,6 +51,22 @@ main{padding:clamp(36px,6vw,72px) 0}
 .note{background:var(--night);border-radius:12px;padding:14px 18px;margin:0 0 20px}
 .muted{color:var(--muted);font-size:15px}
 .err{color:#F3A08A;min-height:1.5em}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0 18px;align-items:stretch}
+.pick .tier{position:relative;padding:26px 24px}
+.pick .tier.main{background:#2B4230;box-shadow:0 0 0 1px var(--glow),0 18px 40px -24px rgba(0,0,0,.6)}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.badge{position:absolute;top:-12px;left:24px;background:var(--glow);color:#2A1E08;font-weight:700;font-size:12.5px;padding:4px 12px;border-radius:100px}
+.seg{display:inline-flex;background:var(--night);border-radius:100px;padding:4px;margin:12px 0 2px;align-self:flex-start}
+.seg button{font:inherit;font-size:14.5px;font-weight:700;color:var(--muted);background:none;border:0;border-radius:100px;padding:7px 14px;cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--ink);color:var(--night)}
+.pick .tier ul{list-style:none;padding:0}
+.pick .tier li{padding-left:22px;position:relative;margin:7px 0;color:#DCD3C0;font-size:16px}
+.pick .tier li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--glow)}
+.when{list-style:none;counter-reset:w;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--rule);padding-top:20px}
+.when li{counter-increment:w;display:flex;flex-direction:column;gap:2px;font-size:15.5px;color:var(--muted)}
+.when li b{color:var(--ink);font-size:16px}
+.when li b::before{content:counter(w) ". ";color:var(--glow)}
+@media (max-width:860px){.pick{grid-template-columns:1fr}.when{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -58,54 +74,91 @@ main{padding:clamp(36px,6vw,72px) 0}
 <main><div class="wrap">
   <span class="eyebrow">DIY Build Guide</span>
   <h1>Build the playroom <em>yourself.</em></h1>
-  <p class="lede">Designed by a licensed Michigan builder who builds these for a living. Pick your layout and parts, and get the cut list, shopping list and steps for your build.</p>
+  <p class="lede">Designed by a licensed Michigan builder who builds these for a living. Pick your layout and parts, and get the cut list, shopping list and steps for your build. Then choose how much help you want from me. Every option includes the guide.</p>
 
   <p class="note" id="msg" hidden></p>
 
-  <div class="tiers one">
-    <div class="tier main">
-      <h2>The DIY Build Guide</h2>
+  <div class="pick" role="group" aria-label="Choose how much help you want">
+    <div class="tier">
+      <p class="kicker">Build it yourself</p>
+      <h2>The guide</h2>
       <div class="price">$49</div>
       <ul>
         <li>Pick your layout, pit size and parts</li>
         <li>Cut list and shopping list for your build</li>
         <li>Only the steps for the parts you picked</li>
         <li>Safety page, inspection schedule and house rules</li>
-        <li>Check off steps as you go</li>
         <li>Download your plan as a PDF</li>
       </ul>
-      <button class="btn" type="button" data-tier="full">Buy the guide</button>
+      <button class="btn btn-line" type="button" data-tier="full">Buy the guide</button>
+    </div>
+
+    <div class="tier main" data-help="video" data-n="3">
+      <span class="badge">Best value</span>
+      <p class="kicker">Guide + help from anywhere</p>
+      <h2>Video check-ins</h2>
+      <div class="seg" role="radiogroup" aria-label="Number of calls">
+        <button type="button" role="radio" data-n="1" aria-checked="false">1 call</button>
+        <button type="button" role="radio" data-n="3" aria-checked="true">3 calls</button>
+      </div>
+      <div class="price" data-p1="$140" data-p3="$320">$320</div>
+      <ul>
+        <li>Everything in the guide</li>
+        <li>You show me the room on your phone</li>
+        <li class="n3">Plan review, framing check and final walkthrough</li>
+        <li class="n1" hidden>One hour, whenever you need it most</li>
+      </ul>
+      <button class="btn" type="button" data-tier="video3">Guide + 3 calls</button>
+    </div>
+
+    <div class="tier" data-help="visit" data-n="1">
+      <p class="kicker">Guide + help in your basement</p>
+      <h2>In-person visits</h2>
+      <div class="seg" role="radiogroup" aria-label="Number of visits">
+        <button type="button" role="radio" data-n="1" aria-checked="true">1 visit</button>
+        <button type="button" role="radio" data-n="3" aria-checked="false">3 visits</button>
+      </div>
+      <div class="price" data-p1="$200" data-p3="$520">$200</div>
+      <ul>
+        <li>Everything in the guide</li>
+        <li>I come to you, within about 45 minutes of Ann Arbor</li>
+        <li class="n3" hidden>Plan review, framing check and final walkthrough</li>
+        <li class="n1">One hour on site, whenever you need it most</li>
+      </ul>
+      <button class="btn btn-line" type="button" data-tier="visit1">Guide + 1 visit</button>
     </div>
   </div>
-  <h2 class="help-h">Want help from me while you build?</h2>
-  <p class="lede">Every option includes the guide. Calls are a plan review before you buy lumber, a framing check before the deck goes on, and a final walkthrough.</p>
-  <div class="tiers help">
-    <div class="tier">
-      <h2>Video call</h2>
-      <p class="muted">Anywhere. You show me the room on your phone.</p>
-      <div class="opt"><span>1 call, 1 hour</span><b>$175</b></div>
-      <button class="btn" type="button" data-tier="video1">Guide + 1 call</button>
-      <div class="opt"><span>3 calls</span><b>$400</b></div>
-      <button class="btn btn-line" type="button" data-tier="video3">Guide + 3 calls</button>
-    </div>
-    <div class="tier">
-      <h2>In-person visit</h2>
-      <p class="muted">I come to you, within about 45 minutes of Ann Arbor.</p>
-      <div class="opt"><span>1 visit, 1 hour</span><b>$250</b></div>
-      <button class="btn" type="button" data-tier="visit1">Guide + 1 visit</button>
-      <div class="opt"><span>3 visits</span><b>$650</b></div>
-      <button class="btn btn-line" type="button" data-tier="visit3">Guide + 3 visits</button>
-    </div>
-  </div>
-  <p class="muted">Calls and visits are guidance from a builder, not an inspection, engineering review or sign-off. You're still responsible for your build. Want me to build it instead? The first visit for a build is free.</p>
+
+  <ol class="when" aria-label="When the 3 check-ins happen">
+    <li><b>Before you buy lumber</b><span>We go over your plan and your room.</span></li>
+    <li><b>Before the deck goes on</b><span>I check your framing and anchors.</span></li>
+    <li><b>When it&rsquo;s done</b><span>A final walkthrough before the kids climb on.</span></li>
+  </ol>
 
   <p class="note free"><b>Free with a $500+ order.</b> Buy foam, pads or mats from Michigan Playrooms totaling $500 or more within 30 days (separate orders count) and the guide is included. Your free link shows up right after checkout. Nothing to ask for.</p>
 
   <p class="err" id="err" role="alert"></p>
+  <p class="muted">Calls and visits are guidance from a builder, not an inspection, engineering review or sign-off. You're still responsible for your build. After you pay, you'll pick your times on the welcome page.</p>
   <p class="muted">Payment is through Stripe. You get a private link right after you pay, and a receipt by email.</p>
   <p class="muted">Rather have us build it? <a href="/design.html">See your playroom free</a> or text (734) 249-8126.</p>
 </div></main>
 
+<script>
+document.querySelectorAll('.tier[data-help]').forEach(function (card) {
+  var kind = card.getAttribute('data-help'), word = kind === 'visit' ? 'visit' : 'call';
+  function set(n) {
+    card.setAttribute('data-n', n);
+    card.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-n') === n)); });
+    var pr = card.querySelector('.price'); pr.textContent = pr.getAttribute('data-p' + n);
+    card.querySelectorAll('.n1').forEach(function (li) { li.hidden = n !== '1'; });
+    card.querySelectorAll('.n3').forEach(function (li) { li.hidden = n !== '3'; });
+    var btn = card.querySelector('[data-tier]');
+    btn.setAttribute('data-tier', kind + n);
+    btn.textContent = 'Guide + ' + n + ' ' + word + (n === '3' ? 's' : '');
+  }
+  card.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-n')); }); });
+});
+</script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
